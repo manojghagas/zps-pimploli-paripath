@@ -2,131 +2,184 @@
 <html lang="mr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1419" />
   <title>डिजिटल शालेय परिपाठ — जि.प. शाळा पिंपळोली</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Yatra+One&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07120e;
-      --card: #10211b;
-      --card-2: #152b23;
-      --border: #1e3d32;
-      --green: #0f9d58;
-      --green-2: #16b868;
-      --text: #eef7f2;
-      --muted: #98b3a7;
-      --badge: #133c29;
+      --bg: #0f1419;
+      --card: #171e26;
+      --card-hover: #1f2933;
+      --text: #eef2f6;
+      --text-muted: #94a3b8;
+      --border: #26313d;
+      --player-bg: #131a21;
+      --read-size: 0.94rem;
+      --accent: #22a06b;
+      --accent-soft: rgba(34, 160, 107, 0.14);
+      --accent-border: rgba(34, 160, 107, 0.35);
+      --hero-bg: linear-gradient(135deg, #163a2d 0%, #132620 100%);
+      --btn-text: #ffffff;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 92px;
+    body[data-color="saffron"] {
+      --accent: #d97706; --accent-soft: rgba(217, 119, 6, 0.14); --accent-border: rgba(217, 119, 6, 0.36);
+      --hero-bg: linear-gradient(135deg, #452310 0%, #2a180e 100%);
     }
-    .wrap { max-width: 640px; margin: 0 auto; padding: 14px; }
-    .header {
-      display: flex; gap: 12px; align-items: center;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px;
+    body[data-color="blue"] {
+      --accent: #3b82f6; --accent-soft: rgba(59, 130, 246, 0.14); --accent-border: rgba(59, 130, 246, 0.36);
+      --hero-bg: linear-gradient(135deg, #172d54 0%, #111e38 100%);
     }
-    .logo {
-      width: 58px; height: 58px; border-radius: 50%;
-      background: var(--badge); border: 2px solid var(--green-2);
-      display: grid; place-items: center; font-weight: 700; flex-shrink: 0;
+    body[data-color="purple"] {
+      --accent: #8b5cf6; --accent-soft: rgba(139, 92, 246, 0.14); --accent-border: rgba(139, 92, 246, 0.36);
+      --hero-bg: linear-gradient(135deg, #311d52 0%, #1e1433 100%);
     }
-    .title { margin: 0; font-size: 20px; font-weight: 800; }
-    .sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-    .controls { display: grid; grid-template-columns: 145px 1fr; gap: 10px; margin-top: 12px; }
-    select, .btn-play {
-      border-radius: 12px; border: 1px solid var(--border);
-      font-size: 14px; font-weight: 700; padding: 12px; color: #fff;
+    body[data-color="teal"] {
+      --accent: #0d9488; --accent-soft: rgba(13, 148, 136, 0.14); --accent-border: rgba(13, 148, 136, 0.36);
+      --hero-bg: linear-gradient(135deg, #133c3b 0%, #0e2626 100%);
     }
-    select { background: var(--card); }
-    .btn-play {
-      background: linear-gradient(135deg, var(--green), var(--green-2));
-      border: none; cursor: pointer;
+    body.light {
+      --bg: #f4f6f8; --card: #ffffff; --card-hover: #f8fafc;
+      --text: #1e293b; --text-muted: #64748b; --border: #dce3ec; --player-bg: #ffffff;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Mukta', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 130px; line-height: 1.35; }
+    .container { max-width: 540px; margin: 0 auto; padding: 8px 11px 16px; }
+
+    .top-utility { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .date-chip {
+      font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+      background: var(--card); border: 1px solid var(--border); padding: 4px 10px; border-radius: 16px;
+    }
+    .icon-actions { display: flex; gap: 5px; align-items: center; }
+    .icon-btn {
+      width: 31px; height: 31px; border-radius: 9px; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: 0.85rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-weight: 700;
+    }
+
+    .brand-header { display: flex; align-items: center; gap: 11px; padding: 4px 4px 10px; }
+    .header-logo {
+      width: 62px; height: 62px; border-radius: 14px; object-fit: cover;
+      border: 1.5px solid var(--accent-border); flex-shrink: 0; background: var(--card);
+    }
+    .app-title-calligraphy { font-family: 'Yatra One', serif; font-size: 1.52rem; line-height: 1.12; color: var(--accent); }
+    .creator-line { font-size: 0.84rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .school-line { font-size: 0.74rem; color: var(--text-muted); margin-top: 1px; }
+
+    .hero-card {
+      background: var(--hero-bg); border: 1px solid var(--accent-border);
+      border-radius: 14px; padding: 8px 10px; margin-bottom: 9px; display: flex; align-items: center; gap: 7px;
+    }
+    .day-select {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.24);
+      padding: 7px 8px; border-radius: 10px; font-weight: 700; font-size: 0.79rem; max-width: 132px;
+    }
+    .day-select option { background: #171e26; color: #fff; }
+    .auto-btn {
+      flex: 1; background: var(--accent); color: var(--btn-text); border: none;
+      padding: 8px 10px; border-radius: 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+    }
+    .auto-btn.active { background: #dc2626; }
+
     .tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      background: var(--card); padding: 6px; border-radius: 14px;
-      border: 1px solid var(--border); margin-top: 12px;
+      display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 4px;
+      background: var(--card); border: 1px solid var(--border); padding: 4px; border-radius: 12px; margin-bottom: 8px;
     }
-    .tab {
-      background: transparent; color: var(--muted); border: none;
-      padding: 10px 6px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    .tab-btn { background: transparent; border: none; color: var(--text-muted); padding: 7px 4px; border-radius: 8px; font-size: 0.77rem; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+
+    .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; scrollbar-width: none; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 4px 11px; border-radius: 16px; font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .tab.active { background: var(--green); color: #fff; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 6px; }
-    .chip {
-      white-space: nowrap; padding: 8px 14px; border-radius: 999px;
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      font-size: 13px; cursor: pointer;
+    .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .list-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
+    .toolbar-hint { font-size: 0.74rem; color: var(--text-muted); }
+    .small-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 4px 8px; border-radius: 8px; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+    .small-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .track {
+      display: flex; align-items: center; gap: 9px; padding: 8px 10px; margin-bottom: 6px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px; cursor: pointer;
     }
-    .chip.active { background: var(--badge); border-color: var(--green-2); color: #7ef0b4; }
-    .toolbar {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; margin: 10px 0; color: var(--muted); font-size: 13px;
+    .track.playing { border-color: var(--accent); background: var(--accent-soft); }
+    .track-num {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0;
     }
-    .toolbar button {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 12px;
+    .track.playing .track-num { background: var(--accent); color: #fff; }
+    .track-info { flex: 1; min-width: 0; }
+    .track-title { font-size: 0.9rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .today-badge { display: inline-block; background: var(--accent); color: #fff; font-size: 0.63rem; padding: 1px 6px; border-radius: 7px; margin-left: 5px; }
+    .fav-btn { background: none; border: none; font-size: 1.02rem; cursor: pointer; color: var(--text-muted); padding: 4px; }
+    .fav-btn.is-fav { color: #ef4444; }
+
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 18px; padding: 0 3px; }
+    .eq-bar { width: 3px; border-radius: 2px; height: 5px; animation: eqBounce 0.75s ease-in-out infinite alternate; }
+    .eq-bar:nth-child(1) { background: #10b981; animation-duration: 0.55s; }
+    .eq-bar:nth-child(2) { background: #f59e0b; animation-duration: 0.72s; animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { background: #38bdf8; animation-duration: 0.62s; animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { background: #f43f5e; animation-duration: 0.68s; animation-delay: 0.1s; }
+    .eq-bars.paused .eq-bar { animation-play-state: paused; height: 5px !important; opacity: 0.55; }
+    @keyframes eqBounce { 0% { height: 4px; } 50% { height: 17px; } 100% { height: 7px; } }
+
+    .v-card { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; }
+    .v-card h3 { font-size: 0.84rem; color: var(--accent); margin-bottom: 4px; }
+    .v-card p { font-size: var(--read-size); white-space: pre-wrap; }
+
+    .player-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; background: var(--player-bg);
+      border-top: 1px solid var(--border); padding: 8px 12px; z-index: 50;
     }
-    .list { display: flex; flex-direction: column; gap: 10px; }
-    .item {
-      display: flex; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; cursor: pointer;
+    .player-inner { max-width: 540px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .player-title { font-size: 0.84rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .p-btn {
+      background: var(--accent); color: #fff; border: none; border-radius: 9px;
+      padding: 6px 10px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
     }
-    .item.playing { border-color: var(--green-2); background: var(--card-2); }
-    .num {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: var(--badge); color: #5ce09b; font-weight: 800;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .meta { flex: 1; min-width: 0; }
-    .name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--green); color: #fff; }
-    .cat { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .fav { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; }
-    .fav.active { color: #ff5c8a; }
-    .reading-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; margin-bottom: 10px;
-    }
-    .reading-card h3 { margin: 0 0 6px; font-size: 15px; color: #7ef0b4; }
-    .mini-bar {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      background: #0c1b15; border-top: 1px solid var(--border);
-      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .mini-status { font-size: 13px; color: var(--muted); }
-    .mini-actions { display: flex; gap: 8px; }
-    .mini-btn {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 12px; cursor: pointer; font-weight: 700;
-    }
-    .mini-btn.primary { background: var(--green); border: none; }
+    .p-btn.ghost { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+
     dialog {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 16px; max-width: 520px; width: calc(100% - 24px); padding: 16px;
+      border-radius: 14px; max-width: 480px; width: calc(100% - 24px); padding: 14px; margin: auto;
     }
-    dialog::backdrop { background: rgba(0,0,0,0.65); }
-    pre { white-space: pre-wrap; font-family: inherit; line-height: 1.6; }
+    dialog::backdrop { background: rgba(0,0,0,0.7); }
+    pre { white-space: pre-wrap; font-size: 0.9rem; line-height: 1.6; margin: 8px 0 12px; }
+    .footer-credit { text-align: center; font-size: 0.72rem; color: var(--text-muted); margin-top: 14px; }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <div class="header">
-      <div class="logo">परिपाठ</div>
-      <div>
-        <h1 class="title">डिजिटल शालेय परिपाठ</h1>
-        <p class="sub">जि.प. शाळा, पिंपळोली (ता. अंबरनाथ, जि. ठाणे) · <a href="/admin.html" style="color:#7ef0b4;">ॲडमिन</a></p>
+<body data-color="emerald">
+  <div class="container">
+    <div class="top-utility">
+      <div class="date-chip" id="dateChip">दिनांक लोड होत आहे...</div>
+      <div class="icon-actions">
+        <button class="icon-btn" id="themeBtn" title="डार्क/लाईट">☀</button>
+        <button class="icon-btn" id="colorBtn" title="रंग बदला">🎨</button>
+        <a class="icon-btn" href="/admin.html" title="ॲडमिन पॅनेल">⚙</a>
       </div>
     </div>
 
-    <div class="controls">
-      <select id="daySelect" aria-label="वार निवडा">
+    <header class="brand-header">
+      <img class="header-logo" src="/icon.png" alt="जि.प. शाळा पिंपळोली लोगो" onerror="this.style.opacity='0.35';" />
+      <div>
+        <div class="app-title-calligraphy">डिजिटल शालेय परिपाठ</div>
+        <div class="creator-line">निर्मिती : मनोज घागस</div>
+        <div class="school-line">जि.प. शाळा, पिंपळोली (ता. अंबरनाथ, जि. ठाणे)</div>
+      </div>
+    </header>
+
+    <div class="hero-card">
+      <select id="daySelect" class="day-select">
         <option value="1">आज: सोमवार</option>
         <option value="2">आज: मंगलवार</option>
         <option value="3">आज: बुधवार</option>
@@ -135,256 +188,243 @@
         <option value="6">आज: शनिवार</option>
         <option value="0">आज: रविवार</option>
       </select>
-      <button class="btn-play" id="playAllBtn">▶ संपूर्ण परिपाठ सुरू करा</button>
+      <button id="autoPlayBtn" class="auto-btn">▶ संपूर्ण परिपाठ सुरू करा</button>
     </div>
 
     <div class="tabs">
-      <button class="tab active" data-tab="list">परिपाठ यादी</button>
-      <button class="tab" data-tab="weekly">वारानुसार प्रार्थना</button>
-      <button class="tab" data-tab="reading">आजचे परिपाठ वाचन</button>
+      <button class="tab-btn active" data-tab="list">परिपाठ यादी</button>
+      <button class="tab-btn" data-tab="weekly">वारानुसार प्रार्थना</button>
+      <button class="tab-btn" data-tab="reading">आजचे परिपाठ वाचन</button>
     </div>
 
-    <div class="chips" id="chips">
-      <button class="chip active" data-cat="daily">दैनिक परिपाठ</button>
-      <button class="chip" data-cat="all">सर्व गाणी</button>
-      <button class="chip" data-cat="welcome">स्वागतगीत व शुभेच्छा</button>
-      <button class="chip" data-cat="patriotic">देशभक्तीपर गीते</button>
-    </div>
-
-    <div class="toolbar">
-      <span id="hintText">नावावर क्लिक करून सुरू करा</span>
-      <div>
-        <button id="toggleSelectBtn">+ घटक निवडा</button>
-        <button id="reorderBtn">↕ क्रम बदला</button>
+    <div id="listFilters">
+      <div class="filter-pills">
+        <button class="pill-btn active" data-cat="daily">दैनिक परिपाठ</button>
+        <button class="pill-btn" data-cat="all">सर्व गाणी</button>
+        <button class="pill-btn" data-cat="welcome">स्वागतगीत व शुभेच्छा</button>
+        <button class="pill-btn" data-cat="patriotic">देशभक्तीपर गीते</button>
+      </div>
+      <div class="list-toolbar">
+        <span class="toolbar-hint">नावावर क्लिक करून सुरू करा</span>
+        <div style="display:flex;gap:5px;">
+          <button class="small-btn" id="selectModeBtn">+ घटक निवडा</button>
+          <button class="small-btn" id="reorderBtn">↕ क्रम बदला</button>
+        </div>
       </div>
     </div>
 
-    <div class="list" id="list"></div>
-    <div id="readingView" style="display:none;"></div>
+    <div id="trackList"></div>
+    <div id="readingPanel" style="display:none;"></div>
+
+    <div class="footer-credit">डिजिटल शालेय परिपाठ · निर्मिती : मनोज घागस · जि.प. शाळा पिंपळोली</div>
   </div>
 
-  <div class="mini-bar">
-    <div>
-      <div id="nowTitle" style="font-weight:700;font-size:14px;">कोणतेही गाणे निवडलेले नाही</div>
-      <div id="nowStatus" class="mini-status">तयार</div>
-    </div>
-    <div class="mini-actions">
-      <button class="mini-btn" id="lyricsBtn">📖 वाचा/Lyrics</button>
-      <button class="mini-btn primary" id="stopBtn">⏹ थांबवा</button>
+  <div class="player-bar">
+    <div class="player-inner">
+      <div style="min-width:0;flex:1;">
+        <div class="player-title" id="playerTitle">कोणतेही गाणे निवडलेले नाही</div>
+        <div class="player-sub" id="playerSub">तयार</div>
+      </div>
+      <div class="eq-bars paused" id="eqBars">
+        <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+      </div>
+      <button class="p-btn ghost" id="lyricsBtn">वाचा</button>
+      <button class="p-btn" id="stopBtn">थांबवा</button>
     </div>
   </div>
 
   <dialog id="lyricsDialog">
-    <h3 id="lyricsTitle" style="margin-top:0;">बोल / Lyrics</h3>
+    <h3 id="lyricsTitle">बोल / Lyrics</h3>
     <pre id="lyricsBody"></pre>
-    <button class="mini-btn primary" onclick="document.getElementById('lyricsDialog').close()">बंद करा</button>
+    <button class="p-btn" onclick="document.getElementById('lyricsDialog').close()">बंद करा</button>
   </dialog>
 
-  <audio id="audioPlayer" preload="none"></audio>
+  <audio id="audioEl" preload="none"></audio>
 
   <script>
+    const DAY_NAMES = { 0: "रविवार", 1: "सोमवार", 2: "मंगळवार", 3: "बुधवार", 4: "गुरुवार", 5: "शुक्रवार", 6: "शनिवार" };
+    const COLORS = ["emerald", "saffron", "blue", "purple", "teal"];
     const WEEKLY_PRAYERS = {
-      1: { title: "सोमवार प्रार्थना", audio: "/audio/mon.mp3", lyrics: "येथे सोमवार प्रार्थनेचे बोल टाका." },
-      2: { title: "मंगळवार प्रार्थना", audio: "/audio/tue.mp3", lyrics: "येथे मंगळवार प्रार्थनेचे बोल टाका." },
-      3: { title: "बुधवार प्रार्थना", audio: "/audio/wed.mp3", lyrics: "येथे बुधवार प्रार्थनेचे बोल टाका." },
-      4: { title: "गुरुवार प्रार्थना", audio: "/audio/thu.mp3", lyrics: "येथे गुरुवार प्रार्थनेचे बोल टाका." },
-      5: { title: "शुक्रवार प्रार्थना", audio: "/audio/fri.mp3", lyrics: "येथे शुक्रवार प्रार्थनेचे बोल टाका." },
+      1: { title: "सोमवार प्रार्थना", audio: "/audio/mon.mp3", lyrics: "सोमवार प्रार्थनेचे बोल..." },
+      2: { title: "मंगळवार प्रार्थना", audio: "/audio/tue.mp3", lyrics: "मंगळवार प्रार्थनेचे बोल..." },
+      3: { title: "बुधवार प्रार्थना", audio: "/audio/wed.mp3", lyrics: "बुधवार प्रार्थनेचे बोल..." },
+      4: { title: "गुरुवार प्रार्थना", audio: "/audio/thu.mp3", lyrics: "गुरुवार प्रार्थनेचे बोल..." },
+      5: { title: "शुक्रवार प्रार्थना", audio: "/audio/fri.mp3", lyrics: "शुक्रवार प्रार्थनेचे बोल..." },
       6: { title: "सुबह सवेरे लेकर तेरा नाम प्रभू", audio: "/audio/sat.mp3", lyrics: "सुबह सवेरे लेकर तेरा नाम प्रभू..." },
-      0: { title: "रविवार विशेष प्रार्थना", audio: "/audio/sun.mp3", lyrics: "येथे रविवार प्रार्थनेचे बोल टाका." }
+      0: { title: "रविवार विशेष प्रार्थना", audio: "/audio/sun.mp3", lyrics: "रविवार प्रार्थनेचे बोल..." }
     };
-
-    const BASE_ITEMS = [
-      { id: "anthem", title: "राष्ट्रगीत (जन गण मन)", cat: "मुख्य परिपाठ", group: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
-      { id: "state", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", cat: "महाराष्ट्र राज्यगीत", group: "daily", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
-      { id: "pledge", title: "प्रतिज्ञा (भारत माझा देश आहे)", cat: "राष्ट्रीय प्रतिज्ञा (मराठी)", group: "daily", audio: "", lyrics: "भारत माझा देश आहे. सारे भारतीय माझे बांधव आहेत..." },
-      { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", cat: "भारताचे संविधान", group: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
-      { id: "weekly", title: "वारानुसार प्रार्थना", cat: "वारानुसार प्रार्थना", group: "daily", isWeekly: true },
-      { id: "pasaydan", title: "पसायदान", cat: "संत ज्ञानेश्वर महाराज", group: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
-      { id: "welcome1", title: "स्वागत गीत", cat: "स्वागतगीत व शुभेच्छा", group: "welcome", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." },
-      { id: "desh1", title: "ऐ मेरे वतन के लोगों", cat: "देशभक्तीपर गीते", group: "patriotic", audio: "/audio/desh.mp3", lyrics: "देशभक्तीपर गीत..." }
+    const ITEMS = [
+      { id: "anthem", title: "राष्ट्रगीत (जन गण मन)", sub: "मुख्य परिपाठ", cat: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
+      { id: "state", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", sub: "महाराष्ट्र राज्यगीत", cat: "daily", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
+      { id: "pledge", title: "प्रतिज्ञा (भारत माझा देश आहे)", sub: "राष्ट्रीय प्रतिज्ञा (मराठी)", cat: "daily", audio: "", lyrics: "भारत माझा देश आहे. सारे भारतीय माझे बांधव आहेत..." },
+      { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", sub: "भारताचे संविधान", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
+      { id: "weekly", title: "वारानुसार प्रार्थना", sub: "वारानुसार प्रार्थना", cat: "daily", isWeekly: true },
+      { id: "pasaydan", title: "पसायदान", sub: "संत ज्ञानेश्वर महाराज", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
+      { id: "welcome", title: "स्वागत गीत", sub: "स्वागतगीत व शुभेच्छा", cat: "welcome", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." },
+      { id: "patriotic", title: "ऐ मेरे वतन के लोगों", sub: "देशभक्तीपर गीते", cat: "patriotic", audio: "/audio/desh.mp3", lyrics: "देशभक्तीपर गीत..." }
     ];
 
-    let currentDay = new Date().getDay();
-    let currentTab = "list";
-    let currentCat = "daily";
-    let selectMode = false;
-    let selectedIds = new Set();
-    let favIds = new Set(JSON.parse(localStorage.getItem("paripath_favs") || "[]"));
-    let orderIds = JSON.parse(localStorage.getItem("paripath_order") || "null");
-    let queue = [];
-    let qIndex = 0;
-    let isPlaying = false;
-    let todayData = {};
+    const todayIso = new Date().toISOString().slice(0, 10);
+    let selectedDay = new Date().getDay();
+    let tab = "list", cat = "daily", colorIdx = 0, selectMode = false;
+    let selectedIds = new Set(), favs = new Set(JSON.parse(localStorage.getItem("p_favs") || "[]"));
+    let orderIds = JSON.parse(localStorage.getItem("p_order") || "null");
+    let queue = [], qIdx = 0, playing = false, todayData = {};
 
-    const daySelect = document.getElementById("daySelect");
-    daySelect.value = String(currentDay);
+    document.getElementById("dateChip").textContent = `${todayIso} · ${DAY_NAMES[selectedDay]}`;
+    document.getElementById("daySelect").value = String(selectedDay);
 
-    function getOrderedItems() {
-      const map = new Map(BASE_ITEMS.map(x => [x.id, x]));
-      const list = orderIds
-        ? [...orderIds.map(id => map.get(id)).filter(Boolean), ...BASE_ITEMS.filter(x => !orderIds.includes(x.id))]
-        : [...BASE_ITEMS];
-      return list.map(item => {
-        if (!item.isWeekly) return item;
-        const wp = WEEKLY_PRAYERS[currentDay] || WEEKLY_PRAYERS[1];
-        return { ...item, title: wp.title, audio: wp.audio, lyrics: wp.lyrics, badge: daySelect.options[daySelect.selectedIndex].text.replace("आज: ", "") };
+    function getItems() {
+      const map = new Map(ITEMS.map(i => [i.id, i]));
+      const base = orderIds ? [...orderIds.map(id => map.get(id)).filter(Boolean), ...ITEMS.filter(i => !orderIds.includes(i.id))] : [...ITEMS];
+      return base.map(i => {
+        if (!i.isWeekly) return i;
+        const w = WEEKLY_PRAYERS[selectedDay] || WEEKLY_PRAYERS[1];
+        const customAudio = (todayData.prayer && todayData.prayer.startsWith("http")) ? todayData.prayer : w.audio;
+        return { ...i, title: w.title, audio: customAudio, lyrics: w.lyrics, badge: DAY_NAMES[selectedDay] };
       });
     }
 
     function render() {
-      const listEl = document.getElementById("list");
-      const readingEl = document.getElementById("readingView");
-      if (currentTab === "reading") {
-        listEl.style.display = "none";
-        readingEl.style.display = "block";
-        readingEl.innerHTML = `
-          <div class="reading-card"><h3>आजचा सुविचार</h3><p>${todayData.thought || "माहिती उपलब्ध नाही."}</p></div>
-          <div class="reading-card"><h3>शाळेतील सूचना व बातम्या</h3><p>${todayData.news || "माहिती उपलब्ध नाही."}</p></div>
-          <div class="reading-card"><h3>विशेष / सामान्यज्ञान</h3><p>${todayData.special || "माहिती उपलब्ध नाही."}</p></div>
-        `;
+      const listEl = document.getElementById("trackList");
+      const readEl = document.getElementById("readingPanel");
+      document.getElementById("listFilters").style.display = tab === "reading" ? "none" : "block";
+
+      if (tab === "reading") {
+        listEl.style.display = "none"; readEl.style.display = "block";
+        readEl.innerHTML = `
+          <div class="v-card"><h3>आजचा सुविचार</h3><p>${todayData.thought || "माहिती उपलब्ध नाही."}</p></div>
+          <div class="v-card"><h3>शाळेतील सूचना व बातम्या</h3><p>${todayData.news || "माहिती उपलब्ध नाही."}</p></div>
+          <div class="v-card"><h3>विशेष / सामान्यज्ञान</h3><p>${todayData.special || "माहिती उपलब्ध नाही."}</p></div>`;
         return;
       }
-      listEl.style.display = "flex";
-      readingEl.style.display = "none";
 
-      let items = getOrderedItems();
-      if (currentTab === "weekly") {
-        items = Object.entries(WEEKLY_PRAYERS).map(([d, wp], i) => ({
-          id: "wk-" + d, title: wp.title, cat: "वारानुसार प्रार्थना", audio: wp.audio, lyrics: wp.lyrics, badge: ["रवि","सोम","मंगळ","बुध","गुरु","शुक्र","शनि"][d]
-        }));
-      } else if (currentCat !== "all") {
-        items = items.filter(x => x.group === currentCat);
-      }
+      listEl.style.display = "block"; readEl.style.display = "none";
+      let rows = tab === "weekly"
+        ? Object.entries(WEEKLY_PRAYERS).map(([d, w]) => ({ id: "w-" + d, title: w.title, sub: "वारानुसार प्रार्थना", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[d] }))
+        : (cat === "all" ? getItems() : getItems().filter(x => x.cat === cat));
 
       listEl.innerHTML = "";
-      items.forEach((item, idx) => {
+      rows.forEach((r, idx) => {
+        const active = playing && queue[qIdx - 1]?.id === r.id;
         const div = document.createElement("div");
-        div.className = "item" + (queue[qIndex - 1]?.id === item.id && isPlaying ? " playing" : "");
-        const isFav = favIds.has(item.id);
-        const isSel = selectedIds.has(item.id);
+        div.className = "track" + (active ? " playing" : "");
         div.innerHTML = `
-          <div class="num">${selectMode ? (isSel ? "✓" : "○") : (idx + 1)}</div>
-          <div class="meta">
-            <div class="name">${item.title} ${item.badge ? `<span class="tag">${item.badge}</span>` : ""}</div>
-            <div class="cat">${item.cat}</div>
+          <div class="track-num">${selectMode ? (selectedIds.has(r.id) ? "✓" : "○") : (idx + 1)}</div>
+          <div class="track-info">
+            <div class="track-title">${r.title}${r.badge ? `<span class="today-badge">${r.badge}</span>` : ""}</div>
+            <div class="track-sub">${r.sub}</div>
           </div>
-          <button class="fav ${isFav ? "active" : ""}" title="आवडते">♥</button>
-        `;
-        div.querySelector(".fav").addEventListener("click", (e) => {
+          <button class="fav-btn ${favs.has(r.id) ? "is-fav" : ""}">♥</button>`;
+        div.querySelector(".fav-btn").onclick = (e) => {
           e.stopPropagation();
-          if (favIds.has(item.id)) favIds.delete(item.id); else favIds.add(item.id);
-          localStorage.setItem("paripath_favs", JSON.stringify([...favIds]));
+          favs.has(r.id) ? favs.delete(r.id) : favs.add(r.id);
+          localStorage.setItem("p_favs", JSON.stringify([...favs]));
           render();
-        });
-        div.addEventListener("click", () => {
-          if (selectMode) {
-            if (selectedIds.has(item.id)) selectedIds.delete(item.id); else selectedIds.add(item.id);
-            render();
-          } else {
-            startQueue([item]);
-          }
-        });
+        };
+        div.onclick = () => {
+          if (selectMode) { selectedIds.has(r.id) ? selectedIds.delete(r.id) : selectedIds.add(r.id); render(); }
+          else startQueue([r]);
+        };
         listEl.appendChild(div);
       });
     }
 
-    function speakText(text, done) {
+    function speak(text, done) {
       if (!text || !("speechSynthesis" in window)) return done();
-      window.speechSynthesis.cancel();
+      speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "mr-IN";
-      u.onend = done;
-      u.onerror = done;
-      window.speechSynthesis.speak(u);
+      u.lang = "mr-IN"; u.onend = done; u.onerror = done;
+      speechSynthesis.speak(u);
     }
 
-    function playNext() {
-      if (!isPlaying || qIndex >= queue.length) {
-        isPlaying = false;
-        document.getElementById("nowStatus").textContent = "पूर्ण परिपाठ संपला.";
-        render();
+    function playStep() {
+      if (!playing || qIdx >= queue.length) {
+        stopPlayback("पूर्ण परिपाठ संपला.");
         return;
       }
-      const item = queue[qIndex++];
-      document.getElementById("nowTitle").textContent = item.title;
-      document.getElementById("nowStatus").textContent = "वाजत आहे...";
+      const item = queue[qIdx++];
+      document.getElementById("playerTitle").textContent = item.title;
+      document.getElementById("playerSub").textContent = "वाजत आहे...";
+      document.getElementById("eqBars").classList.remove("paused");
       document.getElementById("lyricsTitle").textContent = item.title;
       document.getElementById("lyricsBody").textContent = item.lyrics || item.text || "बोल उपलब्ध नाहीत.";
       render();
 
-      const audio = document.getElementById("audioPlayer");
+      const audio = document.getElementById("audioEl");
       if (item.audio) {
         audio.src = item.audio;
-        audio.onended = playNext;
-        audio.onerror = () => speakText(item.lyrics, playNext);
-        audio.play().catch(() => speakText(item.lyrics, playNext));
+        audio.onended = playStep;
+        audio.onerror = () => speak(item.text || item.lyrics, playStep);
+        audio.play().catch(() => speak(item.text || item.lyrics, playStep));
       } else {
-        speakText(item.text || item.lyrics, playNext);
+        speak(item.text || item.lyrics, playStep);
       }
     }
 
-    function startQueue(items) {
-      stopAll(false);
-      queue = items;
-      qIndex = 0;
-      isPlaying = true;
-      playNext();
+    function startQueue(list) {
+      stopPlayback("सुरू होत आहे...", false);
+      queue = list; qIdx = 0; playing = true;
+      document.getElementById("autoPlayBtn").classList.add("active");
+      document.getElementById("autoPlayBtn").textContent = "⏹ परिपाठ थांबवा";
+      playStep();
     }
 
-    function stopAll(updateText = true) {
-      isPlaying = false;
-      const audio = document.getElementById("audioPlayer");
-      audio.pause();
-      audio.currentTime = 0;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      if (updateText) document.getElementById("nowStatus").textContent = "थांबवले.";
+    function stopPlayback(msg = "थांबवले.", resetBtn = true) {
+      playing = false;
+      const audio = document.getElementById("audioEl");
+      audio.pause(); audio.currentTime = 0;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      document.getElementById("eqBars").classList.add("paused");
+      document.getElementById("playerSub").textContent = msg;
+      if (resetBtn) {
+        document.getElementById("autoPlayBtn").classList.remove("active");
+        document.getElementById("autoPlayBtn").textContent = "▶ संपूर्ण परिपाठ सुरू करा";
+      }
+      render();
     }
 
-    async function loadTodayParipath() {
-      const today = new Date().toISOString().slice(0, 10);
+    async function loadToday() {
       try {
-        const res = await fetch(`/api/paripath?date=${today}`);
+        const res = await fetch(`/api/paripath?date=${todayIso}`);
         if (res.ok) todayData = await res.json();
       } catch {}
     }
 
-    daySelect.addEventListener("change", () => { currentDay = Number(daySelect.value); render(); });
-    document.getElementById("playAllBtn").addEventListener("click", () => {
-      const base = selectedIds.size ? getOrderedItems().filter(x => selectedIds.has(x.id)) : getOrderedItems().filter(x => x.group === "daily");
-      const extras = [];
-      if (todayData.thought) extras.push({ id: "thought", title: "आजचा सुविचार", text: todayData.thought });
-      if (todayData.news) extras.push({ id: "news", title: "शाळेतील सूचना व बातम्या", text: todayData.news });
-      if (todayData.special) extras.push({ id: "special", title: "विशेष / सामान्यज्ञान", text: todayData.special });
-      startQueue([...base, ...extras]);
+    document.getElementById("daySelect").onchange = (e) => { selectedDay = Number(e.target.value); render(); };
+    document.getElementById("autoPlayBtn").onclick = () => {
+      if (playing) return stopPlayback("थांबवले.");
+      const base = selectedIds.size ? getItems().filter(x => selectedIds.has(x.id)) : getItems().filter(x => x.cat === "daily");
+      const extra = [];
+      if (todayData.thought) extra.push({ id: "t", title: "आजचा सुविचार", text: todayData.thought });
+      if (todayData.news) extra.push({ id: "n", title: "शाळेतील सूचना व बातम्या", text: todayData.news });
+      if (todayData.special) extra.push({ id: "s", title: "विशेष / सामान्यज्ञान", text: todayData.special });
+      startQueue([...base, ...extra]);
+    };
+    document.getElementById("stopBtn").onclick = () => stopPlayback("थांबवले.");
+    document.getElementById("lyricsBtn").onclick = () => document.getElementById("lyricsDialog").showModal();
+    document.getElementById("themeBtn").onclick = () => document.body.classList.toggle("light");
+    document.getElementById("colorBtn").onclick = () => {
+      colorIdx = (colorIdx + 1) % COLORS.length;
+      document.body.setAttribute("data-color", COLORS[colorIdx]);
+    };
+    document.getElementById("selectModeBtn").onclick = function () {
+      selectMode = !selectMode; this.classList.toggle("active", selectMode); render();
+    };
+    document.getElementById("reorderBtn").onclick = () => {
+      const list = getItems(); list.push(list.shift());
+      orderIds = list.map(x => x.id); localStorage.setItem("p_order", JSON.stringify(orderIds)); render();
+    };
+    document.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); tab = b.dataset.tab; render();
     });
-    document.getElementById("stopBtn").addEventListener("click", () => stopAll(true));
-    document.getElementById("lyricsBtn").addEventListener("click", () => document.getElementById("lyricsDialog").showModal());
-    document.getElementById("toggleSelectBtn").addEventListener("click", () => { selectMode = !selectMode; render(); });
-    document.getElementById("reorderBtn").addEventListener("click", () => {
-      const items = getOrderedItems();
-      if (items.length > 1) {
-        const first = items.shift();
-        items.push(first);
-        orderIds = items.map(x => x.id);
-        localStorage.setItem("paripath_order", JSON.stringify(orderIds));
-        render();
-      }
+    document.querySelectorAll(".pill-btn").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".pill-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); cat = b.dataset.cat; tab = "list"; render();
     });
-    document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentTab = btn.dataset.tab;
-      render();
-    }));
-    document.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
-      document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentCat = btn.dataset.cat;
-      currentTab = "list";
-      render();
-    }));
 
-    loadTodayParipath().then(render);
+    loadToday().then(render);
   </script>
 </body>
 </html>

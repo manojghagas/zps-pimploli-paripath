@@ -14,7 +14,7 @@
       color: #1e293b;
     }
     .card {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
       background: #fff;
       padding: 20px;
@@ -93,17 +93,20 @@
     <label for="pass">ॲडमिन पासवर्ड (ADMIN_PASSWORD)</label>
     <input id="pass" type="password" placeholder="तुमचा पासवर्ड टाका">
 
+    <label for="date">तारीख (YYYY-MM-DD)</label>
+    <input id="date" type="date">
+
+    <label for="prayer">प्रार्थना / राष्ट्रगीत / ऑडिओ लिंक</label>
+    <textarea id="prayer" rows="2" placeholder="प्रार्थनेचे बोल किंवा ऑडिओ लिंक..."></textarea>
+
     <label for="thought">आजचा सुविचार</label>
-    <textarea id="thought" rows="2" placeholder="उदा. कष्टाशिवाय यश मिळत नाही..."></textarea>
-
-    <label for="q">सामान्यज्ञान प्रश्न</label>
-    <input id="q" type="text" placeholder="उदा. महाराष्ट्राची राजधानी कोणती?">
-
-    <label for="a">सामान्यज्ञान उत्तर</label>
-    <input id="a" type="text" placeholder="उदा. मुंबई">
+    <textarea id="thought" rows="2" placeholder="उदा. नेहमी खरे बोलावे."></textarea>
 
     <label for="news">शाळेतील सूचना व बातम्या</label>
     <textarea id="news" rows="3" placeholder="आजच्या सूचना किंवा कार्यक्रमाची माहिती..."></textarea>
+
+    <label for="special">विशेष / सामान्यज्ञान (प्रश्न व उत्तर)</label>
+    <textarea id="special" rows="2" placeholder="उदा. प्रश्न: भारताचे राष्ट्रीय फूल कोणते? उत्तर: कमळ"></textarea>
 
     <button id="save">माहिती सेव्ह करा</button>
     <div id="msg"></div>
@@ -111,6 +114,9 @@
   </div>
 
   <script>
+    const dateInput = document.getElementById('date');
+    dateInput.value = new Date().toISOString().slice(0, 10);
+
     const msg = document.getElementById('msg');
     document.getElementById('save').onclick = async () => {
       msg.style.display = 'block';
@@ -118,30 +124,37 @@
       msg.textContent = 'सेव्ह होत आहे...';
 
       const pass = document.getElementById('pass').value.trim();
+      const date = dateInput.value.trim();
       if (!pass) {
         msg.className = 'err';
         msg.textContent = 'कृपया आधी ॲडमिन पासवर्ड टाका.';
         return;
       }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        msg.className = 'err';
+        msg.textContent = 'कृपया योग्य तारीख निवडा.';
+        return;
+      }
 
       try {
-        const res = await fetch('/api/paripath', {
+        const res = await fetch('/api/admin/paripath', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + pass
+            'x-admin-password': pass
           },
           body: JSON.stringify({
+            date,
+            prayer: document.getElementById('prayer').value.trim(),
             thought: document.getElementById('thought').value.trim(),
-            question: document.getElementById('q').value.trim(),
-            answer: document.getElementById('a').value.trim(),
-            news: document.getElementById('news').value.trim()
+            news: document.getElementById('news').value.trim(),
+            special: document.getElementById('special').value.trim()
           })
         });
         const text = await res.text();
         if (res.ok) {
           msg.className = 'ok';
-          msg.textContent = 'यशस्वी! माहिती सेव्ह झाली आहे.';
+          msg.textContent = 'यशस्वी! ' + date + ' चा परिपाठ सेव्ह झाला आहे.';
         } else {
           msg.className = 'err';
           msg.textContent = 'एरर (' + res.status + '): ' + text;

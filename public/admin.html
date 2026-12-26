@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>परिपाठ ॲडमिन - जि.प. शाळा, पिंपळोळी</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f3f6fa;
+      margin: 0;
+      padding: 16px;
+      color: #1e293b;
+    }
+    .card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 4px;
+      color: #0369a1;
+      text-align: center;
+    }
+    .sub {
+      font-size: 13px;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #0284c7;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #0369a1; }
+    #msg {
+      margin-top: 14px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+      white-space: pre-wrap;
+    }
+    .ok { background: #dcfce7; color: #166534; }
+    .err { background: #fee2e2; color: #991b1b; }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 14px;
+      color: #0284c7;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>जिल्हा परिषद शाळा, पिंपळोळी</h1>
+    <div class="sub">डिजिटल शालेय परिपाठ — ॲडमिन पॅनेल</div>
+
+    <label for="pass">ॲडमिन पासवर्ड (ADMIN_PASSWORD)</label>
+    <input id="pass" type="password" placeholder="तुमचा पासवर्ड टाका">
+
+    <label for="thought">आजचा सुविचार</label>
+    <textarea id="thought" rows="2" placeholder="उदा. कष्टाशिवाय यश मिळत नाही..."></textarea>
+
+    <label for="q">सामान्यज्ञान प्रश्न</label>
+    <input id="q" type="text" placeholder="उदा. महाराष्ट्राची राजधानी कोणती?">
+
+    <label for="a">सामान्यज्ञान उत्तर</label>
+    <input id="a" type="text" placeholder="उदा. मुंबई">
+
+    <label for="news">शाळेतील सूचना व बातम्या</label>
+    <textarea id="news" rows="3" placeholder="आजच्या सूचना किंवा कार्यक्रमाची माहिती..."></textarea>
+
+    <button id="save">माहिती सेव्ह करा</button>
+    <div id="msg"></div>
+    <a class="back" href="/">← मुख्य परिपाठ पानावर जा</a>
+  </div>
+
+  <script>
+    const msg = document.getElementById('msg');
+    document.getElementById('save').onclick = async () => {
+      msg.style.display = 'block';
+      msg.className = '';
+      msg.textContent = 'सेव्ह होत आहे...';
+
+      const pass = document.getElementById('pass').value.trim();
+      if (!pass) {
+        msg.className = 'err';
+        msg.textContent = 'कृपया आधी ॲडमिन पासवर्ड टाका.';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/paripath', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + pass
+          },
+          body: JSON.stringify({
+            thought: document.getElementById('thought').value.trim(),
+            question: document.getElementById('q').value.trim(),
+            answer: document.getElementById('a').value.trim(),
+            news: document.getElementById('news').value.trim()
+          })
+        });
+        const text = await res.text();
+        if (res.ok) {
+          msg.className = 'ok';
+          msg.textContent = 'यशस्वी! माहिती सेव्ह झाली आहे.';
+        } else {
+          msg.className = 'err';
+          msg.textContent = 'एरर (' + res.status + '): ' + text;
+        }
+      } catch (e) {
+        msg.className = 'err';
+        msg.textContent = 'नेटवर्क एरर: ' + e.message;
+      }
+    };
+  </script>
+</body>
+</html>

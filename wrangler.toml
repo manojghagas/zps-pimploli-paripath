@@ -9,7 +9,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "marathi-school-assembly"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "3928c335-8056-4ead-ae74-4f81ef93a2a5"
 migrations_dir = "migrations"
 
 [[r2_buckets]]

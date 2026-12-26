@@ -1,85 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>डिजिटल शालेय परिपाठ | पिंपळोली</title>
+<title>डिजिटल शालेय परिपाठ | जि.प. शाळा, पिंपळोळी</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#243047}
-header{background:linear-gradient(120deg,#164e91,#168cba);color:white;text-align:center;padding:30px 15px}
-header h1{font-size:25px;margin:8px}
-header p{margin:7px}
-nav{background:#fff;padding:14px;text-align:center;box-shadow:0 2px 8px #ddd}
-nav a{color:#164e91;text-decoration:none;font-weight:bold;margin:8px}
-main{max-width:950px;margin:22px auto;padding:12px}
-.card{background:white;padding:22px;margin:16px 0;border-radius:14px;box-shadow:0 3px 12px #0001}
-h2{color:#1766a3;margin-top:0}
-.hero{text-align:center;background:#fff4df}
-.hero h2{color:#bd6510}
-footer{text-align:center;background:#164e91;color:white;padding:22px}
+body{margin:0;font-family:"Noto Sans Devanagari",Arial,sans-serif;background:#eef3f9;color:#1f2d3d;line-height:1.6}
+header{background:linear-gradient(125deg,#0f4c81,#1785b8);color:#fff;text-align:center;padding:28px 16px}
+header h1{font-size:26px;margin:6px 0}
+header p{margin:5px 0;font-size:15px}
+.badge{display:inline-block;background:rgba(255,255,255,.18);padding:5px 14px;border-radius:999px;font-size:14px;margin-top:6px}
+nav{background:#fff;padding:12px;text-align:center;box-shadow:0 2px 10px rgba(15,76,129,.08);position:sticky;top:0;z-index:10}
+nav a{color:#0f4c81;text-decoration:none;font-weight:700;margin:0 10px;font-size:14px}
+nav a:hover{text-decoration:underline}
+main{max-width:920px;margin:20px auto;padding:0 14px 28px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.06);margin-bottom:16px}
+.toolbar-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar label{font-weight:700;color:#0f4c81;font-size:14px}
+.toolbar input[type="date"]{padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
+.btn{background:#0f4c81;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.btn.secondary{background:#e2e8f0;color:#1e293b}
+.status{font-size:13px;color:#475569}
+.card{background:#fff;padding:20px 22px;margin:14px 0;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+h2{color:#0f4c81;margin:0 0 10px;font-size:20px}
+.hero{text-align:center;background:linear-gradient(180deg,#fff7e6,#ffefd1);border:1px solid #f6d59b}
+.hero h2{color:#b45309;font-size:23px}
+.audio-wrap{margin-top:12px;padding:12px;background:#f8fafc;border:1px solid #dbeafe;border-radius:10px}
+.audio-wrap audio{width:100%;margin-top:6px}
+.meta{font-size:12px;color:#64748b;margin-top:8px}
+.admin-link{display:inline-block;margin-top:8px;color:#fff;background:#0284c7;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700}
+footer{text-align:center;background:#0f4c81;color:#fff;padding:22px 14px}
+footer p{margin:4px 0;font-size:14px}
 </style>
 </head>
 <body>
 <header>
-<p>🙏 शुभ प्रभात 🙏</p>
-<h1>जिल्हा परिषद शाळा, पिंपळोली</h1>
-<p>तालुका - अंबरनाथ, जिल्हा - ठाणे</p>
-<h2 style="color:white">🌞 डिजिटल शालेय परिपाठ 🌞</h2>
+  <p>🙏 शुभ प्रभात 🙏</p>
+  <h1>जिल्हा परिषद शाळा, पिंपळोळी</h1>
+  <p>तालुका - अंबरनाथ, जिल्हा - ठाणे</p>
+  <div class="badge">🌞 डिजिटल शालेय परिपाठ 🌞</div>
+  <div><a class="admin-link" href="/admin.html">ॲडमिन पॅनेल</a></div>
 </header>
 
 <nav>
-<a href="#paripath">परिपाठ</a>
-<a href="#thought">सुविचार</a>
-<a href="#news">बातम्या</a>
-<a href="#about">आमच्याविषयी</a>
+  <a href="#paripath">परिपाठ</a>
+  <a href="#thought">सुविचार</a>
+  <a href="#special">विशेष / सामान्यज्ञान</a>
+  <a href="#news">बातम्या</a>
+  <a href="#about">आमच्याविषयी</a>
 </nav>
 
 <main>
-<section class="card hero">
-<h2>आजचा शालेय परिपाठ</h2>
-<p>ज्ञान, संस्कार आणि शिस्त यांचा सुंदर संगम!</p>
-<p>चला, आजचा दिवस आनंदाने आणि उत्साहाने सुरू करूया.</p>
-</section>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <label for="paripath-date">तारीख:</label>
+      <input type="date" id="paripath-date">
+      <button type="button" class="btn" id="load-btn">पाहा</button>
+      <button type="button" class="btn secondary" id="today-btn">आजचा</button>
+    </div>
+    <div class="status" id="status-text">लोड होत आहे...</div>
+  </div>
 
-<section class="card" id="paripath">
-<h2>📚 दैनिक परिपाठ</h2>
-<p>१. ईशस्तवन / प्रार्थना</p>
-<p>२. प्रतिज्ञा</p>
-<p>३. दिनविशेष</p>
-<p>४. आजचा सुविचार</p>
-<p>५. बातम्या</p>
-<p>६. सामान्यज्ञान प्रश्न</p>
-<p>७. राष्ट्रगीत</p>
-</section>
+  <section class="card hero">
+    <h2 id="hero-title">आजचा शालेय परिपाठ</h2>
+    <p>ज्ञान, संस्कार आणि शिस्त यांचा सुंदर संगम!</p>
+    <p>चला, आजचा दिवस आनंदाने आणि उत्साहाने सुरू करूया.</p>
+  </section>
 
-<section class="card" id="thought">
-<h2>💡 आजचा सुविचार</h2>
-<p>“कष्टाशिवाय यश मिळत नाही आणि प्रयत्नांशिवाय स्वप्न पूर्ण होत नाही.”</p>
-</section>
+  <section class="card" id="paripath">
+    <h2>📚 दैनिक परिपाठ व प्रार्थना</h2>
+    <p>१. ईशस्तवन / प्रार्थना &nbsp;|&nbsp; २. प्रतिज्ञा &nbsp;|&nbsp; ३. दिनविशेष &nbsp;|&nbsp; ४. आजचा सुविचार &nbsp;|&nbsp; ५. बातम्या &nbsp;|&nbsp; ६. सामान्यज्ञान प्रश्न &nbsp;|&nbsp; ७. राष्ट्रगीत</p>
+    <div id="prayer-text">प्रार्थना / राष्ट्रगीत येथे दिसेल.</div>
+    <div class="audio-wrap" id="audio-wrap" style="display:none;">
+      <strong id="audio-label">🎧 परिपाठ ऑडिओ</strong>
+      <audio id="prayer-audio" controls preload="none"></audio>
+    </div>
+  </section>
 
-<section class="card">
-<h2>🌟 आजचा सामान्यज्ञान प्रश्न</h2>
-<p>प्रश्न: महाराष्ट्राची राजधानी कोणती?</p>
-<p>उत्तर: मुंबई.</p>
-</section>
+  <section class="card" id="thought">
+    <h2>💡 आजचा सुविचार</h2>
+    <p id="thought-text">“कष्टाशिवाय यश मिळत नाही आणि प्रयत्नांशिवाय स्वप्न पूर्ण होत नाही.”</p>
+  </section>
 
-<section class="card" id="news">
-<h2>📰 शाळेतील सूचना व बातम्या</h2>
-<p>शाळेतील विविध उपक्रम, कार्यक्रम आणि विद्यार्थ्यांच्या यशाची माहिती येथे प्रकाशित केली जाईल.</p>
-</section>
+  <section class="card" id="special">
+    <h2>🌟 विशेष / सामान्यज्ञान प्रश्न</h2>
+    <p id="special-text">प्रश्न: महाराष्ट्राची राजधानी कोणती? उत्तर: मुंबई.</p>
+  </section>
 
-<section class="card" id="about">
-<h2>🏫 आमच्या शाळेविषयी</h2>
-<p>जिल्हा परिषद शाळा, पिंपळोली ही विद्यार्थ्यांच्या सर्वांगीण विकासासाठी ज्ञान, संस्कार आणि गुणवत्तापूर्ण शिक्षण देणारी शाळा आहे.</p>
-</section>
+  <section class="card" id="news">
+    <h2>📰 शाळेतील सूचना व बातम्या</h2>
+    <p id="news-text">शाळेतील विविध उपक्रम, कार्यक्रम आणि विद्यार्थ्यांच्या यशाची माहिती येथे प्रकाशित केली जाईल.</p>
+    <div class="meta" id="updated-at"></div>
+  </section>
+
+  <section class="card" id="about">
+    <h2>🏫 आमच्या शाळेविषयी</h2>
+    <p>जिल्हा परिषद शाळा, पिंपळोळी ही विद्यार्थ्यांच्या सर्वांगीण विकासासाठी ज्ञान, संस्कार आणि गुणवत्तापूर्ण शिक्षण देणारी शाळा आहे.</p>
+  </section>
 </main>
 
 <footer>
-<p>जिल्हा परिषद शाळा, पिंपळोली</p>
-<p>वेबसाइट निर्मिती: मनोज मुरलीधर घागस</p>
-<p>© 2026 सर्व हक्क सुरक्षित</p>
+  <p>जिल्हा परिषद शाळा, पिंपळोळी</p>
+  <p>वेबसाइट निर्मिती: मनोज मुरलीधर घागस</p>
+  <p>© 2026 सर्व हक्क सुरक्षित</p>
 </footer>
+
+<script>
+const dateInput = document.getElementById("paripath-date");
+const statusText = document.getElementById("status-text");
+const heroTitle = document.getElementById("hero-title");
+const prayerTextEl = document.getElementById("prayer-text");
+const audioWrap = document.getElementById("audio-wrap");
+const audioLabel = document.getElementById("audio-label");
+const audioEl = document.getElementById("prayer-audio");
+const thoughtEl = document.getElementById("thought-text");
+const specialEl = document.getElementById("special-text");
+const newsEl = document.getElementById("news-text");
+const updatedAtEl = document.getElementById("updated-at");
+
+function getTodayIST() {
+  const now = new Date();
+  const ist = new Date(now.getTime() + (5.5 * 60 * 60 * 1000));
+  return ist.toISOString().slice(0, 10);
+}
+
+function renderAudioOrText(prayerVal) {
+  const raw = (prayerVal || "").trim();
+  if (!raw) {
+    prayerTextEl.textContent = "प्रार्थना / राष्ट्रगीत येथे दिसेल.";
+    audioWrap.style.display = "none";
+    audioEl.pause();
+    audioEl.removeAttribute("src");
+    return;
+  }
+
+  const match = raw.match(/https?:\/\/\S+/i);
+  if (match) {
+    const audioUrl = match[0];
+    const caption = raw.replace(audioUrl, "").trim();
+    prayerTextEl.textContent = caption || "ऑडिओ परिपाठ उपलब्ध आहे:";
+    audioLabel.textContent = caption ? "🎧 " + caption : "🎧 प्रार्थना / राष्ट्रगीत ऑडिओ";
+    audioEl.src = audioUrl;
+    audioWrap.style.display = "block";
+  } else {
+    prayerTextEl.textContent = raw;
+    audioWrap.style.display = "none";
+    audioEl.pause();
+    audioEl.removeAttribute("src");
+  }
+}
+
+async function loadParipath(dateStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
+  statusText.textContent = "डेटा तपासत आहे...";
+  heroTitle.textContent = "परिपाठ — " + dateStr;
+
+  try {
+    const res = await fetch("/api/paripath?date=" + encodeURIComponent(dateStr), { cache: "no-store" });
+    if (!res.ok) {
+      statusText.textContent = "डेटा लोड करता आला नाही (" + res.status + ")";
+      return;
+    }
+    const data = await res.json();
+
+    if (!data || !data.date) {
+      statusText.textContent = dateStr + " साठी नोंदी नाहीत (डिफॉल्ट मजकूर).";
+      renderAudioOrText("");
+      updatedAtEl.textContent = "";
+      return;
+    }
+
+    renderAudioOrText(data.prayer);
+    if (data.thought) thoughtEl.textContent = data.thought;
+    if (data.special) specialEl.textContent = data.special;
+    if (data.news) newsEl.textContent = data.news;
+
+    updatedAtEl.textContent = data.updated_at ? "अद्यतन: " + data.updated_at : "";
+    statusText.textContent = dateStr + " चा परिपाठ लोड झाला.";
+  } catch (err) {
+    statusText.textContent = "नेटवर्क एरर: " + err.message;
+  }
+}
+
+document.getElementById("load-btn").addEventListener("click", () => loadParipath(dateInput.value));
+document.getElementById("today-btn").addEventListener("click", () => {
+  const t = getTodayIST();
+  dateInput.value = t;
+  loadParipath(t);
+});
+
+const initialDate = getTodayIST();
+dateInput.value = initialDate;
+loadParipath(initialDate);
+</script>
 </body>
 </html>

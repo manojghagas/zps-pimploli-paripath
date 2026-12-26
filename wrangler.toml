@@ -1,0 +1,17 @@
+name = "marathi-school-assembly"
+main = "src/worker.js"
+compatibility_date = "2026-12-26"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "marathi-school-assembly"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "marathi-school-audio"

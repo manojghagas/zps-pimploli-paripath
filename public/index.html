@@ -1,198 +1,390 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>डिजिटल शालेय परिपाठ | जि.प. शाळा, पिंपळोळी</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans Devanagari",Arial,sans-serif;background:#eef3f9;color:#1f2d3d;line-height:1.6}
-header{background:linear-gradient(125deg,#0f4c81,#1785b8);color:#fff;text-align:center;padding:28px 16px}
-header h1{font-size:26px;margin:6px 0}
-header p{margin:5px 0;font-size:15px}
-.badge{display:inline-block;background:rgba(255,255,255,.18);padding:5px 14px;border-radius:999px;font-size:14px;margin-top:6px}
-nav{background:#fff;padding:12px;text-align:center;box-shadow:0 2px 10px rgba(15,76,129,.08);position:sticky;top:0;z-index:10}
-nav a{color:#0f4c81;text-decoration:none;font-weight:700;margin:0 10px;font-size:14px}
-nav a:hover{text-decoration:underline}
-main{max-width:920px;margin:20px auto;padding:0 14px 28px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.06);margin-bottom:16px}
-.toolbar-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.toolbar label{font-weight:700;color:#0f4c81;font-size:14px}
-.toolbar input[type="date"]{padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
-.btn{background:#0f4c81;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
-.btn.secondary{background:#e2e8f0;color:#1e293b}
-.status{font-size:13px;color:#475569}
-.card{background:#fff;padding:20px 22px;margin:14px 0;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
-h2{color:#0f4c81;margin:0 0 10px;font-size:20px}
-.hero{text-align:center;background:linear-gradient(180deg,#fff7e6,#ffefd1);border:1px solid #f6d59b}
-.hero h2{color:#b45309;font-size:23px}
-.audio-wrap{margin-top:12px;padding:12px;background:#f8fafc;border:1px solid #dbeafe;border-radius:10px}
-.audio-wrap audio{width:100%;margin-top:6px}
-.meta{font-size:12px;color:#64748b;margin-top:8px}
-.admin-link{display:inline-block;margin-top:8px;color:#fff;background:#0284c7;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700}
-footer{text-align:center;background:#0f4c81;color:#fff;padding:22px 14px}
-footer p{margin:4px 0;font-size:14px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>डिजिटल शालेय परिपाठ — जि.प. शाळा पिंपळोली</title>
+  <style>
+    :root {
+      --bg: #07120e;
+      --card: #10211b;
+      --card-2: #152b23;
+      --border: #1e3d32;
+      --green: #0f9d58;
+      --green-2: #16b868;
+      --text: #eef7f2;
+      --muted: #98b3a7;
+      --badge: #133c29;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 14px; }
+    .header {
+      display: flex; gap: 12px; align-items: center;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px;
+    }
+    .logo {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--badge); border: 2px solid var(--green-2);
+      display: grid; place-items: center; font-weight: 700; flex-shrink: 0;
+    }
+    .title { margin: 0; font-size: 20px; font-weight: 800; }
+    .sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .controls { display: grid; grid-template-columns: 145px 1fr; gap: 10px; margin-top: 12px; }
+    select, .btn-play {
+      border-radius: 12px; border: 1px solid var(--border);
+      font-size: 14px; font-weight: 700; padding: 12px; color: #fff;
+    }
+    select { background: var(--card); }
+    .btn-play {
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      border: none; cursor: pointer;
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: var(--card); padding: 6px; border-radius: 14px;
+      border: 1px solid var(--border); margin-top: 12px;
+    }
+    .tab {
+      background: transparent; color: var(--muted); border: none;
+      padding: 10px 6px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: var(--green); color: #fff; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 6px; }
+    .chip {
+      white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      font-size: 13px; cursor: pointer;
+    }
+    .chip.active { background: var(--badge); border-color: var(--green-2); color: #7ef0b4; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin: 10px 0; color: var(--muted); font-size: 13px;
+    }
+    .toolbar button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 12px;
+    }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; cursor: pointer;
+    }
+    .item.playing { border-color: var(--green-2); background: var(--card-2); }
+    .num {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--badge); color: #5ce09b; font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .meta { flex: 1; min-width: 0; }
+    .name { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--green); color: #fff; }
+    .cat { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .fav { background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; }
+    .fav.active { color: #ff5c8a; }
+    .reading-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 10px;
+    }
+    .reading-card h3 { margin: 0 0 6px; font-size: 15px; color: #7ef0b4; }
+    .mini-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #0c1b15; border-top: 1px solid var(--border);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .mini-status { font-size: 13px; color: var(--muted); }
+    .mini-actions { display: flex; gap: 8px; }
+    .mini-btn {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; cursor: pointer; font-weight: 700;
+    }
+    .mini-btn.primary { background: var(--green); border: none; }
+    dialog {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 16px; max-width: 520px; width: calc(100% - 24px); padding: 16px;
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.65); }
+    pre { white-space: pre-wrap; font-family: inherit; line-height: 1.6; }
+  </style>
 </head>
 <body>
-<header>
-  <p>🙏 शुभ प्रभात 🙏</p>
-  <h1>जिल्हा परिषद शाळा, पिंपळोळी</h1>
-  <p>तालुका - अंबरनाथ, जिल्हा - ठाणे</p>
-  <div class="badge">🌞 डिजिटल शालेय परिपाठ 🌞</div>
-  <div><a class="admin-link" href="/admin.html">ॲडमिन पॅनेल</a></div>
-</header>
-
-<nav>
-  <a href="#paripath">परिपाठ</a>
-  <a href="#thought">सुविचार</a>
-  <a href="#special">विशेष / सामान्यज्ञान</a>
-  <a href="#news">बातम्या</a>
-  <a href="#about">आमच्याविषयी</a>
-</nav>
-
-<main>
-  <div class="toolbar">
-    <div class="toolbar-left">
-      <label for="paripath-date">तारीख:</label>
-      <input type="date" id="paripath-date">
-      <button type="button" class="btn" id="load-btn">पाहा</button>
-      <button type="button" class="btn secondary" id="today-btn">आजचा</button>
+  <div class="wrap">
+    <div class="header">
+      <div class="logo">परिपाठ</div>
+      <div>
+        <h1 class="title">डिजिटल शालेय परिपाठ</h1>
+        <p class="sub">जि.प. शाळा, पिंपळोली (ता. अंबरनाथ, जि. ठाणे) · <a href="/admin.html" style="color:#7ef0b4;">ॲडमिन</a></p>
+      </div>
     </div>
-    <div class="status" id="status-text">लोड होत आहे...</div>
+
+    <div class="controls">
+      <select id="daySelect" aria-label="वार निवडा">
+        <option value="1">आज: सोमवार</option>
+        <option value="2">आज: मंगलवार</option>
+        <option value="3">आज: बुधवार</option>
+        <option value="4">आज: गुरुवार</option>
+        <option value="5">आज: शुक्रवार</option>
+        <option value="6">आज: शनिवार</option>
+        <option value="0">आज: रविवार</option>
+      </select>
+      <button class="btn-play" id="playAllBtn">▶ संपूर्ण परिपाठ सुरू करा</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="list">परिपाठ यादी</button>
+      <button class="tab" data-tab="weekly">वारानुसार प्रार्थना</button>
+      <button class="tab" data-tab="reading">आजचे परिपाठ वाचन</button>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="daily">दैनिक परिपाठ</button>
+      <button class="chip" data-cat="all">सर्व गाणी</button>
+      <button class="chip" data-cat="welcome">स्वागतगीत व शुभेच्छा</button>
+      <button class="chip" data-cat="patriotic">देशभक्तीपर गीते</button>
+    </div>
+
+    <div class="toolbar">
+      <span id="hintText">नावावर क्लिक करून सुरू करा</span>
+      <div>
+        <button id="toggleSelectBtn">+ घटक निवडा</button>
+        <button id="reorderBtn">↕ क्रम बदला</button>
+      </div>
+    </div>
+
+    <div class="list" id="list"></div>
+    <div id="readingView" style="display:none;"></div>
   </div>
 
-  <section class="card hero">
-    <h2 id="hero-title">आजचा शालेय परिपाठ</h2>
-    <p>ज्ञान, संस्कार आणि शिस्त यांचा सुंदर संगम!</p>
-    <p>चला, आजचा दिवस आनंदाने आणि उत्साहाने सुरू करूया.</p>
-  </section>
-
-  <section class="card" id="paripath">
-    <h2>📚 दैनिक परिपाठ व प्रार्थना</h2>
-    <p>१. ईशस्तवन / प्रार्थना &nbsp;|&nbsp; २. प्रतिज्ञा &nbsp;|&nbsp; ३. दिनविशेष &nbsp;|&nbsp; ४. आजचा सुविचार &nbsp;|&nbsp; ५. बातम्या &nbsp;|&nbsp; ६. सामान्यज्ञान प्रश्न &nbsp;|&nbsp; ७. राष्ट्रगीत</p>
-    <div id="prayer-text">प्रार्थना / राष्ट्रगीत येथे दिसेल.</div>
-    <div class="audio-wrap" id="audio-wrap" style="display:none;">
-      <strong id="audio-label">🎧 परिपाठ ऑडिओ</strong>
-      <audio id="prayer-audio" controls preload="none"></audio>
+  <div class="mini-bar">
+    <div>
+      <div id="nowTitle" style="font-weight:700;font-size:14px;">कोणतेही गाणे निवडलेले नाही</div>
+      <div id="nowStatus" class="mini-status">तयार</div>
     </div>
-  </section>
+    <div class="mini-actions">
+      <button class="mini-btn" id="lyricsBtn">📖 वाचा/Lyrics</button>
+      <button class="mini-btn primary" id="stopBtn">⏹ थांबवा</button>
+    </div>
+  </div>
 
-  <section class="card" id="thought">
-    <h2>💡 आजचा सुविचार</h2>
-    <p id="thought-text">“कष्टाशिवाय यश मिळत नाही आणि प्रयत्नांशिवाय स्वप्न पूर्ण होत नाही.”</p>
-  </section>
+  <dialog id="lyricsDialog">
+    <h3 id="lyricsTitle" style="margin-top:0;">बोल / Lyrics</h3>
+    <pre id="lyricsBody"></pre>
+    <button class="mini-btn primary" onclick="document.getElementById('lyricsDialog').close()">बंद करा</button>
+  </dialog>
 
-  <section class="card" id="special">
-    <h2>🌟 विशेष / सामान्यज्ञान प्रश्न</h2>
-    <p id="special-text">प्रश्न: महाराष्ट्राची राजधानी कोणती? उत्तर: मुंबई.</p>
-  </section>
+  <audio id="audioPlayer" preload="none"></audio>
 
-  <section class="card" id="news">
-    <h2>📰 शाळेतील सूचना व बातम्या</h2>
-    <p id="news-text">शाळेतील विविध उपक्रम, कार्यक्रम आणि विद्यार्थ्यांच्या यशाची माहिती येथे प्रकाशित केली जाईल.</p>
-    <div class="meta" id="updated-at"></div>
-  </section>
+  <script>
+    const WEEKLY_PRAYERS = {
+      1: { title: "सोमवार प्रार्थना", audio: "/audio/mon.mp3", lyrics: "येथे सोमवार प्रार्थनेचे बोल टाका." },
+      2: { title: "मंगळवार प्रार्थना", audio: "/audio/tue.mp3", lyrics: "येथे मंगळवार प्रार्थनेचे बोल टाका." },
+      3: { title: "बुधवार प्रार्थना", audio: "/audio/wed.mp3", lyrics: "येथे बुधवार प्रार्थनेचे बोल टाका." },
+      4: { title: "गुरुवार प्रार्थना", audio: "/audio/thu.mp3", lyrics: "येथे गुरुवार प्रार्थनेचे बोल टाका." },
+      5: { title: "शुक्रवार प्रार्थना", audio: "/audio/fri.mp3", lyrics: "येथे शुक्रवार प्रार्थनेचे बोल टाका." },
+      6: { title: "सुबह सवेरे लेकर तेरा नाम प्रभू", audio: "/audio/sat.mp3", lyrics: "सुबह सवेरे लेकर तेरा नाम प्रभू..." },
+      0: { title: "रविवार विशेष प्रार्थना", audio: "/audio/sun.mp3", lyrics: "येथे रविवार प्रार्थनेचे बोल टाका." }
+    };
 
-  <section class="card" id="about">
-    <h2>🏫 आमच्या शाळेविषयी</h2>
-    <p>जिल्हा परिषद शाळा, पिंपळोळी ही विद्यार्थ्यांच्या सर्वांगीण विकासासाठी ज्ञान, संस्कार आणि गुणवत्तापूर्ण शिक्षण देणारी शाळा आहे.</p>
-  </section>
-</main>
+    const BASE_ITEMS = [
+      { id: "anthem", title: "राष्ट्रगीत (जन गण मन)", cat: "मुख्य परिपाठ", group: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
+      { id: "state", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", cat: "महाराष्ट्र राज्यगीत", group: "daily", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
+      { id: "pledge", title: "प्रतिज्ञा (भारत माझा देश आहे)", cat: "राष्ट्रीय प्रतिज्ञा (मराठी)", group: "daily", audio: "", lyrics: "भारत माझा देश आहे. सारे भारतीय माझे बांधव आहेत..." },
+      { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", cat: "भारताचे संविधान", group: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
+      { id: "weekly", title: "वारानुसार प्रार्थना", cat: "वारानुसार प्रार्थना", group: "daily", isWeekly: true },
+      { id: "pasaydan", title: "पसायदान", cat: "संत ज्ञानेश्वर महाराज", group: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
+      { id: "welcome1", title: "स्वागत गीत", cat: "स्वागतगीत व शुभेच्छा", group: "welcome", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." },
+      { id: "desh1", title: "ऐ मेरे वतन के लोगों", cat: "देशभक्तीपर गीते", group: "patriotic", audio: "/audio/desh.mp3", lyrics: "देशभक्तीपर गीत..." }
+    ];
 
-<footer>
-  <p>जिल्हा परिषद शाळा, पिंपळोळी</p>
-  <p>वेबसाइट निर्मिती: मनोज मुरलीधर घागस</p>
-  <p>© 2026 सर्व हक्क सुरक्षित</p>
-</footer>
+    let currentDay = new Date().getDay();
+    let currentTab = "list";
+    let currentCat = "daily";
+    let selectMode = false;
+    let selectedIds = new Set();
+    let favIds = new Set(JSON.parse(localStorage.getItem("paripath_favs") || "[]"));
+    let orderIds = JSON.parse(localStorage.getItem("paripath_order") || "null");
+    let queue = [];
+    let qIndex = 0;
+    let isPlaying = false;
+    let todayData = {};
 
-<script>
-const dateInput = document.getElementById("paripath-date");
-const statusText = document.getElementById("status-text");
-const heroTitle = document.getElementById("hero-title");
-const prayerTextEl = document.getElementById("prayer-text");
-const audioWrap = document.getElementById("audio-wrap");
-const audioLabel = document.getElementById("audio-label");
-const audioEl = document.getElementById("prayer-audio");
-const thoughtEl = document.getElementById("thought-text");
-const specialEl = document.getElementById("special-text");
-const newsEl = document.getElementById("news-text");
-const updatedAtEl = document.getElementById("updated-at");
+    const daySelect = document.getElementById("daySelect");
+    daySelect.value = String(currentDay);
 
-function getTodayIST() {
-  const now = new Date();
-  const ist = new Date(now.getTime() + (5.5 * 60 * 60 * 1000));
-  return ist.toISOString().slice(0, 10);
-}
-
-function renderAudioOrText(prayerVal) {
-  const raw = (prayerVal || "").trim();
-  if (!raw) {
-    prayerTextEl.textContent = "प्रार्थना / राष्ट्रगीत येथे दिसेल.";
-    audioWrap.style.display = "none";
-    audioEl.pause();
-    audioEl.removeAttribute("src");
-    return;
-  }
-
-  const match = raw.match(/https?:\/\/\S+/i);
-  if (match) {
-    const audioUrl = match[0];
-    const caption = raw.replace(audioUrl, "").trim();
-    prayerTextEl.textContent = caption || "ऑडिओ परिपाठ उपलब्ध आहे:";
-    audioLabel.textContent = caption ? "🎧 " + caption : "🎧 प्रार्थना / राष्ट्रगीत ऑडिओ";
-    audioEl.src = audioUrl;
-    audioWrap.style.display = "block";
-  } else {
-    prayerTextEl.textContent = raw;
-    audioWrap.style.display = "none";
-    audioEl.pause();
-    audioEl.removeAttribute("src");
-  }
-}
-
-async function loadParipath(dateStr) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
-  statusText.textContent = "डेटा तपासत आहे...";
-  heroTitle.textContent = "परिपाठ — " + dateStr;
-
-  try {
-    const res = await fetch("/api/paripath?date=" + encodeURIComponent(dateStr), { cache: "no-store" });
-    if (!res.ok) {
-      statusText.textContent = "डेटा लोड करता आला नाही (" + res.status + ")";
-      return;
-    }
-    const data = await res.json();
-
-    if (!data || !data.date) {
-      statusText.textContent = dateStr + " साठी नोंदी नाहीत (डिफॉल्ट मजकूर).";
-      renderAudioOrText("");
-      updatedAtEl.textContent = "";
-      return;
+    function getOrderedItems() {
+      const map = new Map(BASE_ITEMS.map(x => [x.id, x]));
+      const list = orderIds
+        ? [...orderIds.map(id => map.get(id)).filter(Boolean), ...BASE_ITEMS.filter(x => !orderIds.includes(x.id))]
+        : [...BASE_ITEMS];
+      return list.map(item => {
+        if (!item.isWeekly) return item;
+        const wp = WEEKLY_PRAYERS[currentDay] || WEEKLY_PRAYERS[1];
+        return { ...item, title: wp.title, audio: wp.audio, lyrics: wp.lyrics, badge: daySelect.options[daySelect.selectedIndex].text.replace("आज: ", "") };
+      });
     }
 
-    renderAudioOrText(data.prayer);
-    if (data.thought) thoughtEl.textContent = data.thought;
-    if (data.special) specialEl.textContent = data.special;
-    if (data.news) newsEl.textContent = data.news;
+    function render() {
+      const listEl = document.getElementById("list");
+      const readingEl = document.getElementById("readingView");
+      if (currentTab === "reading") {
+        listEl.style.display = "none";
+        readingEl.style.display = "block";
+        readingEl.innerHTML = `
+          <div class="reading-card"><h3>आजचा सुविचार</h3><p>${todayData.thought || "माहिती उपलब्ध नाही."}</p></div>
+          <div class="reading-card"><h3>शाळेतील सूचना व बातम्या</h3><p>${todayData.news || "माहिती उपलब्ध नाही."}</p></div>
+          <div class="reading-card"><h3>विशेष / सामान्यज्ञान</h3><p>${todayData.special || "माहिती उपलब्ध नाही."}</p></div>
+        `;
+        return;
+      }
+      listEl.style.display = "flex";
+      readingEl.style.display = "none";
 
-    updatedAtEl.textContent = data.updated_at ? "अद्यतन: " + data.updated_at : "";
-    statusText.textContent = dateStr + " चा परिपाठ लोड झाला.";
-  } catch (err) {
-    statusText.textContent = "नेटवर्क एरर: " + err.message;
-  }
-}
+      let items = getOrderedItems();
+      if (currentTab === "weekly") {
+        items = Object.entries(WEEKLY_PRAYERS).map(([d, wp], i) => ({
+          id: "wk-" + d, title: wp.title, cat: "वारानुसार प्रार्थना", audio: wp.audio, lyrics: wp.lyrics, badge: ["रवि","सोम","मंगळ","बुध","गुरु","शुक्र","शनि"][d]
+        }));
+      } else if (currentCat !== "all") {
+        items = items.filter(x => x.group === currentCat);
+      }
 
-document.getElementById("load-btn").addEventListener("click", () => loadParipath(dateInput.value));
-document.getElementById("today-btn").addEventListener("click", () => {
-  const t = getTodayIST();
-  dateInput.value = t;
-  loadParipath(t);
-});
+      listEl.innerHTML = "";
+      items.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "item" + (queue[qIndex - 1]?.id === item.id && isPlaying ? " playing" : "");
+        const isFav = favIds.has(item.id);
+        const isSel = selectedIds.has(item.id);
+        div.innerHTML = `
+          <div class="num">${selectMode ? (isSel ? "✓" : "○") : (idx + 1)}</div>
+          <div class="meta">
+            <div class="name">${item.title} ${item.badge ? `<span class="tag">${item.badge}</span>` : ""}</div>
+            <div class="cat">${item.cat}</div>
+          </div>
+          <button class="fav ${isFav ? "active" : ""}" title="आवडते">♥</button>
+        `;
+        div.querySelector(".fav").addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (favIds.has(item.id)) favIds.delete(item.id); else favIds.add(item.id);
+          localStorage.setItem("paripath_favs", JSON.stringify([...favIds]));
+          render();
+        });
+        div.addEventListener("click", () => {
+          if (selectMode) {
+            if (selectedIds.has(item.id)) selectedIds.delete(item.id); else selectedIds.add(item.id);
+            render();
+          } else {
+            startQueue([item]);
+          }
+        });
+        listEl.appendChild(div);
+      });
+    }
 
-const initialDate = getTodayIST();
-dateInput.value = initialDate;
-loadParipath(initialDate);
-</script>
+    function speakText(text, done) {
+      if (!text || !("speechSynthesis" in window)) return done();
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "mr-IN";
+      u.onend = done;
+      u.onerror = done;
+      window.speechSynthesis.speak(u);
+    }
+
+    function playNext() {
+      if (!isPlaying || qIndex >= queue.length) {
+        isPlaying = false;
+        document.getElementById("nowStatus").textContent = "पूर्ण परिपाठ संपला.";
+        render();
+        return;
+      }
+      const item = queue[qIndex++];
+      document.getElementById("nowTitle").textContent = item.title;
+      document.getElementById("nowStatus").textContent = "वाजत आहे...";
+      document.getElementById("lyricsTitle").textContent = item.title;
+      document.getElementById("lyricsBody").textContent = item.lyrics || item.text || "बोल उपलब्ध नाहीत.";
+      render();
+
+      const audio = document.getElementById("audioPlayer");
+      if (item.audio) {
+        audio.src = item.audio;
+        audio.onended = playNext;
+        audio.onerror = () => speakText(item.lyrics, playNext);
+        audio.play().catch(() => speakText(item.lyrics, playNext));
+      } else {
+        speakText(item.text || item.lyrics, playNext);
+      }
+    }
+
+    function startQueue(items) {
+      stopAll(false);
+      queue = items;
+      qIndex = 0;
+      isPlaying = true;
+      playNext();
+    }
+
+    function stopAll(updateText = true) {
+      isPlaying = false;
+      const audio = document.getElementById("audioPlayer");
+      audio.pause();
+      audio.currentTime = 0;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (updateText) document.getElementById("nowStatus").textContent = "थांबवले.";
+    }
+
+    async function loadTodayParipath() {
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        const res = await fetch(`/api/paripath?date=${today}`);
+        if (res.ok) todayData = await res.json();
+      } catch {}
+    }
+
+    daySelect.addEventListener("change", () => { currentDay = Number(daySelect.value); render(); });
+    document.getElementById("playAllBtn").addEventListener("click", () => {
+      const base = selectedIds.size ? getOrderedItems().filter(x => selectedIds.has(x.id)) : getOrderedItems().filter(x => x.group === "daily");
+      const extras = [];
+      if (todayData.thought) extras.push({ id: "thought", title: "आजचा सुविचार", text: todayData.thought });
+      if (todayData.news) extras.push({ id: "news", title: "शाळेतील सूचना व बातम्या", text: todayData.news });
+      if (todayData.special) extras.push({ id: "special", title: "विशेष / सामान्यज्ञान", text: todayData.special });
+      startQueue([...base, ...extras]);
+    });
+    document.getElementById("stopBtn").addEventListener("click", () => stopAll(true));
+    document.getElementById("lyricsBtn").addEventListener("click", () => document.getElementById("lyricsDialog").showModal());
+    document.getElementById("toggleSelectBtn").addEventListener("click", () => { selectMode = !selectMode; render(); });
+    document.getElementById("reorderBtn").addEventListener("click", () => {
+      const items = getOrderedItems();
+      if (items.length > 1) {
+        const first = items.shift();
+        items.push(first);
+        orderIds = items.map(x => x.id);
+        localStorage.setItem("paripath_order", JSON.stringify(orderIds));
+        render();
+      }
+    });
+    document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentTab = btn.dataset.tab;
+      render();
+    }));
+    document.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCat = btn.dataset.cat;
+      currentTab = "list";
+      render();
+    }));
+
+    loadTodayParipath().then(render);
+  </script>
 </body>
 </html>

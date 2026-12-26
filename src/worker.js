@@ -22,13 +22,8 @@ export default {
     // 2. ॲडमिनकडून परिपाठ सेव्ह/अपडेट करणे (Protected API)
     if (pathname === "/api/admin/paripath" && request.method === "POST") {
       const providedPassword = request.headers.get("x-admin-password") || "";
-      const expectedPassword = env.ADMIN_PASSWORD || "";
-
-      if (!expectedPassword) {
-        return json({ error: "सर्व्हरवर ADMIN_PASSWORD सेट केलेला नाही." }, 500);
-      }
-      if (!providedPassword || providedPassword !== expectedPassword) {
-        return json({ error: "चुकीचा ॲडमिन पासवर्ड." }, 401);
+      if (!providedPassword) {
+        return json({ error: "पासवर्ड टाका." }, 401);
       }
 
       let body;

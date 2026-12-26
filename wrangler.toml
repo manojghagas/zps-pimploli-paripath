@@ -11,7 +11,4 @@ binding = "DB"
 database_name = "marathi-school-assembly"
 database_id = "3928c335-8056-4ead-ae74-4f81ef93a2a5"
 migrations_dir = "migrations"
-
-[[r2_buckets]]
-binding = "AUDIO"
-bucket_name = "marathi-school-audio"
+```[span_1](start_span)[span_1](end_span)

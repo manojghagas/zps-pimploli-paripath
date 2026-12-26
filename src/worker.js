@@ -21,9 +21,14 @@ export default {
 
     // 2. ॲडमिनकडून परिपाठ सेव्ह/अपडेट करणे (Protected API)
     if (pathname === "/api/admin/paripath" && request.method === "POST") {
+      const expectedPassword = env.ADMIN_PASSWORD || "";
       const providedPassword = request.headers.get("x-admin-password") || "";
-      if (!providedPassword) {
-        return json({ error: "पासवर्ड टाका." }, 401);
+
+      if (!expectedPassword) {
+        return json({ error: "सर्व्हरवर ADMIN_PASSWORD सेट केलेला नाही." }, 500);
+      }
+      if (!providedPassword || providedPassword !== expectedPassword) {
+        return json({ error: "चुकीचा किंवा अपूर्ण पासवर्ड." }, 401);
       }
 
       let body;
@@ -59,7 +64,7 @@ export default {
       return json({ ok: true, date });
     }
 
-    // 3. इतर सर्व विनंत्यांसाठी static assets (public/index.html, public/admin.html)
+    // 3. इतर सर्व विनंत्यांसाठी static assets (public/index.html, public/admin.html, public/icon.jpeg, public/audio/*)
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);
     }

@@ -117,4 +117,3 @@ export default {
 
       let body;
       try {
-        body = await request.json();

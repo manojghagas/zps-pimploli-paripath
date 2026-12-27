@@ -1,7 +1,7 @@
 const SAFE_NEWS = {
   intl: [
     "आंतरराष्ट्रीय विज्ञान व अंतराळ क्षेत्रातील नवे उपक्रम.",
-    "जागतिक पर्यावरण व शाश्वत ऊर्जेसाठी विविध देशांचे पुढाकार."
+    "जागतिक पर्यावरण संवर्धन व शाश्वत ऊर्जेसाठी विविध देशांचे पुढाकार."
   ],
   national: [
     "इस्रो व भारतीय संशोधन संस्थांचे शैक्षणिक आणि तांत्रिक प्रकल्प.",
@@ -12,6 +12,51 @@ const SAFE_NEWS = {
     "शालेय क्रीडा स्पर्धांमधून नव्या खेळाडूंना प्रोत्साहन."
   ]
 };
+
+const BLOCK_WORDS = [
+  "murder", "killed", "rape", "crime", "arrest", "scam", "riot", "terror", "suicide", "accident", "shooting",
+  "खून", "हत्या", "बलात्कार", "गुन्हा", "अटक", "अपघात", "आत्महत्या", "दंगल", "गोळीबार", "घोटाळा", "मृत्यू"
+];
+
+function isSafeTitle(title) {
+  const t = String(title || "").toLowerCase();
+  return !BLOCK_WORDS.some((w) => t.includes(w));
+}
+
+function decodeXml(str) {
+  return String(str || "")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .trim();
+}
+
+async function fetchFeed(feedUrl, fallback, limit = 3) {
+  try {
+    const res = await fetch(feedUrl, {
+      headers: { "User-Agent": "Mozilla/5.0 (ZPSchoolAssemblyBot)" }
+    });
+    if (!res.ok) return fallback;
+    const xml = await res.text();
+    const matches = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
+    const out = [];
+    for (let i = 0; i < matches.length; i++) {
+      const m = matches[i].match(/<title>([\s\S]*?)<\/title>/);
+      if (!m) continue;
+      const clean = decodeXml(m[1]).replace(/\s*-\s*[^-]+$/, "").trim();
+      if (clean && isSafeTitle(clean) && out.indexOf(clean) === -1) {
+        out.push(clean);
+        if (out.length >= limit) break;
+      }
+    }
+    return out.length ? out : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -29,20 +74,42 @@ export default {
     const { pathname, searchParams } = url;
 
     if (pathname === "/api/news" && request.method === "GET") {
-      return new Response(
+      const cache = caches.default;
+      const cacheKey = new Request(url.origin + "/api/news?v=live1", { method: "GET" });
+      const cached = await cache.match(cacheKey);
+      if (cached) return cached;
+
+      const feeds = {
+        intl: "https://news.google.com/rss/search?q=world+science+space+UN+when:2d&hl=mr&gl=IN&ceid=IN:mr",
+        national: "https://news.google.com/rss/search?q=India+ISRO+education+awards+when:2d&hl=mr&gl=IN&ceid=IN:mr",
+        sports: "https://news.google.com/rss/search?q=cricket+hockey+badminton+olympics+India+when:2d&hl=mr&gl=IN&ceid=IN:mr"
+      };
+
+      const [intl, national, sports] = await Promise.all([
+        fetchFeed(feeds.intl, SAFE_NEWS.intl, 3),
+        fetchFeed(feeds.national, SAFE_NEWS.national, 3),
+        fetchFeed(feeds.sports, SAFE_NEWS.sports, 3)
+      ]);
+
+      const resp = new Response(
         JSON.stringify({
           updatedAt: new Date().toISOString(),
-          source: "school-safe-feed",
-          ...SAFE_NEWS
+          source: "google-rss-live",
+          intl,
+          national,
+          sports
         }),
         {
           status: 200,
           headers: {
             "Content-Type": "application/json; charset=utf-8",
-            "Cache-Control": "public, max-age=14400"
+            "Cache-Control": "public, max-age=3600"
           }
         }
       );
+
+      await cache.put(cacheKey, resp.clone());
+      return resp;
     }
 
     if (pathname === "/api/paripath" && request.method === "GET") {

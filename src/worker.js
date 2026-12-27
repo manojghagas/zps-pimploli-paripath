@@ -73,17 +73,8 @@ function pickRotated(pool, dayNum, count = 2) {
   return out;
 }
 
-function formatWordEntry(entry) {
-  if (!entry) return "";
-  if (Array.isArray(entry)) {
-    const [word, pron, ipa, mr] = entry;
-    return `${word} (${pron} · ${ipa}) — ${mr}`;
-  }
-  return `${entry.word || ""} (${entry.pron || ""} · ${entry.ipa || ""}) — ${entry.mr || ""}`.trim();
-}
-
-function getDailyWordEntry(dayNum) {
-  if (!Array.isArray(DAILY_WORDS) || DAILY_WORDS.length === 0) {
+function normalizeWordEntry(raw) {
+  if (!raw) {
     return {
       word: "Perseverance",
       pron: "पर्सिव्हिअरन्स",
@@ -91,12 +82,23 @@ function getDailyWordEntry(dayNum) {
       mr: "चिकाटी; अडचणी असूनही न थांबता केलेले सातत्यपूर्ण प्रयत्न"
     };
   }
-  const raw = DAILY_WORDS[dayNum % DAILY_WORDS.length];
   if (Array.isArray(raw)) {
     const [word, pron, ipa, mr] = raw;
     return { word, pron, ipa, mr };
   }
   return raw;
+}
+
+function formatWordEntry(entry) {
+  const item = normalizeWordEntry(entry);
+  return `${item.word || ""} (${item.pron || ""} · ${item.ipa || ""}) — ${item.mr || ""}`.trim();
+}
+
+function getDailyWordEntry(dayNum) {
+  if (!Array.isArray(DAILY_WORDS) || DAILY_WORDS.length === 0) {
+    return normalizeWordEntry(null);
+  }
+  return normalizeWordEntry(DAILY_WORDS[dayNum % DAILY_WORDS.length]);
 }
 
 function isSafeTitle(title) {
@@ -198,4 +200,124 @@ export default {
         ]
       };
 
-      const
+      const [intlRes, nationalRes, sportsRes] = await Promise.all([
+        fetchFeed(feeds.intl, fallbackIntl, 3),
+        fetchFeed(feeds.national, fallbackNational, 3),
+        fetchFeed(feeds.sports, fallbackSports, 3)
+      ]);
+
+      const anyLive = !intlRes.isFallback || !nationalRes.isFallback || !sportsRes.isFallback;
+      const payload = {
+        date: dateParam,
+        updatedAt: new Date().toISOString(),
+        source: anyLive ? "google-rss-live" : "daily-rotated-fallback",
+        intl: intlRes.items,
+        national: nationalRes.items,
+        sports: sportsRes.items,
+        diag: {
+          intl: intlRes.diag,
+          national: nationalRes.diag,
+          sports: sportsRes.diag
+        }
+      };
+
+      const resp = new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": bypassCache ? "no-store" : "public, max-age=1800"
+        }
+      });
+
+      if (!bypassCache && ctx && typeof ctx.waitUntil === "function") {
+        ctx.waitUntil(cache.put(cacheKey, resp.clone()));
+      } else if (!bypassCache) {
+        await cache.put(cacheKey, resp.clone());
+      }
+      return resp;
+    }
+
+    if (pathname === "/api/word" && request.method === "GET") {
+      const dateParam = searchParams.get("date") || new Date().toISOString().slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
+        return json({ error: "योग्य तारीख (YYYY-MM-DD) द्या." }, 400);
+      }
+      const dayNum = getDayOfYear(dateParam);
+      const entry = getDailyWordEntry(dayNum);
+      return json({
+        date: dateParam,
+        index: dayNum % (DAILY_WORDS.length || 1),
+        total: DAILY_WORDS.length || 0,
+        ...entry,
+        formatted: formatWordEntry(entry)
+      });
+    }
+
+    if (pathname === "/api/paripath" && request.method === "GET") {
+      const date = searchParams.get("date");
+      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return json({ error: "योग्य तारीख (YYYY-MM-DD) द्या." }, 400);
+      }
+      const row = await env.DB.prepare(
+        "SELECT date, prayer, thought, news, special, updated_at FROM paripath WHERE date = ?"
+      )
+        .bind(date)
+        .first();
+
+      const dayNum = getDayOfYear(date);
+      const base = row || { date };
+      const wordEntry = getDailyWordEntry(dayNum);
+
+      return json({
+        ...base,
+        thought: (base.thought && String(base.thought).trim()) || DAILY_THOUGHTS[dayNum % DAILY_THOUGHTS.length],
+        special: (base.special && String(base.special).trim()) || DAILY_SPECIALS[dayNum % DAILY_SPECIALS.length],
+        word: formatWordEntry(wordEntry),
+        wordDetail: wordEntry
+      });
+    }
+
+    if (pathname === "/api/admin/paripath" && request.method === "POST") {
+      const expectedPassword = env.ADMIN_PASSWORD || "";
+      const providedPassword = request.headers.get("x-admin-password") || "";
+      if (!expectedPassword) {
+        return json({ error: "सर्व्हरवर ADMIN_PASSWORD सेट केलेला नाही." }, 500);
+      }
+      if (!providedPassword || providedPassword !== expectedPassword) {
+        return json({ error: "चुकीचा किंवा अपूर्ण पासवर्ड." }, 401);
+      }
+
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: "अवैध JSON डेटा." }, 400);
+      }
+
+      const date = String(body.date || "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return json({ error: "योग्य तारीख आवश्यक आहे." }, 400);
+      }
+
+      await env.DB.prepare(
+        "INSERT INTO paripath (date, prayer, thought, news, special, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, datetime('now')) ON CONFLICT(date) DO UPDATE SET prayer = excluded.prayer, thought = excluded.thought, news = excluded.news, special = excluded.special, updated_at = datetime('now')"
+      )
+        .bind(
+          date,
+          String(body.prayer || ""),
+          String(body.thought || ""),
+          String(body.news || ""),
+          String(body.special || "")
+        )
+        .run();
+
+      return json({ ok: true, date });
+    }
+
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response("Not Found", { status: 404 });
+  }
+};

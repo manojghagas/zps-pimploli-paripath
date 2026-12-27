@@ -34,28 +34,42 @@ function decodeXml(str) {
     .trim();
 }
 
-async function fetchFeed(feedUrl, fallback, limit = 3) {
-  try {
-    const res = await fetch(feedUrl, {
-      headers: { "User-Agent": "Mozilla/5.0 (ZPSchoolAssemblyBot)" }
-    });
-    if (!res.ok) return fallback;
-    const xml = await res.text();
-    const matches = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
-    const out = [];
-    for (let i = 0; i < matches.length; i++) {
-      const m = matches[i].match(/<title>([\s\S]*?)<\/title>/);
-      if (!m) continue;
-      const clean = decodeXml(m[1]).replace(/\s*-\s*[^-]+$/, "").trim();
-      if (clean && isSafeTitle(clean) && out.indexOf(clean) === -1) {
-        out.push(clean);
-        if (out.length >= limit) break;
+async function fetchFeed(urls, fallback, limit = 3) {
+  const diag = [];
+  for (let u = 0; u < urls.length; u++) {
+    const feedUrl = urls[u];
+    try {
+      const res = await fetch(feedUrl, {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8"
+        }
+      });
+      const xml = await res.text();
+      if (!res.ok) {
+        diag.push(feedUrl + " -> HTTP " + res.status);
+        continue;
       }
+      const matches = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
+      const out = [];
+      for (let i = 0; i < matches.length; i++) {
+        const m = matches[i].match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        if (!m) continue;
+        const clean = decodeXml(m[1]).replace(/\s*-\s*[^-]+$/, "").trim();
+        if (clean && isSafeTitle(clean) && out.indexOf(clean) === -1) {
+          out.push(clean);
+          if (out.length >= limit) break;
+        }
+      }
+      if (out.length) {
+        return { items: out, usedUrl: feedUrl, isFallback: false, diag };
+      }
+      diag.push(feedUrl + " -> 0 items (len=" + xml.length + ")");
+    } catch (e) {
+      diag.push(feedUrl + " -> ERR " + (e && e.message ? e.message : String(e)));
     }
-    return out.length ? out : fallback;
-  } catch (e) {
-    return fallback;
   }
+  return { items: fallback, usedUrl: "fallback", isFallback: true, diag };
 }
 
 function json(data, status = 200) {
@@ -69,46 +83,67 @@ function json(data, status = 200) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname, searchParams } = url;
 
     if (pathname === "/api/news" && request.method === "GET") {
+      const bypassCache = searchParams.get("refresh") === "1";
       const cache = caches.default;
-      const cacheKey = new Request(url.origin + "/api/news?v=live1", { method: "GET" });
-      const cached = await cache.match(cacheKey);
-      if (cached) return cached;
+      const cacheKey = new Request(url.origin + "/api/news?v=live3", { method: "GET" });
+
+      if (!bypassCache) {
+        const cached = await cache.match(cacheKey);
+        if (cached) return cached;
+      }
 
       const feeds = {
-        intl: "https://news.google.com/rss/search?q=world+science+space+UN+when:2d&hl=mr&gl=IN&ceid=IN:mr",
-        national: "https://news.google.com/rss/search?q=India+ISRO+education+awards+when:2d&hl=mr&gl=IN&ceid=IN:mr",
-        sports: "https://news.google.com/rss/search?q=cricket+hockey+badminton+olympics+India+when:2d&hl=mr&gl=IN&ceid=IN:mr"
+        intl: [
+          "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en",
+          "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en"
+        ],
+        national: [
+          "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en",
+          "https://news.google.com/rss?hl=mr&gl=IN&ceid=IN:mr"
+        ],
+        sports: [
+          "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-IN&gl=IN&ceid=IN:en"
+        ]
       };
 
-      const [intl, national, sports] = await Promise.all([
+      const [intlRes, nationalRes, sportsRes] = await Promise.all([
         fetchFeed(feeds.intl, SAFE_NEWS.intl, 3),
         fetchFeed(feeds.national, SAFE_NEWS.national, 3),
         fetchFeed(feeds.sports, SAFE_NEWS.sports, 3)
       ]);
 
-      const resp = new Response(
-        JSON.stringify({
-          updatedAt: new Date().toISOString(),
-          source: "google-rss-live",
-          intl,
-          national,
-          sports
-        }),
-        {
-          status: 200,
-          headers: {
-            "Content-Type": "application/json; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          }
+      const anyLive = !intlRes.isFallback || !nationalRes.isFallback || !sportsRes.isFallback;
+      const payload = {
+        updatedAt: new Date().toISOString(),
+        source: anyLive ? "google-rss-live" : "fallback-only",
+        intl: intlRes.items,
+        national: nationalRes.items,
+        sports: sportsRes.items,
+        diag: {
+          intl: intlRes.diag,
+          national: nationalRes.diag,
+          sports: sportsRes.diag
         }
-      );
+      };
 
-      await cache.put(cacheKey, resp.clone());
+      const resp = new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": bypassCache ? "no-store" : "public, max-age=1800"
+        }
+      });
+
+      if (!bypassCache && ctx && typeof ctx.waitUntil === "function") {
+        ctx.waitUntil(cache.put(cacheKey, resp.clone()));
+      } else if (!bypassCache) {
+        await cache.put(cacheKey, resp.clone());
+      }
       return resp;
     }
 

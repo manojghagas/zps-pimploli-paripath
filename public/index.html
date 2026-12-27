@@ -210,6 +210,8 @@
     }
     .reading-card h3 { font-size: 0.9rem; font-weight: 800; color: var(--accent); margin-bottom: 5px; }
     .reading-card p { font-size: 0.95rem; white-space: pre-wrap; }
+    .reading-card ul { padding-left: 18px; margin-top: 4px; }
+    .reading-card li { font-size: 0.92rem; margin-bottom: 5px; line-height: 1.45; }
 
     .player {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
@@ -383,6 +385,14 @@
         } catch (e) {}
       }
 
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
       var now = new Date();
       var todayIso = now.toISOString().slice(0, 10);
       var rawDay = now.getDay();
@@ -392,6 +402,8 @@
       var favs = new Set(safeReadJson("p_favs", []));
       var orderIds = safeReadJson("p_order", null);
       var queue = [], qIdx = 0, playing = false, todayData = {};
+      var newsData = { intl: [], national: [], sports: [] };
+      var newsLoaded = false;
 
       var audio = document.getElementById("audioEl");
       var seekBar = document.getElementById("seekBar");
@@ -459,6 +471,20 @@
         }
       }
 
+      function newsCardHtml(heading, arr) {
+        if (!newsLoaded) {
+          return '<div class="reading-card"><h3>' + heading + '</h3><p>बातम्या लोड होत आहेत...</p></div>';
+        }
+        if (!arr || !arr.length) {
+          return '<div class="reading-card"><h3>' + heading + '</h3><p>सध्या या विभागातील मथळे उपलब्ध नाहीत.</p></div>';
+        }
+        var itemsHtml = "";
+        for (var i = 0; i < arr.length; i++) {
+          itemsHtml += "<li>" + escHtml(arr[i]) + "</li>";
+        }
+        return '<div class="reading-card"><h3>' + heading + '</h3><ul>' + itemsHtml + '</ul></div>';
+      }
+
       function render() {
         updateHeaderAndThought();
         var listEl = document.getElementById("trackList");
@@ -472,9 +498,12 @@
           listEl.style.display = "none";
           readEl.style.display = "block";
           readEl.innerHTML =
-            '<div class="reading-card"><h3>आजचा सुविचार</h3><p>' + (todayData.thought || "माहिती उपलब्ध नाही.") + '</p></div>' +
-            '<div class="reading-card"><h3>शाळेतील सूचना व बातम्या</h3><p>' + (todayData.news || "माहिती उपलब्ध नाही.") + '</p></div>' +
-            '<div class="reading-card"><h3>विशेष / सामान्यज्ञान</h3><p>' + (todayData.special || "माहिती उपलब्ध नाही.") + '</p></div>';
+            '<div class="reading-card"><h3>आजचा सुविचार</h3><p>' + escHtml(todayData.thought || "ज्ञान हेच खरे सामर्थ्य आहे.") + '</p></div>' +
+            '<div class="reading-card"><h3>शाळेतील सूचना</h3><p>' + escHtml(todayData.news || "आज कोणतीही विशेष सूचना नाही.") + '</p></div>' +
+            newsCardHtml("🌍 आंतरराष्ट्रीय बातम्या", newsData.intl) +
+            newsCardHtml("🇮🇳 राष्ट्रीय बातम्या", newsData.national) +
+            newsCardHtml("🏏 क्रीडा बातम्या", newsData.sports) +
+            '<div class="reading-card"><h3>विशेष / सामान्यज्ञान</h3><p>' + escHtml(todayData.special || "माहिती उपलब्ध नाही.") + '</p></div>';
           return;
         }
 
@@ -741,6 +770,22 @@
           render();
         })
         .catch(function () { render(); });
+
+      fetch("/api/news")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && typeof d === "object") {
+            newsData.intl = Array.isArray(d.intl) ? d.intl : [];
+            newsData.national = Array.isArray(d.national) ? d.national : [];
+            newsData.sports = Array.isArray(d.sports) ? d.sports : [];
+          }
+          newsLoaded = true;
+          render();
+        })
+        .catch(function () {
+          newsLoaded = true;
+          render();
+        });
     })();
   </script>
 </body>

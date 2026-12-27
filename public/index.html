@@ -245,8 +245,8 @@
     <div class="top-bar">
       <div class="date-pill" id="dateChip">दिनांक लोड होत आहे...</div>
       <div class="actions">
-        <button class="icon-btn" id="themeBtn" title="डार्क / लाईट">☀</button>
-        <button class="icon-btn" id="colorBtn" title="रंग बदला">🎨</button>
+        <button type="button" class="icon-btn" id="themeBtn" title="डार्क / लाईट">☀</button>
+        <button type="button" class="icon-btn" id="colorBtn" title="रंग बदला">🎨</button>
         <a class="icon-btn" href="/admin.html" title="ॲडमिन पॅनेल">⚙</a>
       </div>
     </div>
@@ -282,28 +282,28 @@
           <option value="0">रविवार</option>
         </select>
       </div>
-      <div class="thought-box" id="heroThought">आजचा सुविचार लोड होत आहे...</div>
-      <button id="autoPlayBtn" class="auto-btn">▶ संपूर्ण परिपाठ सुरू करा</button>
+      <div class="thought-box" id="heroThought">आजचा सुविचार: ज्ञान हेच खरे सामर्थ्य आहे.</div>
+      <button type="button" id="autoPlayBtn" class="auto-btn">▶ संपूर्ण परिपाठ सुरू करा</button>
     </section>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="list">परिपाठ यादी</button>
-      <button class="tab-btn" data-tab="weekly">वारानुसार प्रार्थना</button>
-      <button class="tab-btn" data-tab="reading">आजचे परिपाठ वाचन</button>
+      <button type="button" class="tab-btn active" data-tab="list">परिपाठ यादी</button>
+      <button type="button" class="tab-btn" data-tab="weekly">वारानुसार प्रार्थना</button>
+      <button type="button" class="tab-btn" data-tab="reading">आजचे परिपाठ वाचन</button>
     </div>
 
     <div id="listFilters">
       <div class="pills">
-        <button class="pill active" data-cat="daily">दैनिक परिपाठ</button>
-        <button class="pill" data-cat="all">सर्व गाणी</button>
-        <button class="pill" data-cat="welcome">स्वागतगीत व शुभेच्छा</button>
-        <button class="pill" data-cat="patriotic">देशभक्तीपर गीते</button>
+        <button type="button" class="pill active" data-cat="daily">दैनिक परिपाठ</button>
+        <button type="button" class="pill" data-cat="all">सर्व गाणी</button>
+        <button type="button" class="pill" data-cat="welcome">स्वागतगीत व शुभेच्छा</button>
+        <button type="button" class="pill" data-cat="patriotic">देशभक्तीपर गीते</button>
       </div>
       <div class="toolbar">
         <span class="hint">गाण्यावर क्लिक करून प्ले करा</span>
         <div style="display:flex;gap:6px;">
-          <button class="mini-btn" id="selectModeBtn">+ घटक निवडा</button>
-          <button class="mini-btn" id="reorderBtn">↕ क्रम बदला</button>
+          <button type="button" class="mini-btn" id="selectModeBtn">+ घटक निवडा</button>
+          <button type="button" class="mini-btn" id="reorderBtn">↕ क्रम बदला</button>
         </div>
       </div>
     </div>
@@ -327,11 +327,11 @@
           <div class="player-title" id="playerTitle">कोणतेही गाणे निवडलेले नाही</div>
           <div class="player-sub" id="playerSub">परिपाठ सुरू करण्यासाठी यादीतून निवडा</div>
         </div>
-        <button class="p-btn ghost" id="prevBtn" title="मागील">⏮</button>
-        <button class="p-btn ghost" id="toggleBtn" title="प्ले/पॉज">⏯</button>
-        <button class="p-btn ghost" id="nextBtn" title="पुढील">⏭</button>
-        <button class="p-btn ghost" id="lyricsBtn">वाचा</button>
-        <button class="p-btn danger" id="stopBtn">थांबवा</button>
+        <button type="button" class="p-btn ghost" id="prevBtn" title="मागील">⏮</button>
+        <button type="button" class="p-btn ghost" id="toggleBtn" title="प्ले/पॉज">⏯</button>
+        <button type="button" class="p-btn ghost" id="nextBtn" title="पुढील">⏭</button>
+        <button type="button" class="p-btn ghost" id="lyricsBtn">वाचा</button>
+        <button type="button" class="p-btn danger" id="stopBtn">थांबवा</button>
       </div>
     </div>
   </div>
@@ -339,7 +339,7 @@
   <dialog id="lyricsDialog">
     <h3 id="lyricsTitle">बोल / Lyrics</h3>
     <pre id="lyricsBody"></pre>
-    <button class="p-btn" onclick="document.getElementById('lyricsDialog').close()">बंद करा</button>
+    <button type="button" class="p-btn" onclick="document.getElementById('lyricsDialog').close()">बंद करा</button>
   </dialog>
 
   <audio id="audioEl" preload="metadata"></audio>
@@ -423,6 +423,13 @@
         } else {
           base = ITEMS.slice();
         }
+
+        // राष्ट्रगीत नेहमी सुरुवातीला (१ नंबरवर)
+        base.sort(function (a, b) {
+          if (a.id === "anthem") return -1;
+          if (b.id === "anthem") return 1;
+          return 0;
+        });
 
         return base.map(function (item) {
           if (!item.isWeekly) return item;

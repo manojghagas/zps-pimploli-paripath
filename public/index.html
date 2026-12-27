@@ -17,9 +17,8 @@
         radial-gradient(ellipse 80% 45% at 50% -8%, rgba(20, 184, 166, 0.24), transparent 65%),
         radial-gradient(circle at 90% 22%, rgba(245, 158, 11, 0.12), transparent 45%),
         #07131d;
-      --surface: rgba(15, 29, 42, 0.84);
+      --surface: rgba(15, 29, 42, 0.86);
       --surface-strong: #112232;
-      --surface-elevated: rgba(23, 43, 62, 0.92);
       --text: #f3f7fa;
       --muted: #93a8ba;
       --border: rgba(148, 180, 204, 0.18);
@@ -28,48 +27,12 @@
       --accent-soft: rgba(20, 184, 166, 0.16);
       --accent-ring: rgba(20, 184, 166, 0.45);
       --gold: #fbbf24;
-      --hero-bg: linear-gradient(145deg, rgba(20, 184, 166, 0.22) 0%, rgba(15, 23, 42, 0.94) 54%, rgba(245, 158, 11, 0.12) 100%);
+      --hero-bg: linear-gradient(145deg, rgba(20, 184, 166, 0.22) 0%, rgba(15, 23, 42, 0.95) 54%, rgba(245, 158, 11, 0.12) 100%);
       --player-bg: rgba(8, 18, 28, 0.97);
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
-      --fs-body: 0.96rem;
-      --fs-thought: 1.04rem;
-      --fs-word: 1.08rem;
-    }
-
-    body[data-color="saffron"] {
-      --bg-grad:
-        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(249, 115, 22, 0.26), transparent 65%),
-        radial-gradient(circle at 12% 20%, rgba(250, 204, 21, 0.13), transparent 45%),
-        #120b07;
-      --accent: #f97316;
-      --accent-dark: #ea580c;
-      --accent-soft: rgba(249, 115, 22, 0.16);
-      --accent-ring: rgba(249, 115, 22, 0.48);
-      --hero-bg: linear-gradient(145deg, rgba(249, 115, 22, 0.25) 0%, rgba(28, 17, 11, 0.95) 55%, rgba(250, 204, 21, 0.12) 100%);
-    }
-
-    body[data-color="royal"] {
-      --bg-grad:
-        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(56, 189, 248, 0.24), transparent 65%),
-        radial-gradient(circle at 88% 20%, rgba(129, 140, 248, 0.16), transparent 45%),
-        #070f22;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --accent-soft: rgba(56, 189, 248, 0.16);
-      --accent-ring: rgba(56, 189, 248, 0.48);
-      --hero-bg: linear-gradient(145deg, rgba(56, 189, 248, 0.24) 0%, rgba(12, 23, 48, 0.96) 55%, rgba(129, 140, 248, 0.14) 100%);
-    }
-
-    body[data-color="plum"] {
-      --bg-grad:
-        radial-gradient(ellipse 80% 45% at 50% -8%, rgba(192, 132, 252, 0.24), transparent 65%),
-        radial-gradient(circle at 12% 20%, rgba(244, 114, 182, 0.13), transparent 45%),
-        #12091d;
-      --accent: #c084fc;
-      --accent-dark: #9333ea;
-      --accent-soft: rgba(192, 132, 252, 0.16);
-      --accent-ring: rgba(192, 132, 252, 0.48);
-      --hero-bg: linear-gradient(145deg, rgba(192, 132, 252, 0.24) 0%, rgba(24, 13, 40, 0.96) 55%, rgba(244, 114, 182, 0.12) 100%);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+      --fs-body: 0.98rem;
+      --fs-thought: 1.06rem;
+      --fs-word: 1.1rem;
     }
 
     body.light {
@@ -78,33 +41,32 @@
         radial-gradient(ellipse 85% 45% at 50% -10%, rgba(13, 148, 136, 0.16), transparent 65%),
         radial-gradient(circle at 90% 15%, rgba(245, 158, 11, 0.12), transparent 45%),
         #eef4f7;
-      --surface: rgba(255, 255, 255, 0.92);
+      --surface: rgba(255, 255, 255, 0.94);
       --surface-strong: #ffffff;
-      --surface-elevated: #f8fafc;
       --text: #0f202e;
       --muted: #4b6274;
-      --border: rgba(15, 32, 46, 0.11);
-      --hero-bg: linear-gradient(145deg, rgba(20, 184, 166, 0.16) 0%, rgba(255, 255, 255, 0.97) 58%, rgba(245, 158, 11, 0.12) 100%);
+      --border: rgba(15, 32, 46, 0.12);
+      --hero-bg: linear-gradient(145deg, rgba(20, 184, 166, 0.16) 0%, rgba(255, 255, 255, 0.98) 58%, rgba(245, 158, 11, 0.12) 100%);
       --player-bg: rgba(255, 255, 255, 0.98);
       --shadow: 0 12px 28px rgba(15, 32, 46, 0.08);
     }
 
     body.board-mode {
-      --fs-body: 1.24rem;
-      --fs-thought: 1.44rem;
-      --fs-word: 1.48rem;
+      --fs-body: 1.26rem;
+      --fs-thought: 1.48rem;
+      --fs-word: 1.52rem;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Mukta', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg-grad); color: var(--text); min-height: 100vh; padding-bottom: 184px; line-height: 1.5; }
+    body { background: var(--bg-grad); color: var(--text); min-height: 100vh; padding-bottom: 184px; line-height: 1.52; }
 
     .shell { max-width: 740px; margin: 0 auto; padding: 12px 14px 28px; transition: max-width 0.2s ease; }
     body.board-mode .shell { max-width: 1040px; }
     body.board-mode .school-banner,
     body.board-mode .filter-bar,
-    body.board-mode .footer { display: none; }
+    body.board-mode .footer,
+    body.board-mode .print-btn { display: none; }
 
-    /* Top utility bar */
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .chip {
       display: inline-flex; align-items: center; gap: 8px;
@@ -118,11 +80,10 @@
       height: 38px; padding: 0 12px; border-radius: 12px;
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
       font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
-      text-decoration: none; cursor: pointer; backdrop-filter: blur(12px); transition: all 0.15s ease;
+      text-decoration: none; cursor: pointer; backdrop-filter: blur(12px);
     }
     .tool-btn:hover, .tool-btn.active { border-color: var(--accent-ring); background: var(--accent-soft); color: var(--accent); }
 
-    /* School identity banner */
     .school-banner {
       display: grid; grid-template-columns: auto 1fr; gap: 15px; align-items: center;
       padding: 15px 17px; border-radius: 24px; margin-bottom: 14px;
@@ -134,19 +95,18 @@
       position: absolute; inset: 0; border-radius: 20px; display: none; align-items: center; justify-content: center;
       background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 1.25rem; border: 2px solid var(--accent-ring);
     }
-    .school-title { font-family: 'Yatra One', serif; font-size: 1.75rem; line-height: 1.12; color: var(--accent); letter-spacing: 0.2px; }
+    .school-title { font-family: 'Yatra One', serif; font-size: 1.75rem; line-height: 1.12; color: var(--accent); }
     .school-sub { font-size: 0.88rem; font-weight: 800; margin-top: 3px; }
     .school-meta { font-size: 0.78rem; color: var(--muted); }
 
-    /* Hero stage */
     .stage {
       background: var(--hero-bg); border: 1px solid var(--accent-ring);
       border-radius: 26px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
     }
     .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .stage-kicker {
-      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.4px;
-      color: var(--gold); background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.76rem; font-weight: 800; color: var(--gold);
+      background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35);
       padding: 4px 12px; border-radius: 999px;
     }
     .day-select {
@@ -156,20 +116,19 @@
     .stage-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-bottom: 11px; }
     @media (min-width: 640px) { .stage-grid { grid-template-columns: 1.15fr 0.85fr; } }
 
-    .panel {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px;
-      backdrop-filter: blur(10px);
-    }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; }
     .panel-lbl { font-size: 0.75rem; font-weight: 800; color: var(--accent); margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .thought-txt { font-size: var(--fs-thought); font-weight: 700; }
     .word-txt { font-size: var(--fs-word); font-weight: 800; line-height: 1.35; }
     .word-ipa { font-size: 0.82rem; color: var(--muted); margin-top: 3px; font-weight: 600; }
-    .special-strip {
+    .strip-stack { display: grid; gap: 8px; margin-bottom: 14px; }
+    .strip-box {
       background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-      border-radius: 16px; padding: 10px 14px; margin-bottom: 14px;
-      display: flex; align-items: center; gap: 10px; font-size: calc(var(--fs-body) - 0.02rem);
+      border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: calc(var(--fs-body) - 0.02rem);
     }
-    .special-badge { font-size: 0.74rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .strip-box.pledge { border-left-color: var(--accent); }
+    .strip-badge { font-size: 0.74rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .strip-box.pledge .strip-badge { color: var(--accent); }
 
     .speak-chip {
       background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-ring);
@@ -181,16 +140,14 @@
       flex: 1; min-width: 220px; min-height: 46px; border: none; border-radius: 16px; padding: 12px 18px;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.34); transition: transform 0.14s ease;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.34);
     }
-    .cta-main:active { transform: scale(0.99); }
-    .cta-main.running { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 10px 24px rgba(239, 68, 68, 0.32); }
+    .cta-main.running { background: linear-gradient(135deg, #ef4444, #b91c1c); }
     .progress-pill {
       padding: 10px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border);
       font-size: 0.82rem; font-weight: 800; color: var(--muted);
     }
 
-    /* Navigation tabs */
     .nav-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
@@ -198,18 +155,16 @@
     }
     .nav-tab {
       border: none; background: transparent; color: var(--muted);
-      padding: 10px 8px; border-radius: 13px; font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: all 0.15s ease;
+      padding: 10px 8px; border-radius: 13px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .nav-tab.active { background: var(--accent); color: #fff; }
 
-    /* Filters */
     .filter-bar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 11px; }
     .search-box {
       width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text);
       border-radius: 14px; padding: 10px 14px; font-size: 0.9rem; outline: none;
     }
-    .search-box:focus { border-color: var(--accent); }
     .pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
@@ -226,13 +181,11 @@
     }
     .mini-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Track cards */
     .track {
       display: flex; align-items: center; gap: 13px; padding: 13px 15px; margin-bottom: 9px;
       background: var(--surface); border: 1px solid var(--border); border-radius: 19px;
-      cursor: pointer; transition: transform 0.14s ease, border-color 0.14s ease; box-shadow: var(--shadow);
+      cursor: pointer; box-shadow: var(--shadow);
     }
-    .track:hover { border-color: var(--accent-ring); transform: translateY(-1px); }
     .track.playing { border-color: var(--accent); background: var(--accent-soft); }
     .track-badge-num {
       width: 42px; height: 42px; border-radius: 14px; flex-shrink: 0;
@@ -250,18 +203,21 @@
     .fav-btn { background: none; border: none; font-size: 1.25rem; color: var(--muted); cursor: pointer; padding: 6px; min-width: 40px; min-height: 40px; }
     .fav-btn.is-fav { color: #ef4444; }
 
-    /* Reading cards */
     .rcard {
       background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent);
       border-radius: 20px; padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
     }
-    .rcard-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .rcard-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
     .rcard h3 { font-size: 0.98rem; font-weight: 800; color: var(--accent); }
     .rcard p { font-size: var(--fs-body); white-space: pre-wrap; }
     .rcard ul { padding-left: 20px; margin-top: 4px; }
     .rcard li { font-size: var(--fs-body); margin-bottom: 7px; }
+    .answer-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: var(--accent-soft); border: 1px solid var(--accent-ring); font-weight: 700; display: none;
+    }
+    .answer-box.open { display: block; }
 
-    /* Docked player */
     .dock {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
       background: var(--player-bg); border-top: 1px solid var(--border);
@@ -270,6 +226,7 @@
     .dock-inner { max-width: 740px; margin: 0 auto; }
     body.board-mode .dock-inner { max-width: 1040px; }
     .seek-wrap { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+    .seek-wrap.tts-mode { opacity: 0.45; pointer-events: none; }
     .t-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 700; min-width: 36px; }
     input[type="range"] { flex: 1; accent-color: var(--accent); height: 5px; cursor: pointer; }
     .dock-row { display: flex; align-items: center; gap: 8px; }
@@ -287,7 +244,7 @@
       border: none; border-radius: 13px; min-height: 42px; padding: 0 12px; font-size: 0.84rem; font-weight: 800;
       cursor: pointer; background: var(--accent); color: #fff; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
     }
-    .d-btn.primary { padding: 0 16px; font-size: 1rem; box-shadow: 0 6px 16px var(--accent-soft); }
+    .d-btn.primary { padding: 0 16px; font-size: 1rem; }
     .d-btn.ghost { background: var(--surface-strong); color: var(--text); border: 1px solid var(--border); }
     .d-btn.stop { background: #dc2626; }
 
@@ -299,16 +256,21 @@
     pre { white-space: pre-wrap; font-size: 1.04rem; line-height: 1.75; margin: 12px 0 16px; }
     .footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 20px; }
     .empty { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 0.92rem; }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .topbar, .stage .cta-row, .nav-tabs, .filter-bar, .dock, .speak-chip, .print-btn { display: none !important; }
+      .rcard, .panel, .strip-box, .school-banner { box-shadow: none; border-color: #cbd5e1; background: #fff; }
+    }
   </style>
 </head>
-<body data-color="teal">
+<body>
   <div class="shell">
     <div class="topbar">
       <div class="chip"><span class="pulse"></span><span id="dateChip">दिनांक लोड होत आहे...</span></div>
       <div class="tools">
         <button type="button" class="tool-btn" id="boardBtn" title="प्रोजेक्टर / स्मार्ट बोर्ड मोड">📺 बोर्ड</button>
         <button type="button" class="tool-btn" id="themeBtn" title="डार्क / लाईट">☀</button>
-        <button type="button" class="tool-btn" id="colorBtn" title="रंग बदला">🎨</button>
         <a class="tool-btn" href="/admin.html" title="ॲडमिन पॅनेल">⚙</a>
       </div>
     </div>
@@ -333,7 +295,7 @@
 
     <section class="stage">
       <div class="stage-head">
-        <span class="stage-kicker">सकाळचे परिपाठ मंच</span>
+        <span class="stage-kicker">सकाळचे परिपाठ मंच · अंदाजित वेळ ८–१० मि.</span>
         <select id="daySelect" class="day-select" aria-label="वार निवडा">
           <option value="1">सोमवार</option>
           <option value="2">मंगळवार</option>
@@ -359,14 +321,20 @@
         </div>
       </div>
 
-      <div class="special-strip">
-        <span class="special-badge">📅 दिनविशेष</span>
-        <span id="heroSpecial">माहिती लोड होत आहे...</span>
+      <div class="strip-stack">
+        <div class="strip-box">
+          <span class="strip-badge">📅 दिनविशेष</span>
+          <span id="heroSpecial">माहिती लोड होत आहे...</span>
+        </div>
+        <div class="strip-box pledge">
+          <span class="strip-badge">🌱 आजचा संकल्प</span>
+          <span id="heroPledge">स्वच्छ परिसर, पाणी बचत आणि नियमित वाचन.</span>
+        </div>
       </div>
 
       <div class="cta-row">
         <button type="button" id="autoPlayBtn" class="cta-main">▶ संपूर्ण परिपाठ सुरू करा</button>
-        <div class="progress-pill" id="progressPill">० / ८ घटक</div>
+        <div class="progress-pill" id="progressPill">० / ६ घटक</div>
       </div>
     </section>
 
@@ -380,13 +348,11 @@
       <input type="search" id="searchInput" class="search-box" placeholder="🔍 प्रार्थना, प्रतिज्ञा किंवा गीत शोधा..." />
       <div class="pills">
         <button type="button" class="pill active" data-cat="daily">दैनिक परिपाठ</button>
-        <button type="button" class="pill" data-cat="all">सर्व गाणी</button>
         <button type="button" class="pill" data-cat="fav">♥ आवडते</button>
-        <button type="button" class="pill" data-cat="welcome">स्वागतगीत व शुभेच्छा</button>
-        <button type="button" class="pill" data-cat="patriotic">देशभक्तीपर गीते</button>
+        <button type="button" class="pill" data-cat="all">सर्व गाणी</button>
       </div>
       <div class="sub-toolbar">
-        <span class="count-lbl" id="listHint">८ घटक · क्लिक करून प्ले करा</span>
+        <span class="count-lbl" id="listHint">६ घटक · क्लिक करून प्ले करा</span>
         <div class="action-group">
           <button type="button" class="mini-btn" id="selectModeBtn">+ घटक निवडा</button>
           <button type="button" class="mini-btn" id="reorderBtn">↕ क्रम बदला</button>
@@ -402,7 +368,7 @@
 
   <div class="dock">
     <div class="dock-inner">
-      <div class="seek-wrap">
+      <div class="seek-wrap" id="seekWrap">
         <span class="t-lbl" id="curTime">0:00</span>
         <input type="range" id="seekBar" min="0" max="100" value="0" step="0.5" aria-label="ऑडिओ प्रगती" />
         <span class="t-lbl" id="durTime">0:00</span>
@@ -433,21 +399,25 @@
   <script>
     (function () {
       var DAY_NAMES = { 1: "सोमवार", 2: "मंगळवार", 3: "बुधवार", 4: "गुरुवार", 5: "शुक्रवार", 6: "शनिवार" };
-      var COLORS = ["teal", "saffron", "royal", "plum"];
+      var PLEDGES = [
+        "आज शाळेचा परिसर स्वच्छ ठेवण्याचा संकल्प करूया.",
+        "पाण्याचा प्रत्येक थेंब वाया न घालवण्याचा निर्धार करूया.",
+        "दररोज किमान एक पान वाचन करण्याचा नियम पाळूया.",
+        "वर्गात व मैदानात सर्वांशी नम्र व शिस्तबद्ध वागूया.",
+        "प्लास्टिकचा वापर टाळून झाडांचे जतन करूया."
+      ];
+      var QUIZ_BANK = [
+        { q: "भारतातील पहिला कृत्रिम उपग्रह कोणता?", a: "आर्यभट्ट (१९७५)" },
+        { q: "पाण्याचा उत्कलनांक (Boiling Point) किती असतो?", a: "१००°C (प्रमाणित दाबावर)" },
+        { q: "महाराष्ट्राचे राज्यगीत कोणी लिहिले आहे?", a: "राजा बढे ('जय जय महाराष्ट्र माझा')" },
+        { q: "सौरमालेतील सर्वात मोठा ग्रह कोणता?", a: "गुरू (Jupiter)" },
+        { q: "राष्ट्रीय विज्ञान दिन केव्हा साजरा केला जातो?", a: "२८ फेब्रुवारी" }
+      ];
 
       var FALLBACK_NEWS = {
-        intl: [
-          "आंतरराष्ट्रीय विज्ञान व अंतराळ क्षेत्रातील नवे संशोधन व उपक्रम.",
-          "जागतिक पर्यावरण संवर्धन व शाश्वत ऊर्जेसाठी विविध देशांचे पुढाकार."
-        ],
-        national: [
-          "इस्रो व भारतीय संशोधन संस्थांचे शैक्षणिक आणि तांत्रिक प्रकल्प.",
-          "देशभरातील शालेय शिक्षण व नवोपक्रम स्पर्धांना विद्यार्थ्यांचा प्रतिसाद."
-        ],
-        sports: [
-          "भारतीय क्रिकेट, हॉकी व बॅडमिंटन खेळाडूंची उल्लेखनीय कामगिरी.",
-          "शालेय क्रीडा स्पर्धांमधून नव्या खेळाडूंना प्रोत्साहन."
-        ]
+        intl: ["आंतरराष्ट्रीय विज्ञान व अंतराळ क्षेत्रातील नवे संशोधन व उपक्रम."],
+        national: ["देशभरातील शालेय शिक्षण व नवोपक्रम स्पर्धांना विद्यार्थ्यांचा प्रतिसाद."],
+        sports: ["भारतीय क्रिकेट, हॉकी व बॅडमिंटन खेळाडूंची उल्लेखनीय कामगिरी."]
       };
 
       var WEEKLY_PRAYERS = {
@@ -466,8 +436,8 @@
         { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", sub: "भारताचे संविधान", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
         { id: "weekly", title: "वारानुसार प्रार्थना", sub: "वारानुसार प्रार्थना", cat: "daily", isWeekly: true },
         { id: "pasaydan", title: "पसायदान", sub: "संत ज्ञानेश्वर महाराज", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
-        { id: "welcome", title: "स्वागत गीत", sub: "स्वागतगीत व शुभेच्छा", cat: "welcome", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." },
-        { id: "patriotic", title: "ऐ मेरे वतन के लोगों", sub: "देशभक्तीपर गीते", cat: "patriotic", audio: "/audio/vatan.mp3", lyrics: "ऐ मेरे वतन के लोगों..." }
+        { id: "welcome", title: "स्वागत गीत", sub: "स्वागतगीत व शुभेच्छा", cat: "all", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." },
+        { id: "patriotic", title: "ऐ मेरे वतन के लोगों", sub: "देशभक्तीपर गीते", cat: "all", audio: "/audio/vatan.mp3", lyrics: "ऐ मेरे वतन के लोगों..." }
       ];
 
       function readJson(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
@@ -476,15 +446,19 @@
 
       function getIstIsoDate() {
         try {
-          return new Intl.DateTimeFormat("en-CA", {
-            timeZone: "Asia/Kolkata",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit"
-          }).format(new Date());
-        } catch (e) {
-          return new Date().toISOString().slice(0, 10);
-        }
+          return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        } catch (e) { return new Date().toISOString().slice(0, 10); }
+      }
+
+      function formatDdMmYyyy(iso) {
+        var p = String(iso || "").split("-");
+        if (p.length !== 3) return iso || "";
+        return p[2] + "-" + p[1] + "-" + p[0];
+      }
+
+      function getDaySeed(iso) {
+        var p = String(iso || "").split("-").map(Number);
+        return (p[0] || 2026) * 372 + (p[1] || 1) * 31 + (p[2] || 1);
       }
 
       function isSafeAudioUrl(val) {
@@ -495,12 +469,12 @@
 
       var now = new Date();
       var todayIso = getIstIsoDate();
+      var todayDisplay = formatDdMmYyyy(todayIso);
+      var daySeed = getDaySeed(todayIso);
       var rawDay = now.getDay();
       var selectedDay = WEEKLY_PRAYERS[rawDay] ? rawDay : 1;
 
       var tab = "list", cat = "daily", query = "", selectMode = false, activeItemId = null;
-      var colorIdx = Math.max(0, COLORS.indexOf(readJson("p_color", "teal")));
-      document.body.setAttribute("data-color", COLORS[colorIdx]);
       if (readJson("p_light", false)) document.body.classList.add("light");
       if (readJson("p_board", false)) {
         document.body.classList.add("board-mode");
@@ -515,6 +489,7 @@
 
       var audio = document.getElementById("audioEl");
       var seekBar = document.getElementById("seekBar");
+      var seekWrap = document.getElementById("seekWrap");
       var daySelect = document.getElementById("daySelect");
       var lyricsDialog = document.getElementById("lyricsDialog");
       daySelect.value = String(selectedDay);
@@ -577,7 +552,7 @@
 
       function updateStage() {
         var shakaPart = (todayData && todayData.shaka) ? " · " + todayData.shaka : "";
-        document.getElementById("dateChip").textContent = todayIso + " · " + DAY_NAMES[selectedDay] + shakaPart;
+        document.getElementById("dateChip").textContent = todayDisplay + " · " + DAY_NAMES[selectedDay] + shakaPart;
 
         var t = (todayData && todayData.thought) ? String(todayData.thought).trim() : "";
         document.getElementById("heroThought").textContent = t ? "“" + t + "”" : "“ज्ञान हेच खरे सामर्थ्य आहे.”";
@@ -591,11 +566,11 @@
           document.getElementById("heroWordMeta").textContent = "पर्सिव्हिअरन्स · /ˌpɜː.sɪˈvɪə.rəns/";
         }
 
-        var sp = (todayData && todayData.special) ? String(todayData.special).trim() : "";
-        document.getElementById("heroSpecial").textContent = sp || "माहिती उपलब्ध नाही.";
+        document.getElementById("heroSpecial").textContent = (todayData && todayData.special) ? String(todayData.special).trim() : "माहिती उपलब्ध नाही.";
+        document.getElementById("heroPledge").textContent = PLEDGES[daySeed % PLEDGES.length];
 
         var doneCount = queue.length ? Math.min(qIdx + (playing ? 1 : 0), queue.length) : 0;
-        var totalCount = queue.length || ITEMS.length;
+        var totalCount = queue.length || getItems().filter(function (x) { return x.cat === "daily"; }).length;
         document.getElementById("progressPill").textContent = doneCount + " / " + totalCount + " घटक";
       }
 
@@ -619,16 +594,26 @@
           var d = (todayData && todayData.wordDetail) || {};
           var wordBody = d.word ? (d.word + (d.mr ? " — " + d.mr : "")) : (todayData.word || "Perseverance — चिकाटी");
           var wordSub = [d.pron, d.ipa].filter(Boolean).join(" · ");
+          var quiz = QUIZ_BANK[daySeed % QUIZ_BANK.length];
 
           readEl.innerHTML =
+            '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div><p>' + esc(todayDisplay + (todayData.shaka ? " · " + todayData.shaka : "")) + '</p></div>' +
             '<div class="rcard"><div class="rcard-head"><h3>📖 आजचा शब्द (Dictionary)</h3><button type="button" class="speak-chip" id="readSpeakWord">🔊 ऐका</button></div><p>' + esc(wordBody) + '</p>' + (wordSub ? '<div class="word-ipa">' + esc(wordSub) + '</div>' : '') + '</div>' +
             '<div class="rcard"><h3>💡 आजचा सुविचार</h3><p>' + esc(todayData.thought || "ज्ञान हेच खरे सामर्थ्य आहे.") + '</p></div>' +
             '<div class="rcard"><h3>📢 शाळेतील सूचना</h3><p>' + esc(todayData.news || "आज कोणतीही विशेष सूचना नाही.") + '</p></div>' +
             newsCard("🌍 आंतरराष्ट्रीय बातम्या", newsData.intl) +
             newsCard("🇮🇳 राष्ट्रीय बातम्या", newsData.national) +
             newsCard("🏏 क्रीडा बातम्या", newsData.sports) +
-            '<div class="rcard"><h3>📅 आजचा दिनविशेष</h3><p>' + esc(todayData.special || "माहिती उपलब्ध नाही.") + '</p></div>';
+            '<div class="rcard"><h3>📅 आजचा दिनविशेष</h3><p>' + esc(todayData.special || "माहिती उपलब्ध नाही.") + '</p></div>' +
+            '<div class="rcard"><div class="rcard-head"><h3>❓ आजचा सामान्यज्ञान प्रश्न</h3><button type="button" class="speak-chip" id="toggleAnsBtn">उत्तर पहा</button></div><p>' + esc(quiz.q) + '</p><div class="answer-box" id="quizAns">उत्तर: ' + esc(quiz.a) + '</div></div>';
+
           document.getElementById("readSpeakWord").onclick = speakWord;
+          document.getElementById("printSheetBtn").onclick = function () { window.print(); };
+          document.getElementById("toggleAnsBtn").onclick = function () {
+            var box = document.getElementById("quizAns");
+            var open = box.classList.toggle("open");
+            this.textContent = open ? "उत्तर लपवा" : "उत्तर पहा";
+          };
           return;
         }
 
@@ -645,7 +630,7 @@
           var all = getItems();
           if (cat === "all") rows = all;
           else if (cat === "fav") rows = all.filter(function (x) { return favs.has(x.id); });
-          else rows = all.filter(function (x) { return x.cat === cat; });
+          else rows = all.filter(function (x) { return x.cat === "daily"; });
         }
 
         if (query) {
@@ -693,6 +678,7 @@
         if (audio) { audio.pause(); audio.removeAttribute("src"); }
         if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (e) {} }
         seekBar.value = 0;
+        seekWrap.classList.remove("tts-mode");
         document.getElementById("curTime").textContent = "0:00";
         document.getElementById("durTime").textContent = "0:00";
         document.getElementById("playerSub").textContent = status || "थांबवले";
@@ -715,14 +701,23 @@
 
         var next = function () { if (!playing) return; qIdx += 1; playStep(); };
         if (item.audio) {
+          seekWrap.classList.remove("tts-mode");
           audio.src = item.audio;
           audio.onended = next;
           audio.onerror = function () {
+            seekWrap.classList.add("tts-mode");
             document.getElementById("playerSub").textContent = "ऑडिओ उपलब्ध नाही — वाचन सुरू";
             speak(item.lyrics, "mr-IN", next);
           };
-          audio.play().catch(function () { speak(item.lyrics, "mr-IN", next); });
-        } else speak(item.lyrics, "mr-IN", next);
+          audio.play().catch(function () {
+            seekWrap.classList.add("tts-mode");
+            speak(item.lyrics, "mr-IN", next);
+          });
+        } else {
+          seekWrap.classList.add("tts-mode");
+          document.getElementById("playerSub").textContent = "वाचन सुरू (" + (qIdx + 1) + "/" + queue.length + ")";
+          speak(item.lyrics, "mr-IN", next);
+        }
       }
 
       function startQueue(list) {
@@ -751,7 +746,7 @@
       };
       document.getElementById("prevBtn").onclick = function () { if (queue.length) { qIdx = Math.max(0, qIdx - 1); playing = true; playStep(); } };
       document.getElementById("nextBtn").onclick = function () { if (queue.length) { qIdx = Math.min(queue.length, qIdx + 1); playing = true; playStep(); } };
-      document.getElementById("autoPlayBtn").onclick = function () { if (playing) return stopPlayback("थांबवले"); startQueue(getItems()); };
+      document.getElementById("autoPlayBtn").onclick = function () { if (playing) return stopPlayback("थांबवले"); startQueue(getItems().filter(function (x) { return x.cat === "daily"; })); };
       document.getElementById("stopBtn").onclick = function () { stopPlayback("थांबवले"); };
       document.getElementById("lyricsBtn").onclick = function () {
         if (!document.getElementById("lyricsBody").textContent) {
@@ -792,12 +787,6 @@
         var on = !document.body.classList.contains("light");
         document.body.classList.toggle("light", on);
         writeJson("p_light", on);
-      };
-      document.getElementById("colorBtn").onclick = function () {
-        colorIdx = (colorIdx + 1) % COLORS.length;
-        var c = COLORS[colorIdx];
-        document.body.setAttribute("data-color", c);
-        writeJson("p_color", c);
       };
       document.getElementById("selectModeBtn").onclick = function () {
         if (selectMode && selectedIds.size > 0) {

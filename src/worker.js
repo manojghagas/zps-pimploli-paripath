@@ -1,15 +1,47 @@
-const SAFE_NEWS = {
+const DAILY_THOUGHTS = [
+  "ज्ञान हेच खरे सामर्थ्य आहे.",
+  "प्रामाणिक प्रयत्न आणि शिस्त हेच यशाचे खरे गमक आहे.",
+  "वाचन माणसाला समृद्ध करते आणि विचाराला दिशा देते.",
+  "आजचे काम उद्यावर ढकलू नका; वेळेचे नियोजन शिका.",
+  "स्वच्छता, आरोग्य आणि नम्रता हीच खरी श्रीमंती आहे.",
+  "जिज्ञासा हीच सर्व शोधांची जननी आहे.",
+  "एकत्र येऊन केलेले काम नेहमीच फलदायी ठरते."
+];
+
+const DAILY_SPECIALS = [
+  "पृथ्वीवरील सर्वात उंच पर्वत शिखर माउंट एव्हरेस्ट आहे.",
+  "भारताचे राष्ट्रीय बोधवाक्य 'सत्यमेव जयते' हे मुंडकोपनिषदातून घेतले आहे.",
+  "प्रकाश हा ध्वनीपेक्षा खूप वेगाने प्रवास करतो.",
+  "सौरमालेतील सर्वात मोठा ग्रह गुरू (Jupiter) आहे.",
+  "महाराष्ट्राचे राज्यगीत 'जय जय महाराष्ट्र माझा' हे राजा बढे यांनी लिहिले आहे.",
+  "पाण्याचा उत्कलनांक (१००°C) व गोठणबिंदू (०°C) हे प्रमाणित संदर्भ आहेत.",
+  "भारतातील पहिला कृत्रिम उपग्रह 'आर्यभट्ट' १९७५ मध्ये प्रक्षेपित झाला."
+];
+
+const SAFE_NEWS_POOL = {
   intl: [
-    "आंतरराष्ट्रीय विज्ञान व अंतराळ क्षेत्रातील नवे उपक्रम.",
-    "जागतिक पर्यावरण संवर्धन व शाश्वत ऊर्जेसाठी विविध देशांचे पुढाकार."
+    "आंतरराष्ट्रीय विज्ञान व अंतराळ क्षेत्रातील नवे संशोधन व उपक्रम.",
+    "जागतिक पर्यावरण संवर्धन व शाश्वत ऊर्जेसाठी विविध देशांचे पुढाकार.",
+    "संयुक्त राष्ट्र व जागतिक आरोग्य संस्थांचे शालेय पोषण आणि शिक्षण उपक्रम.",
+    "महासागर व हवामान बदलाबाबत आंतरराष्ट्रीय शास्त्रज्ञांचा नवा अभ्यास.",
+    "जागतिक रोबोटिक्स व डिजिटल शिक्षणातील नवे प्रयोग.",
+    "आंतरराष्ट्रीय खगोलशास्त्र मोहिमांमधून मिळालेली नवी माहिती."
   ],
   national: [
     "इस्रो व भारतीय संशोधन संस्थांचे शैक्षणिक आणि तांत्रिक प्रकल्प.",
-    "देशभरातील शालेय शिक्षण व नवोपक्रम स्पर्धांना विद्यार्थ्यांचा प्रतिसाद."
+    "देशभरातील शालेय शिक्षण व नवोपक्रम स्पर्धांना विद्यार्थ्यांचा प्रतिसाद.",
+    "भारतीय विज्ञान संस्थांचे हरित तंत्रज्ञान व जलसंधारण उपक्रम.",
+    "राष्ट्रीय स्तरावरील क्रीडा व कला शिष्यवृत्ती योजनांची माहिती.",
+    "डिजिटल ग्रंथालये व मातृभाषेतील वाचन मोहिमांचा विस्तार.",
+    "भारतीय रेल्वे व सौरऊर्जा प्रकल्पांमध्ये स्वदेशी तंत्रज्ञानाचा वापर."
   ],
   sports: [
     "भारतीय क्रिकेट, हॉकी व बॅडमिंटन खेळाडूंची उल्लेखनीय कामगिरी.",
-    "शालेय क्रीडा स्पर्धांमधून नव्या खेळाडूंना प्रोत्साहन."
+    "शालेय क्रीडा स्पर्धांमधून नव्या खेळाडूंना प्रोत्साहन.",
+    "आंतरराष्ट्रीय अ‍ॅथलेटिक्स स्पर्धेत भारतीय धावपटूंचे लक्षवेधी प्रदर्शन.",
+    "बुद्धिबळ व नेमबाजीमध्ये युवा भारतीय खेळाडूंची आगेकूच.",
+    "कबड्डी व खो-खो स्पर्धांमधून सांघिक खेळाची वृद्धी.",
+    "पॅरा-ऑलिम्पिक व युवा क्रीडा महोत्सवात भारतीय चमूचा सहभाग."
   ]
 };
 
@@ -17,6 +49,27 @@ const BLOCK_WORDS = [
   "murder", "killed", "rape", "crime", "arrest", "scam", "riot", "terror", "suicide", "accident", "shooting",
   "खून", "हत्या", "बलात्कार", "गुन्हा", "अटक", "अपघात", "आत्महत्या", "दंगल", "गोळीबार", "घोटाळा", "मृत्यू"
 ];
+
+function getDayOfYear(dateStr) {
+  const parts = String(dateStr || "").split("-");
+  let d;
+  if (parts.length === 3) {
+    d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  } else {
+    const now = new Date();
+    d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  }
+  const start = new Date(Date.UTC(d.getUTCFullYear(), 0, 0));
+  return Math.floor((d - start) / 86400000);
+}
+
+function pickRotated(pool, dayNum, count = 2) {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    out.push(pool[(dayNum + i) % pool.length]);
+  }
+  return out;
+}
 
 function isSafeTitle(title) {
   const t = String(title || "").toLowerCase();
@@ -69,7 +122,7 @@ async function fetchFeed(urls, fallback, limit = 3) {
       diag.push(feedUrl + " -> ERR " + (e && e.message ? e.message : String(e)));
     }
   }
-  return { items: fallback, usedUrl: "fallback", isFallback: true, diag };
+  return { items: fallback, usedUrl: "rotated-fallback", isFallback: true, diag };
 }
 
 function json(data, status = 200) {
@@ -88,14 +141,20 @@ export default {
     const { pathname, searchParams } = url;
 
     if (pathname === "/api/news" && request.method === "GET") {
+      const dateParam = searchParams.get("date") || new Date().toISOString().slice(0, 10);
+      const dayNum = getDayOfYear(dateParam);
       const bypassCache = searchParams.get("refresh") === "1";
       const cache = caches.default;
-      const cacheKey = new Request(url.origin + "/api/news?v=live3", { method: "GET" });
+      const cacheKey = new Request(url.origin + "/api/news?date=" + dateParam + "&v=rot1", { method: "GET" });
 
       if (!bypassCache) {
         const cached = await cache.match(cacheKey);
         if (cached) return cached;
       }
+
+      const fallbackIntl = pickRotated(SAFE_NEWS_POOL.intl, dayNum, 2);
+      const fallbackNational = pickRotated(SAFE_NEWS_POOL.national, dayNum + 1, 2);
+      const fallbackSports = pickRotated(SAFE_NEWS_POOL.sports, dayNum + 2, 2);
 
       const feeds = {
         intl: [
@@ -112,15 +171,16 @@ export default {
       };
 
       const [intlRes, nationalRes, sportsRes] = await Promise.all([
-        fetchFeed(feeds.intl, SAFE_NEWS.intl, 3),
-        fetchFeed(feeds.national, SAFE_NEWS.national, 3),
-        fetchFeed(feeds.sports, SAFE_NEWS.sports, 3)
+        fetchFeed(feeds.intl, fallbackIntl, 3),
+        fetchFeed(feeds.national, fallbackNational, 3),
+        fetchFeed(feeds.sports, fallbackSports, 3)
       ]);
 
       const anyLive = !intlRes.isFallback || !nationalRes.isFallback || !sportsRes.isFallback;
       const payload = {
+        date: dateParam,
         updatedAt: new Date().toISOString(),
-        source: anyLive ? "google-rss-live" : "fallback-only",
+        source: anyLive ? "google-rss-live" : "daily-rotated-fallback",
         intl: intlRes.items,
         national: nationalRes.items,
         sports: sportsRes.items,
@@ -157,7 +217,14 @@ export default {
       )
         .bind(date)
         .first();
-      return json(row || {});
+
+      const dayNum = getDayOfYear(date);
+      const base = row || { date };
+      return json({
+        ...base,
+        thought: (base.thought && String(base.thought).trim()) || DAILY_THOUGHTS[dayNum % DAILY_THOUGHTS.length],
+        special: (base.special && String(base.special).trim()) || DAILY_SPECIALS[dayNum % DAILY_SPECIALS.length]
+      });
     }
 
     if (pathname === "/api/admin/paripath" && request.method === "POST") {

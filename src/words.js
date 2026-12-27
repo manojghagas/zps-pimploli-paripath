@@ -1,321 +1,257 @@
-import { DAILY_WORDS } from "./words.js";
-
-const DAILY_THOUGHTS = [
-  "ज्ञान हेच खरे सामर्थ्य आहे.",
-  "प्रामाणिक प्रयत्न आणि शिस्त हेच यशाचे खरे गमक आहे.",
-  "वाचन माणसाला समृद्ध करते आणि विचाराला दिशा देते.",
-  "आजचे काम उद्यावर ढकलू नका; वेळेचे नियोजन शिका.",
-  "स्वच्छता, आरोग्य आणि नम्रता हीच खरी श्रीमंती आहे.",
-  "जिज्ञासा हीच सर्व शोधांची जननी आहे.",
-  "एकत्र येऊन केलेले काम नेहमीच फलदायी ठरते."
+export const DAILY_WORDS = [
+  ["Ability", "ॲबिलिटी", "/əˈbɪl.ə.ti/", "क्षमता; एखादे काम करण्याची शक्ती"],
+  ["Absent", "ॲबसंट", "/ˈæb.sənt/", "अनुपस्थित; गैरहजर"],
+  ["Accept", "ॲक्सेप्ट", "/əkˈsept/", "स्वीकारणे; मान्य करणे"],
+  ["Achieve", "अचीव्ह", "/əˈtʃiːv/", "साध्य करणे; यश मिळवणे"],
+  ["Active", "ॲक्टिव्ह", "/ˈæk.tɪv/", "सक्रिय; उत्साही"],
+  ["Add", "ॲड", "/æd/", "मिळवणे; बेरीज करणे"],
+  ["Advice", "ॲडव्हाइस", "/ədˈvaɪs/", "सल्ला; मार्गदर्शन"],
+  ["Afraid", "अफ्रेड", "/əˈfreɪd/", "घाबरलेला; भीती वाटणारा"],
+  ["Agree", "अग्री", "/əˈɡriː/", "सहमत होणे; संमती देणे"],
+  ["Aim", "एम", "/eɪm/", "ध्येय; उद्दिष्ट"],
+  ["Allow", "अलाउ", "/əˈlaʊ/", "परवानगी देणे"],
+  ["Always", "ऑलवेज", "/ˈɔːl.weɪz/", "नेहमी; सदैव"],
+  ["Amaze", "अमेझ", "/əˈmeɪz/", "चकित करणे; आश्चर्य वाटणे"],
+  ["Ancient", "एन्शंट", "/ˈeɪn.ʃənt/", "प्राचीन; खूप जुना"],
+  ["Angle", "ॲंगल", "/ˈæŋ.ɡəl/", "कोन; दृष्टिकोन"],
+  ["Answer", "आन्सर", "/ˈɑːn.sər/", "उत्तर; प्रतिसाद"],
+  ["Appear", "अपिअर", "/əˈpɪər/", "दिसणे; प्रकट होणे"],
+  ["Apply", "अप्लाय", "/əˈplaɪ/", "लागू करणे; अर्ज करणे"],
+  ["Approve", "अप्रूव्ह", "/əˈpruːv/", "मंजुरी देणे"],
+  ["Argue", "आर्ग्यू", "/ˈɑːɡ.juː/", "वाद घालणे; तर्क मांडणे"],
+  ["Arrange", "अरेंज", "/əˈreɪndʒ/", "व्यवस्था करणे; जुळवणे"],
+  ["Arrive", "अराइव्ह", "/əˈraɪv/", "पोहोचणे; येणे"],
+  ["Article", "आर्टिकल", "/ˈɑː.tɪ.kəl/", "लेख; परिच्छेद"],
+  ["Ask", "आस्क", "/ɑːsk/", "विचारणे; विनंती करणे"],
+  ["Assist", "असिस्ट", "/əˈsɪst/", "मदत करणे; सहाय्य करणे"],
+  ["Attach", "अटॅच", "/əˈtætʃ/", "जोडणे; संलग्न करणे"],
+  ["Attend", "अटेंड", "/əˈtend/", "हजर राहणे; उपस्थित राहणे"],
+  ["Attention", "अटेंशन", "/əˈten.ʃən/", "लक्ष; अवधान"],
+  ["Attract", "अट्रॅक्ट", "/əˈtrækt/", "आकर्षित करणे"],
+  ["Audience", "ऑडियन्स", "/ˈɔː.di.əns/", "प्रेक्षकवर्ग; श्रोते"],
+  ["Avoid", "अव्हॉइड", "/əˈvɔɪd/", "टाळणे; दूर राहणे"],
+  ["Aware", "अवेअर", "/əˈweər/", "जाणकार; जागरूक"],
+  ["Balance", "बॅलन्स", "/ˈbæl.əns/", "समतोल; शिल्लक"],
+  ["Barrier", "बॅरिअर", "/ˈbær.i.ər/", "अडथळा; भिंत"],
+  ["Basic", "बेसिक", "/ˈbeɪ.sɪk/", "मूलभूत; प्राथमिक"],
+  ["Behavior", "बिहेव्हियर", "/bɪˈheɪ.vjər/", "वर्तन; वागणूक"],
+  ["Belief", "बिलीफ", "/bɪˈliːf/", "विश्वास; श्रद्धा"],
+  ["Benefit", "बेनिफिट", "/ˈben.ɪ.fɪt/", "फायदा; लाभ"],
+  ["Blame", "ब्लेम", "/bleɪm/", "दोष देणे; आरोप करणे"],
+  ["Bless", "ब्लेस", "/bles/", "आशीर्वाद देणे"],
+  ["Borrow", "बॅरो", "/ˈbɒr.əʊ/", "उसने घेणे"],
+  ["Brave", "ब्रेव्ह", "/breɪv/", "शूर; धाडसी"],
+  ["Breathe", "ब्रीद", "/briːð/", "श्वास घेणे"],
+  ["Bright", "ब्राइट", "/braɪt/", "तेजस्वी; हुशार"],
+  ["Build", "बिल्ड", "/bɪld/", "बांधणे; तयार करणे"],
+  ["Calculate", "कॅल्क्युलेट", "/ˈkæl.kjə.leɪt/", "गणना करणे; मोजणे"],
+  ["Calm", "काम", "/kɑːm/", "शांत; संयमी"],
+  ["Care", "केअर", "/keər/", "काळजी; जपणूक"],
+  ["Cause", "कॉज", "/kɔːz/", "कारण; हेतू"],
+  ["Celebrate", "सेलिब्रेट", "/ˈsel.ɪ.breɪt/", "साजरे करणे"],
+  ["Challenge", "चॅलेंज", "/ˈtʃæl.ɪndʒ/", "आव्हान; कठीण काम"],
+  ["Change", "चेंज", "/tʃeɪndʒ/", "बदल; परिवर्तन"],
+  ["Character", "कॅरेक्टर", "/ˈkær.ɪk.tər/", "चारित्र्य; व्यक्तिमत्त्व"],
+  ["Charity", "चॅरिटी", "/ˈtʃær.ə.ti/", "दानधर्म; परोपकार"],
+  ["Choice", "चॉइस", "/tʃɔɪs/", "निवड; पर्याय"],
+  ["Citizen", "सिटिझन", "/ˈsɪt.ɪ.zən/", "नागरिक"],
+  ["Clean", "क्लीन", "/kliːn/", "स्वच्छ; साफ"],
+  ["Clear", "क्लिअर", "/klɪər/", "स्पष्ट; निरभ्र"],
+  ["Collect", "कलेक्ट", "/kəˈlekt/", "गोळा करणे; जमा करणे"],
+  ["Combine", "कंबाइन", "/kəmˈbaɪn/", "एकत्र करणे; जोडणे"],
+  ["Comfort", "कम्फर्ट", "/ˈkʌm.fət/", "आराम; दिलासा"],
+  ["Command", "कमांड", "/kəˈmɑːnd/", "आदेश; आज्ञा"],
+  ["Comment", "कमेंट", "/ˈkɒm.ent/", "टिप्पणी; मत"],
+  ["Common", "कॉमन", "/ˈkɒm.ən/", "सामान्य; सर्वसाधारण"],
+  ["Compare", "कंपेअर", "/kəmˈpeər/", "तुलना करणे"],
+  ["Compete", "कंपिट", "/kəmˈpiːt/", "स्पर्धा करणे"],
+  ["Complete", "कम्प्लीट", "/kəmˈpliːt/", "पूर्ण; समाप्त"],
+  ["Concern", "कन्सर्न", "/kənˈsɜːn/", "चिंता; संबंध"],
+  ["Confident", "कॉन्फिडंट", "/ˈkɒn.fɪ.dənt/", "आत्मविश्वासी"],
+  ["Connect", "कनेक्ट", "/kəˈnekt/", "जोडणे; संपर्क साधणे"],
+  ["Conquer", "कॉन्कर", "/ˈkɒŋ.kər/", "जिंकणे; विजय मिळवणे"],
+  ["Consider", "कन्सिडर", "/kənˈsɪd.ər/", "विचार करणे; मानणे"],
+  ["Constant", "कॉन्स्टंट", "/ˈkɒn.stənt/", "सततचा; स्थिर"],
+  ["Construct", "कन्स्ट्रक्ट", "/kənˈstrʌkt/", "बांधणे; रचना करणे"],
+  ["Consult", "कन्सल्ट", "/kənˈsʌlt/", "सल्ला घेणे"],
+  ["Contain", "कंटेन", "/kənˈteɪn/", "समाविष्ट असणे"],
+  ["Continue", "कंटिन्यू", "/kənˈtɪn.juː/", "सुरू ठेवणे; पुढे नेणे"],
+  ["Contrast", "कंट्रास्ट", "/ˈkɒn.trɑːst/", "विरोधाभास; फरक"],
+  ["Contribute", "कंट्रिब्यूट", "/kənˈtrɪb.juːt/", "योगदान देणे"],
+  ["Control", "कंट्रोल", "/kənˈtrəʊl/", "नियंत्रण; ताबा"],
+  ["Convert", "कन्व्हर्ट", "/kənˈvɜːt/", "रूपांतर करणे"],
+  ["Cooperate", "कोऑपरेट", "/kəʊˈɒp.ər.eɪt/", "सहकार्य करणे"],
+  ["Correct", "करेक्ट", "/kəˈrekt/", "बरोबर; दुरुस्त करणे"],
+  ["Courage", "करेज", "/ˈkʌr.ɪdʒ/", "धैर्य; शौर्य"],
+  ["Create", "क्रिएट", "/kriˈeɪt/", "निर्माण करणे; बनवणे"],
+  ["Culture", "कल्चर", "/ˈkʌl.tʃər/", "संस्कृती; परंपरा"],
+  ["Curious", "क्युरिअस", "/ˈkjʊə.ri.əs/", "जिज्ञासू; उत्सुक"],
+  ["Curiosity", "क्युरिऑसिटी", "/ˌkjʊə.riˈɒs.ə.ti/", "जिज्ञासा; जाणून घेण्याची इच्छा"],
+  ["Damage", "डॅमेज", "/ˈdæm.ɪdʒ/", "नुकसान; हानी"],
+  ["Danger", "डेंजर", "/ˈdeɪn.dʒər/", "धोका; जोखीम"],
+  ["Decide", "डिसाइड", "/dɪˈsaɪd/", "निर्णय घेणे"],
+  ["Declare", "डिक्लेअर", "/dɪˈkleər/", "जाहीर करणे; घोषित करणे"],
+  ["Decrease", "डिक्रीझ", "/dɪˈkriːs/", "कमी होणे; घटणे"],
+  ["Defend", "डिफेंड", "/dɪˈfend/", "रक्षण करणे; बचाव करणे"],
+  ["Define", "डिफाइन", "/dɪˈfaɪn/", "व्याख्या करणे; स्पष्ट करणे"],
+  ["Deliver", "डिलिव्हर", "/dɪˈlɪv.ər/", "पोहोचवणे; देणे"],
+  ["Demand", "डिमांड", "/dɪˈmɑːnd/", "मागणी; अपेक्षा"],
+  ["Depend", "डिपेंड", "/dɪˈpend/", "अवलंबून असणे"],
+  ["Describe", "डिस्क्राइब", "/dɪˈskraɪb/", "वर्णन करणे"],
+  ["Design", "डिझाइन", "/dɪˈzaɪn/", "आराखडा; रचना"],
+  ["Desire", "डिझायर", "/dɪˈzaɪər/", "इच्छा; आकांक्षा"],
+  ["Destroy", "डिस्ट्रॉय", "/dɪˈstrɔɪ/", "नष्ट करणे; उध्वस्त करणे"],
+  ["Develop", "डेव्हलप", "/dɪˈvel.əp/", "विकसित करणे; प्रगती करणे"],
+  ["Diligence", "डिलिजन्स", "/ˈdɪl.ɪ.dʒəns/", "परिश्रम; मेहनत"],
+  ["Direct", "डायरेक्ट", "/daɪˈrekt/", "थेट; दिशा दाखवणे"],
+  ["Discipline", "डिसिप्लिन", "/ˈdɪs.ə.plɪn/", "शिस्त; नियमपालन"],
+  ["Discover", "डिस्कव्हर", "/dɪˈskʌv.ər/", "शोध लावणे"],
+  ["Discuss", "डिस्कस", "/dɪˈskʌs/", "चर्चा करणे"],
+  ["Divide", "डिव्हाइड", "/dɪˈvaɪd/", "विभागणे; भागाकार करणे"],
+  ["Doubt", "डाउट", "/daʊt/", "शंका; संशय"],
+  ["Duty", "ड्युटी", "/ˈdjuː.ti/", "कर्तव्य; जबाबदारी"],
+  ["Educate", "एज्युकेट", "/ˈedʒ.ʊ.keɪt/", "शिक्षण देणे; घडवणे"],
+  ["Effort", "एफर्ट", "/ˈef.ət/", "प्रयत्न; खटाटोप"],
+  ["Empathy", "एम्पथी", "/ˈem.pə.θi/", "सहानुभूती; समरसता"],
+  ["Encourage", "एनकरेज", "/ɪnˈkʌr.ɪdʒ/", "प्रोत्साहन देणे"],
+  ["Energy", "एनर्जी", "/ˈen.ə.dʒi/", "ऊर्जा; शक्ती"],
+  ["Enhance", "एनहान्स", "/ɪnˈhɑːns/", "वाढवणे; सुधारणे"],
+  ["Environment", "एन्व्हायर्नमेंट", "/ɪnˈvaɪ.rən.mənt/", "पर्यावरण; परिसर"],
+  ["Equal", "इक्वल", "/ˈiː.kwəl/", "समान; बरोबरीचा"],
+  ["Essential", "इसेन्शियल", "/ɪˈsen.ʃəl/", "अत्यावश्यक; महत्त्वाचे"],
+  ["Establish", "इस्टॅब्लिश", "/ɪˈstæb.lɪʃ/", "स्थापन करणे"],
+  ["Evaluate", "इव्हॅल्युएट", "/ɪˈvæl.jʊ.eɪt/", "मूल्यमापन करणे"],
+  ["Examine", "एक्झॅमिन", "/ɪɡˈzæm.ɪn/", "तपासणे; परीक्षण करणे"],
+  ["Example", "एक्झाम्पल", "/ɪɡˈzɑːm.pəl/", "उदाहरण; नमुना"],
+  ["Excel", "एक्सेल", "/ɪkˈsel/", "उत्कृष्ट कामगिरी करणे"],
+  ["Exchange", "एक्सचेंज", "/ɪksˈtʃeɪndʒ/", "देवाणघेवाण करणे"],
+  ["Expand", "एक्सपँड", "/ɪkˈspænd/", "विस्तार करणे; वाढवणे"],
+  ["Experience", "एक्सपिरिअन्स", "/ɪkˈspɪə.ri.əns/", "अनुभव"],
+  ["Explain", "एक्सप्लेन", "/ɪkˈspleɪn/", "स्पष्टीकरण देणे"],
+  ["Explore", "एक्सप्लोर", "/ɪkˈsplɔːr/", "शोध घेणे; अभ्यास करणे"],
+  ["Express", "एक्सप्रेस", "/ɪkˈspres/", "व्यक्त करणे"],
+  ["Fact", "फॅक्ट", "/fækt/", "तथ्य; सत्य घटना"],
+  ["Faith", "फेथ", "/feɪθ/", "श्रद्धा; विश्वास"],
+  ["Feature", "फीचर", "/ˈfiː.tʃər/", "वैशिष्ट्य; गुण"],
+  ["Focus", "फोकस", "/ˈfəʊ.kəs/", "लक्ष केंद्रित करणे"],
+  ["Forgive", "फॉरगिव्ह", "/fəˈɡɪv/", "क्षमा करणे; माफ करणे"],
+  ["Freedom", "फ्रीडम", "/ˈfriː.dəm/", "स्वातंत्र्य; मोकळीक"],
+  ["Generous", "जनरस", "/ˈdʒen.ər.əs/", "उदार; दानशूर"],
+  ["Genuine", "जेन्युइन", "/ˈdʒen.ju.ɪn/", "अस्सल; खरा"],
+  ["Goal", "गोल", "/ɡəʊl/", "ध्येय; उद्दिष्ट"],
+  ["Gratitude", "ग्रॅटिट्यूड", "/ˈɡræt.ɪ.tjuːd/", "कृतज्ञता; आभार"],
+  ["Growth", "ग्रोथ", "/ɡrəʊθ/", "वाढ; प्रगती"],
+  ["Guide", "गाइड", "/ɡaɪd/", "मार्गदर्शन करणे"],
+  ["Habit", "हॅबिट", "/ˈhæb.ɪt/", "सवय"],
+  ["Harmony", "हार्मनी", "/ˈhɑː.mə.ni/", "एकोपा; सुसंवाद"],
+  ["Health", "हेल्थ", "/helθ/", "आरोग्य; स्वास्थ्य"],
+  ["Honest", "ऑनेस्ट", "/ˈɒn.ɪst/", "प्रामाणिक"],
+  ["Honor", "ऑनर", "/ˈɒn.ər/", "सन्मान; मान"],
+  ["Hope", "होप", "/həʊp/", "आशा; अपेक्षा"],
+  ["Humble", "हंबल", "/ˈhʌm.bəl/", "नम्र; विनयशील"],
+  ["Idea", "आयडिया", "/aɪˈdɪə/", "कल्पना; विचार"],
+  ["Imagine", "इमॅजिन", "/ɪˈmædʒ.ɪn/", "कल्पना करणे"],
+  ["Improve", "इम्प्रूव्ह", "/ɪmˈpruːv/", "सुधारणे; प्रगती करणे"],
+  ["Include", "इन्क्लूड", "/ɪnˈkluːd/", "समाविष्ट करणे"],
+  ["Increase", "इन्क्रीझ", "/ɪnˈkriːs/", "वाढणे; वाढवणे"],
+  ["Independent", "इंडिपेंडंट", "/ˌɪn.dɪˈpen.dənt/", "स्वतंत्र; स्वावलंबी"],
+  ["Influence", "इन्फ्लुएन्स", "/ˈɪn.flu.əns/", "प्रभाव; परिणाम"],
+  ["Inform", "इन्फॉर्म", "/ɪnˈfɔːm/", "माहिती देणे; कळवणे"],
+  ["Innovation", "इनोव्हेशन", "/ˌɪn.əˈveɪ.ʃən/", "नवोपक्रम; नवीन कल्पना"],
+  ["Inspire", "इन्स्पायर", "/ɪnˈspaɪər/", "प्रेरणा देणे"],
+  ["Integrity", "इंटेग्रिटी", "/ɪnˈteɡ.rə.ti/", "प्रामाणिकपणा; चारित्र्य"],
+  ["Invent", "इन्व्हेंट", "/ɪnˈvent/", "शोध लावणे; बनवणे"],
+  ["Investigate", "इन्व्हेस्टिगेट", "/ɪnˈves.tɪ.ɡeɪt/", "चौकशी करणे; सखोल तपासणी"],
+  ["Journey", "जर्नी", "/ˈdʒɜː.ni/", "प्रवास; सफर"],
+  ["Justice", "जस्टिस", "/ˈdʒʌs.tɪs/", "न्याय; सत्यता"],
+  ["Knowledge", "नॉलेज", "/ˈnɒl.ɪdʒ/", "ज्ञान; माहिती"],
+  ["Leader", "लीडर", "/ˈliː.dər/", "नेता; मार्गदर्शक"],
+  ["Learn", "लर्न", "/lɜːn/", "शिकणे; अभ्यास करणे"],
+  ["Liberty", "लिबर्टी", "/ˈlɪb.ə.ti/", "स्वातंत्र्य"],
+  ["Limit", "लिमिट", "/ˈlɪm.ɪt/", "मर्यादा; सीमा"],
+  ["Listen", "लिसन", "/ˈlɪs.ən/", "ऐकणे; लक्ष देणे"],
+  ["Logical", "लॉजिकल", "/ˈlɒdʒ.ɪ.kəl/", "तर्कशुद्ध; तर्कसंगत"],
+  ["Maintain", "मेनटेन", "/meɪnˈteɪn/", "टिकवून ठेवणे; सांभाळणे"],
+  ["Manage", "मॅनेज", "/ˈmæn.ɪdʒ/", "व्यवस्थापन करणे"],
+  ["Measure", "मेझर", "/ˈmeʒ.ər/", "मोजणे; माप"],
+  ["Memory", "मेमरी", "/ˈmem.ər.i/", "स्मरणशक्ती; आठवण"],
+  ["Method", "मेथड", "/ˈmeθ.əd/", "पद्धत; तंत्र"],
+  ["Modest", "मॉडेस्ट", "/ˈmɒd.ɪst/", "नम्र; मितभाषी"],
+  ["Motivate", "मोटिव्हेट", "/ˈməʊ.tɪ.veɪt/", "प्रेरित करणे"],
+  ["Nature", "नेचर", "/ˈneɪ.tʃər/", "निसर्ग; सृष्टी"],
+  ["Necessary", "नेसेसरी", "/ˈnes.ə.ser.i/", "आवश्यक; गरजेचे"],
+  ["Notice", "नोटीस", "/ˈnəʊ.tɪs/", "सूचना; लक्ष देणे"],
+  ["Observe", "ऑब्झर्व्ह", "/əbˈzɜːv/", "निरीक्षण करणे"],
+  ["Observation", "ऑब्झर्व्हेशन", "/ˌɒb.zəˈveɪ.ʃən/", "निरीक्षण; नोंद घेणे"],
+  ["Obtain", "ऑब्टेन", "/əbˈteɪn/", "मिळवणे; प्राप्त करणे"],
+  ["Opinion", "ओपिनियन", "/əˈpɪn.jən/", "मत; विचार"],
+  ["Opportunity", "ऑपॉर्च्युनिटी", "/ˌɒp.əˈtjuː.nə.ti/", "संधी; योग"],
+  ["Organize", "ऑर्गनाइज", "/ˈɔː.ɡən.aɪz/", "संघटित करणे; आयोजन"],
+  ["Outcome", "आउट्कम", "/ˈaʊt.kʌm/", "निकाल; परिणाम"],
+  ["Patience", "पेशन्स", "/ˈpeɪ.ʃəns/", "धीर; संयम"],
+  ["Peace", "पीस", "/piːs/", "शांतता; शांती"],
+  ["Perform", "परफॉर्म", "/pəˈfɔːm/", "सादर करणे; कामगिरी करणे"],
+  ["Perseverance", "पर्सिव्हिअरन्स", "/ˌpɜː.sɪˈvɪə.rəns/", "चिकाटी; सातत्यपूर्ण प्रयत्न"],
+  ["Plan", "प्लॅन", "/plæn/", "नियोजन; योजना"],
+  ["Polite", "पोलाइट", "/pəˈlaɪt/", "सभ्य; विनयशील"],
+  ["Practice", "प्रॅक्टिस", "/ˈpræk.tɪs/", "सराव; अभ्यास"],
+  ["Praise", "प्रेझ", "/preɪz/", "प्रशंसा; कौतुक"],
+  ["Prepare", "प्रिपेअर", "/prɪˈpeər/", "तयारी करणे"],
+  ["Preserve", "प्रिझर्व्ह", "/prɪˈzɜːv/", "जतन करणे; संवर्धन"],
+  ["Prevent", "प्रिव्हेंट", "/prɪˈvent/", "प्रतिबंध करणे; रोखणे"],
+  ["Progress", "प्रोग्रेस", "/ˈprəʊ.ɡres/", "प्रगती; उन्नती"],
+  ["Promise", "प्रॉमिस", "/ˈprɒm.ɪs/", "वचन; आश्वासन"],
+  ["Protect", "प्रोटेक्ट", "/prəˈtekt/", "संरक्षण करणे"],
+  ["Purpose", "पर्पज", "/ˈpɜː.pəs/", "हेतू; उद्देश"],
+  ["Quality", "क्वालिटी", "/ˈkwɒl.ə.ti/", "गुणवत्ता; दर्जा"],
+  ["Question", "क्वेश्चन", "/ˈkwes.tʃən/", "प्रश्न; चौकशी"],
+  ["Reason", "रीझन", "/ˈriː.zən/", "कारण; तर्क"],
+  ["Recognize", "रेकग्नाइज", "/ˈrek.əɡ.naɪz/", "ओळखणे; मान्यता देणे"],
+  ["Reduce", "रिड्यूस", "/rɪˈdjuːs/", "कमी करणे"],
+  ["Reflect", "रिफ्लेक्ट", "/rɪˈflekt/", "प्रतिबिंबित करणे; चिंतन"],
+  ["Refuse", "रिफ्यूज", "/rɪˈfjuːz/", "नकार देणे"],
+  ["Relation", "रिलेशन", "/rɪˈleɪ.ʃən/", "नाते; संबंध"],
+  ["Reliable", "रिलायबल", "/rɪˈlaɪ.ə.bəl/", "विश्वासार्ह"],
+  ["Remember", "रिमेंबर", "/rɪˈmem.bər/", "लक्षात ठेवणे; आठवणे"],
+  ["Repair", "रिपेअर", "/rɪˈpeər/", "दुरुस्ती करणे"],
+  ["Repeat", "रिपीट", "/rɪˈpiːt/", "पुन्हा करणे; पुनरावृत्ती"],
+  ["Report", "रिपोर्ट", "/rɪˈpɔːt/", "अहवाल; वृत्तांत"],
+  ["Request", "रिक्वेस्ट", "/rɪˈkwest/", "विनंती; अर्ज"],
+  ["Research", "रिसर्च", "/rɪˈsɜːtʃ/", "संशोधन; अभ्यास"],
+  ["Resilience", "रिझिलिअन्स", "/rɪˈzɪl.i.əns/", "लवचिकता; पुन्हा उभे राहणे"],
+  ["Respect", "रिस्पेक्ट", "/rɪˈspekt/", "आदर; मान"],
+  ["Response", "रिस्पॉन्स", "/rɪˈspɒns/", "प्रतिसाद; उत्तर"],
+  ["Result", "रिझल्ट", "/rɪˈzʌlt/", "निकाल; निष्कर्ष"],
+  ["Reward", "रिवॉर्ड", "/rɪˈwɔːd/", "बक्षीस; पारितोषिक"],
+  ["Sacrifice", "सॅक्रिफाइस", "/ˈsæk.rɪ.faɪs/", "त्याग; बलिदान"],
+  ["Safety", "सेफ्टी", "/ˈseɪf.ti/", "सुरक्षितता; काळजी"],
+  ["Science", "सायन्स", "/ˈsaɪ.əns/", "विज्ञान; शास्त्र"],
+  ["Search", "सर्च", "/sɜːtʃ/", "शोधणे; तपासणे"],
+  ["Secret", "सिक्रेट", "/ˈsiː.krət/", "गुपित; रहस्य"],
+  ["Service", "सर्व्हिस", "/ˈsɜː.vɪs/", "सेवा; कार्य"],
+  ["Share", "शेअर", "/ʃeər/", "वाटून घेणे; सामायिक करणे"],
+  ["Skill", "स्किल", "/skɪl/", "कौशल्य; कला"],
+  ["Solution", "सोल्यूशन", "/səˈluː.ʃən/", "उपाय; उत्तर"],
+  ["Support", "सपोर्ट", "/səˈpɔːt/", "आधार; पाठिंबा"],
+  ["Symbol", "सिम्बॉल", "/ˈsɪm.bəl/", "प्रतीक; चिन्ह"],
+  ["Talent", "टॅलेंट", "/ˈtæl.ənt/", "गुण; नैसर्गिक कौशल्य"],
+  ["Target", "टार्गेट", "/ˈtɑː.ɡɪt/", "लक्ष्य; उद्दिष्ट"],
+  ["Teach", "टीच", "/tiːtʃ/", "शिकवणे; अध्यापन"],
+  ["Thank", "थँक", "/θæŋk/", "आभार मानणे"],
+  ["Theory", "थिअरी", "/ˈθɪə.ri/", "सिद्धांत; संकल्पना"],
+  ["Thought", "थॉट", "/θɔːt/", "विचार; सुविचार"],
+  ["Together", "टुगेदर", "/təˈɡeð.ər/", "एकत्र; सोबत"],
+  ["Tradition", "ट्रॅडिशन", "/trəˈdɪʃ.ən/", "परंपरा; प्रथा"],
+  ["Train", "ट्रेन", "/treɪn/", "प्रशिक्षण देणे; सराव"],
+  ["Trust", "ट्रस्ट", "/trʌst/", "विश्वास; भरवसा"],
+  ["Truth", "ट्रुथ", "/truːθ/", "सत्य; खरेपणा"],
+  ["Understand", "अंडरस्टँड", "/ˌʌn.dəˈstænd/", "समजून घेणे"],
+  ["Unity", "युनिटी", "/ˈjuː.nə.ti/", "एकता; ऐक्य"],
+  ["Value", "व्हॅल्यू", "/ˈvæl.juː/", "मूल्य; किंमत"],
+  ["Victory", "व्हिक्टरी", "/ˈvɪk.tər.i/", "विजय; यश"],
+  ["Village", "व्हिलेज", "/ˈvɪl.ɪdʒ/", "गाव; खेडे"],
+  ["Virtue", "व्हर्च्यू", "/ˈvɜː.tʃuː/", "सद्गुण; नीतिमत्ता"],
+  ["Vision", "व्हिजन", "/ˈvɪʒ.ən/", "दृष्टी; दूरदृष्टी"],
+  ["Wisdom", "विझडम", "/ˈwɪz.dəm/", "शहाणपण; विवेक"],
+  ["Wonder", "वंडर", "/ˈwʌn.dər/", "आश्चर्य; कुतूहल"]
 ];
-
-const DAILY_SPECIALS = [
-  "पृथ्वीवरील सर्वात उंच पर्वत शिखर माउंट एव्हरेस्ट आहे.",
-  "भारताचे राष्ट्रीय बोधवाक्य 'सत्यमेव जयते' हे मुंडकोपनिषदातून घेतले आहे.",
-  "प्रकाश हा ध्वनीपेक्षा खूप वेगाने प्रवास करतो.",
-  "सौरमालेतील सर्वात मोठा ग्रह गुरू (Jupiter) आहे.",
-  "महाराष्ट्राचे राज्यगीत 'जय जय महाराष्ट्र माझा' हे राजा बढे यांनी लिहिले आहे.",
-  "पाण्याचा उत्कलनांक (१००°C) व गोठणबिंदू (०°C) हे प्रमाणित संदर्भ आहेत.",
-  "भारतातील पहिला कृत्रिम उपग्रह 'आर्यभट्ट' १९७५ मध्ये प्रक्षेपित झाला."
-];
-
-const SAFE_NEWS_POOL = {
-  intl: [
-    "आंतरराष्ट्रीय विज्ञान व अंतराळ क्षेत्रातील नवे संशोधन व उपक्रम.",
-    "जागतिक पर्यावरण संवर्धन व शाश्वत ऊर्जेसाठी विविध देशांचे पुढाकार.",
-    "संयुक्त राष्ट्र व जागतिक आरोग्य संस्थांचे शालेय पोषण आणि शिक्षण उपक्रम.",
-    "महासागर व हवामान बदलाबाबत आंतरराष्ट्रीय शास्त्रज्ञांचा नवा अभ्यास.",
-    "जागतिक रोबोटिक्स व डिजिटल शिक्षणातील नवे प्रयोग.",
-    "आंतरराष्ट्रीय खगोलशास्त्र मोहिमांमधून मिळालेली नवी माहिती."
-  ],
-  national: [
-    "इस्रो व भारतीय संशोधन संस्थांचे शैक्षणिक आणि तांत्रिक प्रकल्प.",
-    "देशभरातील शालेय शिक्षण व नवोपक्रम स्पर्धांना विद्यार्थ्यांचा प्रतिसाद.",
-    "भारतीय विज्ञान संस्थांचे हरित तंत्रज्ञान व जलसंधारण उपक्रम.",
-    "राष्ट्रीय स्तरावरील क्रीडा व कला शिष्यवृत्ती योजनांची माहिती.",
-    "डिजिटल ग्रंथालये व मातृभाषेतील वाचन मोहिमांचा विस्तार.",
-    "भारतीय रेल्वे व सौरऊर्जा प्रकल्पांमध्ये स्वदेशी तंत्रज्ञानाचा वापर."
-  ],
-  sports: [
-    "भारतीय क्रिकेट, हॉकी व बॅडमिंटन खेळाडूंची उल्लेखनीय कामगिरी.",
-    "शालेय क्रीडा स्पर्धांमधून नव्या खेळाडूंना प्रोत्साहन.",
-    "आंतरराष्ट्रीय अ‍ॅथलेटिक्स स्पर्धेत भारतीय धावपटूंचे लक्षवेधी प्रदर्शन.",
-    "बुद्धिबळ व नेमबाजीमध्ये युवा भारतीय खेळाडूंची आगेकूच.",
-    "कबड्डी व खो-खो स्पर्धांमधून सांघिक खेळाची वृद्धी.",
-    "पॅरा-ऑलिम्पिक व युवा क्रीडा महोत्सवात भारतीय चमूचा सहभाग."
-  ]
-};
-
-const BLOCK_WORDS = [
-  "murder", "killed", "rape", "crime", "arrest", "scam", "riot", "terror", "suicide", "accident", "shooting",
-  "खून", "हत्या", "बलात्कार", "गुन्हा", "अटक", "अपघात", "आत्महत्या", "दंगल", "गोळीबार", "घोटाळा", "मृत्यू"
-];
-
-function getDayOfYear(dateStr) {
-  const parts = String(dateStr || "").split("-");
-  let d;
-  if (parts.length === 3) {
-    d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
-  } else {
-    const now = new Date();
-    d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  }
-  const start = new Date(Date.UTC(d.getUTCFullYear(), 0, 0));
-  return Math.floor((d - start) / 86400000);
-}
-
-function pickRotated(pool, dayNum, count = 2) {
-  const out = [];
-  for (let i = 0; i < count; i++) {
-    out.push(pool[(dayNum + i) % pool.length]);
-  }
-  return out;
-}
-
-function formatWordEntry(entry) {
-  if (!entry) return "";
-  if (Array.isArray(entry)) {
-    const [word, pron, ipa, mr] = entry;
-    return `${word} (${pron} · ${ipa}) — ${mr}`;
-  }
-  return `${entry.word || ""} (${entry.pron || ""} · ${entry.ipa || ""}) — ${entry.mr || ""}`.trim();
-}
-
-function getDailyWordEntry(dayNum) {
-  if (!Array.isArray(DAILY_WORDS) || DAILY_WORDS.length === 0) {
-    return {
-      word: "Perseverance",
-      pron: "पर्सिव्हिअरन्स",
-      ipa: "/ˌpɜː.sɪˈvɪə.rəns/",
-      mr: "चिकाटी; अडचणी असूनही न थांबता केलेले सातत्यपूर्ण प्रयत्न"
-    };
-  }
-  const raw = DAILY_WORDS[dayNum % DAILY_WORDS.length];
-  if (Array.isArray(raw)) {
-    const [word, pron, ipa, mr] = raw;
-    return { word, pron, ipa, mr };
-  }
-  return raw;
-}
-
-function isSafeTitle(title) {
-  const t = String(title || "").toLowerCase();
-  return !BLOCK_WORDS.some((w) => t.includes(w));
-}
-
-function decodeXml(str) {
-  return String(str || "")
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .trim();
-}
-
-async function fetchFeed(urls, fallback, limit = 3) {
-  const diag = [];
-  for (let u = 0; u < urls.length; u++) {
-    const feedUrl = urls[u];
-    try {
-      const res = await fetch(feedUrl, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-          "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8"
-        }
-      });
-      const xml = await res.text();
-      if (!res.ok) {
-        diag.push(feedUrl + " -> HTTP " + res.status);
-        continue;
-      }
-      const matches = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
-      const out = [];
-      for (let i = 0; i < matches.length; i++) {
-        const m = matches[i].match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-        if (!m) continue;
-        const clean = decodeXml(m[1]).replace(/\s*-\s*[^-]+$/, "").trim();
-        if (clean && isSafeTitle(clean) && out.indexOf(clean) === -1) {
-          out.push(clean);
-          if (out.length >= limit) break;
-        }
-      }
-      if (out.length) {
-        return { items: out, usedUrl: feedUrl, isFallback: false, diag };
-      }
-      diag.push(feedUrl + " -> 0 items (len=" + xml.length + ")");
-    } catch (e) {
-      diag.push(feedUrl + " -> ERR " + (e && e.message ? e.message : String(e)));
-    }
-  }
-  return { items: fallback, usedUrl: "rotated-fallback", isFallback: true, diag };
-}
-
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store"
-    }
-  });
-}
-
-export default {
-  async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const { pathname, searchParams } = url;
-
-    if (pathname === "/api/news" && request.method === "GET") {
-      const dateParam = searchParams.get("date") || new Date().toISOString().slice(0, 10);
-      const dayNum = getDayOfYear(dateParam);
-      const bypassCache = searchParams.get("refresh") === "1";
-      const cache = caches.default;
-      const cacheKey = new Request(url.origin + "/api/news?date=" + dateParam + "&v=rot2", { method: "GET" });
-
-      if (!bypassCache) {
-        const cached = await cache.match(cacheKey);
-        if (cached) return cached;
-      }
-
-      const fallbackIntl = pickRotated(SAFE_NEWS_POOL.intl, dayNum, 2);
-      const fallbackNational = pickRotated(SAFE_NEWS_POOL.national, dayNum + 1, 2);
-      const fallbackSports = pickRotated(SAFE_NEWS_POOL.sports, dayNum + 2, 2);
-
-      const feeds = {
-        intl: [
-          "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en",
-          "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en"
-        ],
-        national: [
-          "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en",
-          "https://news.google.com/rss?hl=mr&gl=IN&ceid=IN:mr"
-        ],
-        sports: [
-          "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-IN&gl=IN&ceid=IN:en"
-        ]
-      };
-
-      const [intlRes, nationalRes, sportsRes] = await Promise.all([
-        fetchFeed(feeds.intl, fallbackIntl, 3),
-        fetchFeed(feeds.national, fallbackNational, 3),
-        fetchFeed(feeds.sports, fallbackSports, 3)
-      ]);
-
-      const anyLive = !intlRes.isFallback || !nationalRes.isFallback || !sportsRes.isFallback;
-      const payload = {
-        date: dateParam,
-        updatedAt: new Date().toISOString(),
-        source: anyLive ? "google-rss-live" : "daily-rotated-fallback",
-        intl: intlRes.items,
-        national: nationalRes.items,
-        sports: sportsRes.items,
-        diag: {
-          intl: intlRes.diag,
-          national: nationalRes.diag,
-          sports: sportsRes.diag
-        }
-      };
-
-      const resp = new Response(JSON.stringify(payload), {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": bypassCache ? "no-store" : "public, max-age=1800"
-        }
-      });
-
-      if (!bypassCache && ctx && typeof ctx.waitUntil === "function") {
-        ctx.waitUntil(cache.put(cacheKey, resp.clone()));
-      } else if (!bypassCache) {
-        await cache.put(cacheKey, resp.clone());
-      }
-      return resp;
-    }
-
-    if (pathname === "/api/word" && request.method === "GET") {
-      const dateParam = searchParams.get("date") || new Date().toISOString().slice(0, 10);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
-        return json({ error: "योग्य तारीख (YYYY-MM-DD) द्या." }, 400);
-      }
-      const dayNum = getDayOfYear(dateParam);
-      const entry = getDailyWordEntry(dayNum);
-      return json({
-        date: dateParam,
-        index: dayNum % (DAILY_WORDS.length || 1),
-        total: DAILY_WORDS.length || 0,
-        ...entry,
-        formatted: formatWordEntry(entry)
-      });
-    }
-
-    if (pathname === "/api/paripath" && request.method === "GET") {
-      const date = searchParams.get("date");
-      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        return json({ error: "योग्य तारीख (YYYY-MM-DD) द्या." }, 400);
-      }
-      const row = await env.DB.prepare(
-        "SELECT date, prayer, thought, news, special, updated_at FROM paripath WHERE date = ?"
-      )
-        .bind(date)
-        .first();
-
-      const dayNum = getDayOfYear(date);
-      const base = row || { date };
-      const wordEntry = getDailyWordEntry(dayNum);
-
-      return json({
-        ...base,
-        thought: (base.thought && String(base.thought).trim()) || DAILY_THOUGHTS[dayNum % DAILY_THOUGHTS.length],
-        special: (base.special && String(base.special).trim()) || DAILY_SPECIALS[dayNum % DAILY_SPECIALS.length],
-        word: formatWordEntry(wordEntry),
-        wordDetail: wordEntry
-      });
-    }
-
-    if (pathname === "/api/admin/paripath" && request.method === "POST") {
-      const expectedPassword = env.ADMIN_PASSWORD || "";
-      const providedPassword = request.headers.get("x-admin-password") || "";
-      if (!expectedPassword) {
-        return json({ error: "सर्व्हरवर ADMIN_PASSWORD सेट केलेला नाही." }, 500);
-      }
-      if (!providedPassword || providedPassword !== expectedPassword) {
-        return json({ error: "चुकीचा किंवा अपूर्ण पासवर्ड." }, 401);
-      }
-
-      let body;
-      try {
-        body = await request.json();
-      } catch {
-        return json({ error: "अवैध JSON डेटा." }, 400);
-      }
-
-      const date = String(body.date || "").trim();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        return json({ error: "योग्य तारीख आवश्यक आहे." }, 400);
-      }
-
-      await env.DB.prepare(
-        "INSERT INTO paripath (date, prayer, thought, news, special, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, datetime('now')) ON CONFLICT(date) DO UPDATE SET prayer = excluded.prayer, thought = excluded.thought, news = excluded.news, special = excluded.special, updated_at = datetime('now')"
-      )
-        .bind(
-          date,
-          String(body.prayer || ""),
-          String(body.thought || ""),
-          String(body.news || ""),
-          String(body.special || "")
-        )
-        .run();
-
-      return json({ ok: true, date });
-    }
-
-    if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
-    }
-
-    return new Response("Not Found", { status: 404 });
-  }
-};

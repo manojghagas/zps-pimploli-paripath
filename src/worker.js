@@ -1,5 +1,5 @@
 const BLOCK_WORDS = [
-  "murder", "killed", "rape", "crime", "arrest", "scam", "riot", "terror", "suicide", "accident", "shooting",
+  "murder", "killed", "rape", "crime", "arrest", "scam", "riot", "terror", "suicide", "accident",
   "खून", "हत्या", "बलात्कार", "गुन्हा", "अटक", "अपघात", "आत्महत्या", "दंगल", "गोळीबार", "घोटाळा", "मृत्यू"
 ];
 
@@ -20,9 +20,7 @@ function decodeXml(str) {
 }
 
 async function fetchRssTitles(rssUrl, limit = 4) {
-  const res = await fetch(rssUrl, {
-    headers: { "User-Agent": "Mozilla/5.0 (ZPSchoolAssemblyBot)" }
-  });
+  const res = await fetch(rssUrl, { headers: { "User-Agent": "Mozilla/5.0 (ZPSchoolBot)" } });
   if (!res.ok) return [];
   const xml = await res.text();
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
@@ -57,24 +55,19 @@ async function handleNews(request) {
     fetchRssTitles(feeds.sports, 4).catch(() => [])
   ]);
 
-  const resp = new Response(
-    JSON.stringify({
-      updatedAt: new Date().toISOString(),
-      intl,
-      national,
-      sports
-    }),
-    {
-      status: 200,
-      headers: {
-        "Content-Type": "application/json; charset=utf-8",
-        "Cache-Control": "public, max-age=14400"
-      }
-    }
-  );
-
+  const resp = new Response(JSON.stringify({ updatedAt: new Date().toISOString(), intl, national, sports }), {
+    status: 200,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=14400" }
+  });
   await cache.put(cacheKey, resp.clone());
   return resp;
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  });
 }
 
 export default {
@@ -82,38 +75,44 @@ export default {
     const url = new URL(request.url);
     const { pathname, searchParams } = url;
 
-    // 0. परिपाठासाठी आपोआप बातम्या (International, National, Sports)
     if (pathname === "/api/news" && request.method === "GET") {
       return handleNews(request);
     }
 
-    // 1. तारीखानुसार परिपाठ वाचणे (Public API)
     if (pathname === "/api/paripath" && request.method === "GET") {
       const date = searchParams.get("date");
       if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
         return json({ error: "योग्य तारीख (YYYY-MM-DD) द्या." }, 400);
       }
-
       const row = await env.DB.prepare(
         "SELECT date, prayer, thought, news, special, updated_at FROM paripath WHERE date = ?"
-      )
-        .bind(date)
-        .first();
-
+      ).bind(date).first();
       return json(row || {});
     }
 
-    // 2. ॲडमिनकडून परिपाठ सेव्ह/अपडेट करणे (Protected API)
     if (pathname === "/api/admin/paripath" && request.method === "POST") {
       const expectedPassword = env.ADMIN_PASSWORD || "";
       const providedPassword = request.headers.get("x-admin-password") || "";
-
-      if (!expectedPassword) {
-        return json({ error: "सर्व्हरवर ADMIN_PASSWORD सेट केलेला नाही." }, 500);
-      }
+      if (!expectedPassword) return json({ error: "सर्व्हरवर ADMIN_PASSWORD सेट केलेला नाही." }, 500);
       if (!providedPassword || providedPassword !== expectedPassword) {
         return json({ error: "चुकीचा किंवा अपूर्ण पासवर्ड." }, 401);
       }
-
       let body;
-      try {
+      try { body = await request.json(); } catch { return json({ error: "अवैध JSON डेटा." }, 400); }
+      const date = String(body.date || "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return json({ error: "योग्य तारीख आवश्यक आहे." }, 400);
+
+      await env.DB.prepare(
+        `INSERT INTO paripath (date, prayer, thought, news, special, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, datetime('now'))
+         ON CONFLICT(date) DO UPDATE SET
+           prayer = excluded.prayer, thought = excluded.thought,
+           news = excluded.news, special = excluded.special, updated_at = datetime('now')`
+      ).bind(date, String(body.prayer || ""), String(body.thought || ""), String(body.news || ""), String(body.special || "")).run();
+      return json({ ok: true, date });
+    }
+
+    if (env.ASSETS) return env.ASSETS.fetch(request);
+    return new Response("Not Found", { status: 404 });
+  }
+};

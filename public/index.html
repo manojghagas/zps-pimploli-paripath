@@ -1,360 +1,181 @@
-  <script>
-    (function () {
-      const DAY_NAMES = { 0: "रविवार", 1: "सोमवार", 2: "मंगळवार", 3: "बुधवार", 4: "गुरुवार", 5: "शुक्रवार", 6: "शनिवार" };
-      const COLORS = ["emerald", "saffron", "blue", "purple"];
+<script>
+  (function () {
+    var DAY_NAMES = { 0: "रविवार", 1: "सोमवार", 2: "मंगळवार", 3: "बुधवार", 4: "गुरुवार", 5: "शुक्रवार", 6: "शनिवार" };
+    var COLORS = ["emerald", "saffron", "blue", "purple"];
+    var WEEKLY = {
+      1: { title: "सोमवार प्रार्थना", audio: "/audio/mon.mp3", lyrics: "सोमवार प्रार्थनेचे बोल..." },
+      2: { title: "मंगळवार प्रार्थना", audio: "/audio/tue.mp3", lyrics: "मंगळवार प्रार्थनेचे बोल..." },
+      3: { title: "बुधवार प्रार्थना", audio: "/audio/wed.mp3", lyrics: "बुधवार प्रार्थनेचे बोल..." },
+      4: { title: "गुरुवार प्रार्थना", audio: "/audio/thu.mp3", lyrics: "गुरुवार प्रार्थनेचे बोल..." },
+      5: { title: "शुक्रवार प्रार्थना", audio: "/audio/fri.mp3", lyrics: "शुक्रवार प्रार्थनेचे बोल..." },
+      6: { title: "सुबह सवेरे लेकर तेरा नाम प्रभू", audio: "/audio/sat.mp3", lyrics: "सुबह सवेरे लेकर तेरा नाम प्रभू..." },
+      0: { title: "रविवार विशेष प्रार्थना", audio: "/audio/sun.mp3", lyrics: "रविवार प्रार्थनेचे बोल..." }
+    };
+    var ITEMS = [
+      { id: "anthem", title: "राष्ट्रगीत (जन गण मन)", sub: "मुख्य परिपाठ", cat: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
+      { id: "state", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", sub: "महाराष्ट्र राज्यगीत", cat: "daily", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
+      { id: "pledge", title: "प्रतिज्ञा (भारत माझा देश आहे)", sub: "राष्ट्रीय प्रतिज्ञा (मराठी)", cat: "daily", audio: "", lyrics: "भारत माझा देश आहे." },
+      { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", sub: "भारताचे संविधान", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
+      { id: "weekly", title: "वारानुसार प्रार्थना", sub: "वारानुसार प्रार्थना", cat: "daily", isWeekly: true },
+      { id: "pasaydan", title: "पसायदान", sub: "संत ज्ञानेश्वर महाराज", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
+      { id: "welcome", title: "स्वागत गीत", sub: "स्वागतगीत व शुभेच्छा", cat: "welcome", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." },
+      { id: "patriotic", title: "ऐ मेरे वतन के लोगों", sub: "देशभक्तीपर गीते", cat: "patriotic", audio: "/audio/vatan.mp3", lyrics: "ऐ मेरे वतन के लोगों..." }
+    ];
 
-      const WEEKLY_PRAYERS = {
-        1: { title: "सोमवार प्रार्थना", audio: "/audio/mon.mp3", lyrics: "सोमवार प्रार्थनेचे बोल..." },
-        2: { title: "मंगळवार प्रार्थना", audio: "/audio/tue.mp3", lyrics: "मंगळवार प्रार्थनेचे बोल..." },
-        3: { title: "बुधवार प्रार्थना", audio: "/audio/wed.mp3", lyrics: "बुधवार प्रार्थनेचे बोल..." },
-        4: { title: "गुरुवार प्रार्थना", audio: "/audio/thu.mp3", lyrics: "गुरुवार प्रार्थनेचे बोल..." },
-        5: { title: "शुक्रवार प्रार्थना", audio: "/audio/fri.mp3", lyrics: "शुक्रवार प्रार्थनेचे बोल..." },
-        6: { title: "सुबह सवेरे लेकर तेरा नाम प्रभू", audio: "/audio/sat.mp3", lyrics: "सुबह सवेरे लेकर तेरा नाम प्रभू..." },
-        0: { title: "रविवार विशेष प्रार्थना", audio: "/audio/sun.mp3", lyrics: "रविवार प्रार्थनेचे बोल..." }
-      };
+    var now = new Date();
+    var todayIso = now.toISOString().slice(0, 10);
+    var selectedDay = now.getDay();
+    var tab = "list", cat = "daily", colorIdx = 0, playing = false, queue = [], qIdx = 0, todayData = {};
+    var audio = document.getElementById("audioEl");
 
-      const ITEMS = [
-        { id: "anthem", title: "राष्ट्रगीत (जन गण मन)", sub: "मुख्य परिपाठ", cat: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
-        { id: "state", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", sub: "महाराष्ट्र राज्यगीत", cat: "daily", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
-        { id: "pledge", title: "प्रतिज्ञा (भारत माझा देश आहे)", sub: "राष्ट्रीय प्रतिज्ञा (मराठी)", cat: "daily", audio: "", lyrics: "भारत माझा देश आहे. सारे भारतीय माझे बांधव आहेत..." },
-        { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", sub: "भारताचे संविधान", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
-        { id: "weekly", title: "वारानुसार प्रार्थना", sub: "वारानुसार प्रार्थना", cat: "daily", isWeekly: true },
-        { id: "pasaydan", title: "पसायदान", sub: "संत ज्ञानेश्वर महाराज", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
-        { id: "welcome", title: "स्वागत गीत", sub: "स्वागतगीत व शुभेच्छा", cat: "welcome", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." },
-        { id: "patriotic", title: "ऐ मेरे वतन के लोगों", sub: "देशभक्तीपर गीते", cat: "patriotic", audio: "/audio/vatan.mp3", lyrics: "ऐ मेरे वतन के लोगों..." }
-      ];
+    var daySelect = document.getElementById("daySelect");
+    if (daySelect) daySelect.value = String(selectedDay);
 
-      function safeReadJson(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (_) {
-          return fallback;
+    function getRows() {
+      if (tab === "weekly") {
+        var out = [];
+        for (var k in WEEKLY) {
+          if (WEEKLY.hasOwnProperty(k)) {
+            var w = WEEKLY[k];
+            out.push({ id: "w-" + k, title: w.title, sub: "वारानुसार प्रार्थना", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[k] });
+          }
+        }
+        return out;
+      }
+      var list = [];
+      for (var i = 0; i < ITEMS.length; i++) {
+        var item = ITEMS[i];
+        if (item.isWeekly) {
+          var wd = WEEKLY[selectedDay] || WEEKLY[1];
+          list.push({ id: item.id, title: wd.title, sub: item.sub, cat: item.cat, audio: wd.audio, lyrics: wd.lyrics, badge: DAY_NAMES[selectedDay] });
+        } else {
+          list.push(item);
         }
       }
+      if (cat === "all") return list;
+      return list.filter(function (x) { return x.cat === cat; });
+    }
 
-      function safeWriteJson(key, val) {
-        try {
-          localStorage.setItem(key, JSON.stringify(val));
-        } catch (_) {}
+    function render() {
+      var dateChip = document.getElementById("dateChip");
+      if (dateChip) dateChip.textContent = todayIso + " · " + DAY_NAMES[selectedDay];
+
+      var heroThought = document.getElementById("heroThought");
+      if (heroThought) {
+        heroThought.textContent = (todayData && todayData.thought) ? "“" + todayData.thought + "”" : "आजचा सुविचार: ज्ञान हेच खरे सामर्थ्य आहे.";
       }
 
-      const now = new Date();
-      const todayIso = now.toISOString().slice(0, 10);
-      let selectedDay = now.getDay();
-      let tab = "list", cat = "daily", colorIdx = 0, selectMode = false, activeItemId = null;
-      let selectedIds = new Set();
-      let favs = new Set(safeReadJson("p_favs", []));
-      let orderIds = safeReadJson("p_order", null);
-      let queue = [], qIdx = 0, playing = false, todayData = {};
+      var listEl = document.getElementById("trackList");
+      var readEl = document.getElementById("readingPanel");
+      var filtersEl = document.getElementById("listFilters");
+      if (!listEl || !readEl) return;
 
-      const audio = document.getElementById("audioEl");
-      const seekBar = document.getElementById("seekBar");
-      const daySelect = document.getElementById("daySelect");
-
-      if (daySelect) daySelect.value = String(selectedDay);
-
-      function fmtTime(sec) {
-        if (!Number.isFinite(sec) || sec < 0) return "0:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${String(s).padStart(2, "0")}`;
+      if (filtersEl) filtersEl.style.display = tab === "reading" ? "none" : "block";
+      if (tab === "reading") {
+        listEl.style.display = "none";
+        readEl.style.display = "block";
+        readEl.innerHTML =
+          '<div class="reading-card"><h3>आजचा सुविचार</h3><p>' + (todayData.thought || "माहिती उपलब्ध नाही.") + '</p></div>' +
+          '<div class="reading-card"><h3>शाळेतील सूचना</h3><p>' + (todayData.news || "माहिती उपलब्ध नाही.") + '</p></div>' +
+          '<div class="reading-card"><h3>विशेष</h3><p>' + (todayData.special || "माहिती उपलब्ध नाही.") + '</p></div>';
+        return;
       }
 
-      function getItems() {
-        const map = new Map(ITEMS.map(i => [i.id, i]));
-        const base = Array.isArray(orderIds)
-          ? [...orderIds.map(id => map.get(id)).filter(Boolean), ...ITEMS.filter(i => !orderIds.includes(i.id))]
-          : [...ITEMS];
-
-        return base.map(i => {
-          if (!i.isWeekly) return i;
-          const w = WEEKLY_PRAYERS[selectedDay] || WEEKLY_PRAYERS[1];
-          const customAudio = (todayData && typeof todayData.prayer === "string" && todayData.prayer.startsWith("http"))
-            ? todayData.prayer
-            : w.audio;
-          return { ...i, title: w.title, audio: customAudio, lyrics: w.lyrics, badge: DAY_NAMES[selectedDay] };
-        });
-      }
-
-      function updateHeaderAndThought() {
-        const dateChip = document.getElementById("dateChip");
-        if (dateChip) dateChip.textContent = `${todayIso} · ${DAY_NAMES[selectedDay]}`;
-        const thoughtEl = document.getElementById("heroThought");
-        if (thoughtEl) {
-          const t = (todayData && todayData.thought) ? String(todayData.thought).trim() : "";
-          thoughtEl.textContent = t ? `“${t}”` : "आजचा सुविचार: ज्ञान हेच खरे सामर्थ्य आहे.";
-        }
-      }
-
-      function render() {
-        updateHeaderAndThought();
-        const listEl = document.getElementById("trackList");
-        const readEl = document.getElementById("readingPanel");
-        const filtersEl = document.getElementById("listFilters");
-        if (!listEl || !readEl) return;
-
-        if (filtersEl) filtersEl.style.display = tab === "reading" ? "none" : "block";
-
-        if (tab === "reading") {
-          listEl.style.display = "none";
-          readEl.style.display = "block";
-          readEl.innerHTML = `
-            <div class="reading-card"><h3>आजचा सुविचार</h3><p>${todayData.thought || "माहिती उपलब्ध नाही."}</p></div>
-            <div class="reading-card"><h3>शाळेतील सूचना व बातम्या</h3><p>${todayData.news || "माहिती उपलब्ध नाही."}</p></div>
-            <div class="reading-card"><h3>विशेष / सामान्यज्ञान</h3><p>${todayData.special || "माहिती उपलब्ध नाही."}</p></div>`;
-          return;
-        }
-
-        listEl.style.display = "block";
-        readEl.style.display = "none";
-
-        const rows = tab === "weekly"
-          ? Object.entries(WEEKLY_PRAYERS).map(([d, w]) => ({
-              id: "w-" + d, title: w.title, sub: "वारानुसार प्रार्थना", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[d]
-            }))
-          : (cat === "all" ? getItems() : getItems().filter(x => x.cat === cat));
-
-        listEl.innerHTML = "";
-        rows.forEach((r, idx) => {
-          const isActive = activeItemId === r.id && playing;
-          const div = document.createElement("div");
-          div.className = "track" + (isActive ? " playing" : "");
-          div.innerHTML = `
-            <div class="track-num">${selectMode ? (selectedIds.has(r.id) ? "✓" : "○") : (idx + 1)}</div>
-            <div class="track-info">
-              <div class="track-title">${r.title}${r.badge ? `<span class="badge">${r.badge}</span>` : ""}</div>
-              <div class="track-sub">${r.sub}</div>
-            </div>
-            <button type="button" class="fav-btn ${favs.has(r.id) ? "is-fav" : ""}" title="आवडते">♥</button>`;
-
-          div.querySelector(".fav-btn").onclick = (e) => {
-            e.stopPropagation();
-            favs.has(r.id) ? favs.delete(r.id) : favs.add(r.id);
-            safeWriteJson("p_favs", [...favs]);
-            render();
-          };
-
-          div.onclick = () => {
-            if (selectMode) {
-              selectedIds.has(r.id) ? selectedIds.delete(r.id) : selectedIds.add(r.id);
-              render();
-            } else {
-              startQueue([r]);
-            }
-          };
+      listEl.style.display = "block";
+      readEl.style.display = "none";
+      listEl.innerHTML = "";
+      var rows = getRows();
+      for (var i = 0; i < rows.length; i++) {
+        (function (r, idx) {
+          var div = document.createElement("div");
+          div.className = "track";
+          div.innerHTML =
+            '<div class="track-num">' + (idx + 1) + '</div>' +
+            '<div class="track-info"><div class="track-title">' + r.title + (r.badge ? '<span class="badge">' + r.badge + '</span>' : '') + '</div>' +
+            '<div class="track-sub">' + r.sub + '</div></div>';
+          div.onclick = function () { startQueue([r]); };
           listEl.appendChild(div);
-        });
+        })(rows[i], i);
       }
+    }
 
-      function speak(text, done) {
-        if (!text || !("speechSynthesis" in window)) return done();
-        try {
-          speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(text);
-          u.lang = "mr-IN";
-          u.onend = done;
-          u.onerror = done;
-          speechSynthesis.speak(u);
-        } catch (_) {
-          done();
-        }
-      }
+    function stopPlayback(msg) {
+      playing = false;
+      if (audio) { audio.pause(); audio.removeAttribute("src"); }
+      if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
+      var sub = document.getElementById("playerSub");
+      if (sub) sub.textContent = msg || "थांबवले";
+      var eq = document.getElementById("eqBars");
+      if (eq) eq.classList.add("paused");
+    }
 
-      function stopPlayback(status = "थांबवले", doRender = true) {
-        playing = false;
-        activeItemId = null;
-        if (audio) {
-          audio.pause();
-          audio.removeAttribute("src");
-        }
-        if ("speechSynthesis" in window) {
-          try { speechSynthesis.cancel(); } catch (_) {}
-        }
-        if (seekBar) seekBar.value = 0;
-        const curEl = document.getElementById("curTime");
-        const durEl = document.getElementById("durTime");
-        if (curEl) curEl.textContent = "0:00";
-        if (durEl) durEl.textContent = "0:00";
-        const subEl = document.getElementById("playerSub");
-        if (subEl) subEl.textContent = status;
-        const eq = document.getElementById("eqBars");
-        if (eq) eq.classList.add("paused");
-        const autoBtn = document.getElementById("autoPlayBtn");
-        if (autoBtn) {
-          autoBtn.classList.remove("active");
-          autoBtn.textContent = "▶ संपूर्ण परिपाठ सुरू करा";
-        }
-        if (doRender) render();
-      }
-
-      function playStep() {
-        if (!playing || qIdx < 0 || qIdx >= queue.length) {
-          stopPlayback("पूर्ण परिपाठ संपला");
-          return;
-        }
-        const item = queue[qIdx];
-        activeItemId = item.id;
-        document.getElementById("playerTitle").textContent = item.title;
-        document.getElementById("playerSub").textContent = "वाजत आहे...";
-        document.getElementById("eqBars").classList.remove("paused");
-        document.getElementById("lyricsTitle").textContent = item.title;
-        document.getElementById("lyricsBody").textContent = item.lyrics || "बोल उपलब्ध नाहीत.";
-        render();
-
-        const advance = () => {
-          if (!playing) return;
-          qIdx += 1;
-          playStep();
-        };
-
-        if (item.audio && audio) {
-          audio.src = item.audio;
-          audio.onended = advance;
-          audio.onerror = () => {
-            document.getElementById("playerSub").textContent = "ऑडिओ उपलब्ध नाही — वाचन सुरू";
-            speak(item.lyrics, advance);
-          };
-          audio.play().catch(() => speak(item.lyrics, advance));
-        } else {
-          speak(item.lyrics, advance);
-        }
-      }
-
-      function startQueue(list) {
-        if (!list || !list.length) return;
-        stopPlayback("सुरू होत आहे...", false);
-        queue = list;
-        qIdx = 0;
-        playing = true;
-        const autoBtn = document.getElementById("autoPlayBtn");
-        autoBtn.classList.add("active");
-        autoBtn.textContent = "⏹ परिपाठ थांबवा";
+    function playStep() {
+      if (!playing || qIdx >= queue.length) { stopPlayback("पूर्ण परिपाठ संपला"); return; }
+      var item = queue[qIdx++];
+      document.getElementById("playerTitle").textContent = item.title;
+      document.getElementById("playerSub").textContent = "वाजत आहे...";
+      document.getElementById("eqBars").classList.remove("paused");
+      document.getElementById("lyricsTitle").textContent = item.title;
+      document.getElementById("lyricsBody").textContent = item.lyrics || "";
+      if (item.audio && audio) {
+        audio.src = item.audio;
+        audio.onended = playStep;
+        audio.onerror = playStep;
+        audio.play().catch(playStep);
+      } else {
         playStep();
       }
+    }
 
-      if (audio) {
-        audio.ontimeupdate = () => {
-          if (!audio.duration || !seekBar) return;
-          seekBar.value = (audio.currentTime / audio.duration) * 100;
-          document.getElementById("curTime").textContent = fmtTime(audio.currentTime);
-          document.getElementById("durTime").textContent = fmtTime(audio.duration);
-        };
-      }
+    function startQueue(list) {
+      stopPlayback("सुरू होत आहे...");
+      queue = list; qIdx = 0; playing = true;
+      playStep();
+    }
 
-      if (seekBar) {
-        seekBar.oninput = () => {
-          if (!audio || !audio.duration) return;
-          audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
-        };
-      }
+    var autoBtn = document.getElementById("autoPlayBtn");
+    if (autoBtn) autoBtn.onclick = function () { playing ? stopPlayback("थांबवले") : startQueue(getRows()); };
+    var stopBtn = document.getElementById("stopBtn");
+    if (stopBtn) stopBtn.onclick = function () { stopPlayback("थांबवले"); };
+    var lyricsBtn = document.getElementById("lyricsBtn");
+    if (lyricsBtn) lyricsBtn.onclick = function () {
+      var d = document.getElementById("lyricsDialog");
+      if (d && d.showModal) d.showModal();
+    };
+    if (daySelect) daySelect.onchange = function (e) { selectedDay = Number(e.target.value); render(); };
 
-      document.getElementById("toggleBtn").onclick = () => {
-        if (!queue.length || !audio || !audio.src) return;
-        if (audio.paused) {
-          audio.play().catch(() => {});
-          playing = true;
-          document.getElementById("eqBars").classList.remove("paused");
-          document.getElementById("playerSub").textContent = "वाजत आहे...";
-        } else {
-          audio.pause();
-          playing = false;
-          document.getElementById("eqBars").classList.add("paused");
-          document.getElementById("playerSub").textContent = "थांबवले (Pause)";
-        }
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    for (var t = 0; t < tabBtns.length; t++) {
+      tabBtns[t].onclick = function () {
+        for (var j = 0; j < tabBtns.length; j++) tabBtns[j].classList.remove("active");
+        this.classList.add("active");
+        tab = this.getAttribute("data-tab");
         render();
       };
+    }
 
-      document.getElementById("prevBtn").onclick = () => {
-        if (!queue.length) return;
-        qIdx = Math.max(0, qIdx - 1);
-        playing = true;
-        playStep();
-      };
-
-      document.getElementById("nextBtn").onclick = () => {
-        if (!queue.length) return;
-        qIdx = Math.min(queue.length, qIdx + 1);
-        playing = true;
-        playStep();
-      };
-
-      document.getElementById("autoPlayBtn").onclick = () => {
-        if (playing) return stopPlayback("थांबवले");
-        startQueue(getItems());
-      };
-      document.getElementById("stopBtn").onclick = () => stopPlayback("थांबवले");
-      document.getElementById("lyricsBtn").onclick = () => {
-        const dlg = document.getElementById("lyricsDialog");
-        if (dlg && typeof dlg.showModal === "function") dlg.showModal();
-      };
-
-      if (daySelect) {
-        daySelect.onchange = (e) => {
-          selectedDay = Number(e.target.value);
-          render();
-        };
-      }
-
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          tab = btn.dataset.tab;
-          render();
-        };
-      });
-
-      document.querySelectorAll(".pill").forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          cat = btn.dataset.cat;
-          render();
-        };
-      });
-
-      document.getElementById("themeBtn").onclick = () => document.body.classList.toggle("light");
-      document.getElementById("colorBtn").onclick = () => {
-        colorIdx = (colorIdx + 1) % COLORS.length;
-        document.body.dataset.color = COLORS[colorIdx];
-      };
-
-      document.getElementById("selectModeBtn").onclick = function () {
-        if (selectMode && selectedIds.size > 0) {
-          const chosen = getItems().filter(x => selectedIds.has(x.id));
-          selectMode = false;
-          selectedIds.clear();
-          this.classList.remove("active");
-          this.textContent = "+ घटक निवडा";
-          startQueue(chosen);
-          return;
-        }
-        selectMode = !selectMode;
-        selectedIds.clear();
-        this.classList.toggle("active", selectMode);
-        this.textContent = selectMode ? "▶ निवडलेले वाजवा" : "+ घटक निवडा";
+    var pills = document.querySelectorAll(".pill");
+    for (var p = 0; p < pills.length; p++) {
+      pills[p].onclick = function () {
+        for (var j = 0; j < pills.length; j++) pills[j].classList.remove("active");
+        this.classList.add("active");
+        cat = this.getAttribute("data-cat");
         render();
       };
+    }
 
-      document.getElementById("reorderBtn").onclick = () => {
-        const current = getItems().map(i => i.id);
-        if (current.length > 1) {
-          current.push(current.shift());
-          orderIds = current;
-          safeWriteJson("p_order", orderIds);
-          render();
-        }
-      };
+    var themeBtn = document.getElementById("themeBtn");
+    if (themeBtn) themeBtn.onclick = function () { document.body.classList.toggle("light"); };
+    var colorBtn = document.getElementById("colorBtn");
+    if (colorBtn) colorBtn.onclick = function () {
+      colorIdx = (colorIdx + 1) % COLORS.length;
+      document.body.setAttribute("data-color", COLORS[colorIdx]);
+    };
 
-      render();
-
-      fetch(`/api/paripath?date=${encodeURIComponent(todayIso)}`)
-        .then(r => r.ok ? r.json() : {})
-        .then(data => {
-          todayData = (data && typeof data === "object") ? data : {};
-          render();
-        })
-        .catch(() => render());
-    })();
-  </script>
+    render();
+    fetch("/api/paripath?date=" + encodeURIComponent(todayIso))
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { todayData = d || {}; render(); })
+      .catch(function () { render(); });
+  })();
+</script>

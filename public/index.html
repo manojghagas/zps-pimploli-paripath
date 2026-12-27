@@ -279,7 +279,6 @@
           <option value="4">गुरुवार</option>
           <option value="5">शुक्रवार</option>
           <option value="6">शनिवार</option>
-          <option value="0">रविवार</option>
         </select>
       </div>
       <div class="thought-box" id="heroThought">आजचा सुविचार: ज्ञान हेच खरे सामर्थ्य आहे.</div>
@@ -346,7 +345,7 @@
 
   <script>
     (function () {
-      var DAY_NAMES = { 0: "रविवार", 1: "सोमवार", 2: "मंगळवार", 3: "बुधवार", 4: "गुरुवार", 5: "शुक्रवार", 6: "शनिवार" };
+      var DAY_NAMES = { 1: "सोमवार", 2: "मंगळवार", 3: "बुधवार", 4: "गुरुवार", 5: "शुक्रवार", 6: "शनिवार" };
       var COLORS = ["emerald", "saffron", "blue", "purple"];
 
       var WEEKLY_PRAYERS = {
@@ -355,8 +354,7 @@
         3: { title: "बुधवार प्रार्थना", audio: "/audio/wed.mp3", lyrics: "बुधवार प्रार्थनेचे बोल..." },
         4: { title: "गुरुवार प्रार्थना", audio: "/audio/thu.mp3", lyrics: "गुरुवार प्रार्थनेचे बोल..." },
         5: { title: "शुक्रवार प्रार्थना", audio: "/audio/fri.mp3", lyrics: "शुक्रवार प्रार्थनेचे बोल..." },
-        6: { title: "सुबह सवेरे लेकर तेरा नाम प्रभू", audio: "/audio/sat.mp3", lyrics: "सुबह सवेरे लेकर तेरा नाम प्रभू..." },
-        0: { title: "रविवार विशेष प्रार्थना", audio: "/audio/sun.mp3", lyrics: "रविवार प्रार्थनेचे बोल..." }
+        6: { title: "सुबह सवेरे लेकर तेरा नाम प्रभू", audio: "/audio/sat.mp3", lyrics: "सुबह सवेरे लेकर तेरा नाम प्रभू..." }
       };
 
       var ITEMS = [
@@ -387,7 +385,8 @@
 
       var now = new Date();
       var todayIso = now.toISOString().slice(0, 10);
-      var selectedDay = now.getDay();
+      var rawDay = now.getDay();
+      var selectedDay = WEEKLY_PRAYERS[rawDay] ? rawDay : 1;
       var tab = "list", cat = "daily", colorIdx = 0, selectMode = false, activeItemId = null;
       var selectedIds = new Set();
       var favs = new Set(safeReadJson("p_favs", []));
@@ -485,11 +484,9 @@
         var rows;
         if (tab === "weekly") {
           rows = [];
-          for (var d in WEEKLY_PRAYERS) {
-            if (WEEKLY_PRAYERS.hasOwnProperty(d)) {
-              var w = WEEKLY_PRAYERS[d];
-              rows.push({ id: "w-" + d, title: w.title, sub: "वारानुसार प्रार्थना", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[d] });
-            }
+          for (var d = 1; d <= 6; d++) {
+            var w = WEEKLY_PRAYERS[d];
+            rows.push({ id: "w-" + d, title: w.title, sub: "वारानुसार प्रार्थना", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[d] });
           }
         } else {
           var allItems = getItems();
@@ -675,7 +672,8 @@
 
       if (daySelect) {
         daySelect.onchange = function (e) {
-          selectedDay = Number(e.target.value);
+          var v = Number(e.target.value);
+          selectedDay = WEEKLY_PRAYERS[v] ? v : 1;
           render();
         };
       }

@@ -214,7 +214,7 @@
     .rcard h3 { font-size: 0.98rem; font-weight: 800; color: var(--accent); }
     .rcard p { font-size: var(--fs-body); white-space: pre-wrap; }
     .rcard ul { padding-left: 20px; margin-top: 4px; }
-    .rcard li { font-size: var(--fs-body); margin-bottom: 7px; }
+    .rcard li { font-size: var(--fs-body); margin-bottom: 7px; overflow-wrap: anywhere; }
     .answer-box {
       margin-top: 10px; padding: 10px 12px; border-radius: 12px;
       background: var(--accent-soft); border: 1px solid var(--accent-ring); font-weight: 700; display: none;
@@ -486,6 +486,19 @@
       function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
       function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+      function cleanNewsItems(list, fallback) {
+        var arr = Array.isArray(list) ? list : [];
+        var out = [];
+        for (var i = 0; i < arr.length; i++) {
+          var s = String(arr[i] || "").replace(/\s+/g, " ").trim();
+          if (!s) continue;
+          s = s.replace(/(?:\s*\.{2,}|\s*…)+$/g, "").trim();
+          if (s.length < 18) continue;
+          out.push(s);
+        }
+        return out.length ? out : fallback.slice();
+      }
+
       function getIstIsoDate() {
         try {
           return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
@@ -541,9 +554,9 @@
 
       var cachedNews = readJson("p_cache_news_" + todayIso, null) || readJson("p_cache_news_latest", null);
       var newsData = {
-        intl: (cachedNews && Array.isArray(cachedNews.intl) && cachedNews.intl.length) ? cachedNews.intl : FALLBACK_NEWS.intl.slice(),
-        national: (cachedNews && Array.isArray(cachedNews.national) && cachedNews.national.length) ? cachedNews.national : FALLBACK_NEWS.national.slice(),
-        sports: (cachedNews && Array.isArray(cachedNews.sports) && cachedNews.sports.length) ? cachedNews.sports : FALLBACK_NEWS.sports.slice()
+        intl: cleanNewsItems(cachedNews && cachedNews.intl, FALLBACK_NEWS.intl),
+        national: cleanNewsItems(cachedNews && cachedNews.national, FALLBACK_NEWS.national),
+        sports: cleanNewsItems(cachedNews && cachedNews.sports, FALLBACK_NEWS.sports)
       };
 
       var audio = document.getElementById("audioEl");
@@ -955,9 +968,9 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (d && typeof d === "object") {
-            if (Array.isArray(d.intl) && d.intl.length) newsData.intl = d.intl;
-            if (Array.isArray(d.national) && d.national.length) newsData.national = d.national;
-            if (Array.isArray(d.sports) && d.sports.length) newsData.sports = d.sports;
+            newsData.intl = cleanNewsItems(d.intl, FALLBACK_NEWS.intl);
+            newsData.national = cleanNewsItems(d.national, FALLBACK_NEWS.national);
+            newsData.sports = cleanNewsItems(d.sports, FALLBACK_NEWS.sports);
             writeJson("p_cache_news_" + todayIso, newsData);
             writeJson("p_cache_news_latest", newsData);
           }

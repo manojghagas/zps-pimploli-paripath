@@ -1,0 +1,25 @@
+{
+  "name": "डिजिटल शालेय परिपाठ — जि.प. शाळा पिंपळोली",
+  "short_name": "परिपाठ",
+  "description": "जि.प. शाळा, पिंपळोली (ता. अंबरनाथ, जि. ठाणे) साठीचे डिजिटल शालेय परिपाठ अ‍ॅप",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07131d",
+  "theme_color": "#07131d",
+  "lang": "mr",
+  "icons": [
+    {
+      "src": "/icon.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

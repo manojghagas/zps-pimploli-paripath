@@ -621,8 +621,15 @@
 
       function getPanchangLabel() {
         var shakaText = (todayData && todayData.shaka) ? String(todayData.shaka).trim() : "शके 1948";
-        var pakshaText = (todayData && todayData.paksha) ? String(todayData.paksha).trim() : "मार्गशीर्ष कृष्ण पक्ष पंचमी";
-        return todayDisplay + " · " + DAY_NAMES[selectedDay] + " · " + shakaText + " · " + pakshaText;
+        var pakshaText = (todayData && todayData.paksha) ? String(todayData.paksha).trim() : "मार्गशीर्ष कृ. पक्ष 5";
+        pakshaText = pakshaText
+          .replace(/मार्गशीर्ष\s*\/\s*पौष\s*·\s*/g, "")
+          .replace(/कृष्ण\s*पक्ष\s*पंचमी/g, "कृ. पक्ष 5")
+          .replace(/कृष्ण\s*पक्ष\s*५/g, "कृ. पक्ष 5")
+          .replace(/शुक्ल\s*पक्ष\s*पंचमी/g, "शु. पक्ष 5");
+        return [todayDisplay, DAY_NAMES[selectedDay], shakaText, pakshaText]
+          .filter(function (part) { return part && String(part).trim() !== ""; })
+          .join(" · ");
       }
 
       function getSafeSpecialText() {

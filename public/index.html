@@ -359,7 +359,7 @@
         </div>
         <div class="strip-box pledge">
           <div class="strip-left">
-            <span class="strip-badge" id="pledgeBadge">🌱 आजचा संकल्प</span>
+            <span class="strip-badge">🌱 आजचा संकल्प</span>
             <span id="heroPledge">स्वच्छ परिसर, पाणी बचत आणि नियमित वाचन.</span>
           </div>
           <button type="button" class="speak-chip" id="editPledgeBtn">✏ बदला</button>
@@ -577,7 +577,7 @@
       var ITEMS = [
         { id: "anthem", title: "राष्ट्रगीत (जन गण मन)", sub: "मुख्य परिपाठ", cat: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
         { id: "state", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", sub: "महाराष्ट्र राज्यगीत", cat: "daily", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
-        { id: "pledge", title: "प्रतिज्ञा", sub: "वारानुसार प्रतिज्ञा", cat: "daily", isPledge: true },
+        { id: "pledge", title: "प्रतिज्ञा", sub: "वारानुसार प्रतिज्ञा", cat: "daily", isPledge: true, showModalOnClick: true },
         { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", sub: "भारताचे संविधान", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
         { id: "weekly", title: "वारानुसार प्रार्थना", sub: "वारानुसार प्रार्थना", cat: "daily", isWeekly: true },
         { id: "pasaydan", title: "पसायदान", sub: "संत ज्ञानेश्वर महाराज", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
@@ -744,7 +744,8 @@
               audio: wp.audio || "",
               lyrics: wp.text,
               ttsLang: wp.ttsLang,
-              badge: wp.langLabel
+              badge: wp.langLabel,
+              showModalOnClick: true
             };
           }
           if (!item.isWeekly) return item;
@@ -779,7 +780,7 @@
 
       function getPledgeText() {
         if (customPledge && String(customPledge).trim()) return String(customPledge).trim();
-        return getWeeklyPledge().text;
+        return PLEDGES[daySeed % PLEDGES.length];
       }
 
       function getActiveQuizIndex() {
@@ -804,8 +805,6 @@
         }
 
         document.getElementById("heroSpecial").textContent = getSafeSpecialText();
-        var wp = getWeeklyPledge();
-        document.getElementById("pledgeBadge").textContent = "🌱 प्रतिज्ञा (" + wp.langLabel + ")";
         document.getElementById("heroPledge").textContent = getPledgeText();
 
         var doneCount = queue.length ? Math.min(qIdx + (playing ? 1 : 0), queue.length) : 0;
@@ -844,7 +843,8 @@
             '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><div class="quiz-actions"><button type="button" class="speak-chip" id="readAllBtn">🔊 वाचन ऐका</button><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div></div><p>' + esc(getPanchangLabel()) + '</p></div>' +
             '<div class="rcard"><div class="rcard-head"><h3>📖 आजचा शब्द (Dictionary)</h3><button type="button" class="speak-chip" id="readSpeakWord">🔊 ऐका</button></div><p>' + esc(wordBody) + '</p>' + (wordSub ? '<div class="word-ipa">' + esc(wordSub) + '</div>' : '') + '</div>' +
             '<div class="rcard"><h3>💡 आजचा सुविचार</h3><p>' + esc(thoughtText) + '</p></div>' +
-            '<div class="rcard"><div class="rcard-head"><h3>🌱 आजची प्रतिज्ञा (' + esc(wp.langLabel) + ')</h3><button type="button" class="speak-chip" id="readPledgeBtn">🔊 ऐका</button></div><p>' + esc(pledgeText) + '</p></div>' +
+            '<div class="rcard"><h3>🌱 आजचा संकल्प</h3><p>' + esc(pledgeText) + '</p></div>' +
+            '<div class="rcard"><div class="rcard-head"><h3>🇮🇳 प्रतिज्ञा (' + esc(wp.langLabel) + ')</h3><button type="button" class="speak-chip" id="readPledgeBtn">🔊 ऐका</button></div><p>' + esc(wp.text) + '</p></div>' +
             '<div class="rcard"><h3>📢 शाळेतील सूचना</h3><p>' + esc(todayData.news || "आज कोणतीही विशेष सूचना नाही.") + '</p></div>' +
             newsCard("🌍 आंतरराष्ट्रीय बातम्या", newsData.intl) +
             newsCard("🇮🇳 राष्ट्रीय बातम्या", newsData.national) +
@@ -855,7 +855,7 @@
           document.getElementById("readSpeakWord").onclick = speakWord;
           document.getElementById("printSheetBtn").onclick = function () { window.print(); };
           document.getElementById("readPledgeBtn").onclick = function () {
-            startQueue([{ id: "pledge-read", title: "प्रतिज्ञा (" + wp.langLabel + ")", audio: wp.audio || "", lyrics: pledgeText, ttsLang: wp.ttsLang }]);
+            startQueue([{ id: "pledge-read", title: "प्रतिज्ञा (" + wp.langLabel + ")", audio: wp.audio || "", lyrics: wp.text, ttsLang: wp.ttsLang, showModalOnClick: true }]);
           };
           document.getElementById("readAllBtn").onclick = function () {
             speak("आजचा सुविचार: " + thoughtText + ". दिनविशेष: " + specialText + ". आजचा सामान्यज्ञान प्रश्न: " + quiz.q, "mr-IN");
@@ -952,6 +952,9 @@
         document.getElementById("eqBars").classList.remove("paused");
         document.getElementById("lyricsTitle").textContent = item.title;
         document.getElementById("lyricsBody").textContent = item.lyrics || "बोल उपलब्ध नाहीत.";
+        if (item.showModalOnClick && queue.length === 1 && !lyricsDialog.open) {
+          lyricsDialog.showModal();
+        }
         render();
 
         var next = function () { if (!playing) return; qIdx += 1; playStep(); };

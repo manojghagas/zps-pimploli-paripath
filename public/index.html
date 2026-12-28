@@ -359,7 +359,7 @@
         </div>
         <div class="strip-box pledge">
           <div class="strip-left">
-            <span class="strip-badge">🌱 आजचा संकल्प</span>
+            <span class="strip-badge" id="pledgeBadge">🌱 आजचा संकल्प</span>
             <span id="heroPledge">स्वच्छ परिसर, पाणी बचत आणि नियमित वाचन.</span>
           </div>
           <button type="button" class="speak-chip" id="editPledgeBtn">✏ बदला</button>
@@ -450,6 +450,46 @@
         "वर्गात व मैदानात सर्वांशी नम्र व शिस्तबद्ध वागूया.",
         "प्लास्टिकचा वापर टाळून झाडांचे जतन करूया."
       ];
+
+      var WEEKLY_PLEDGES = {
+        1: {
+          langLabel: "मराठी",
+          ttsLang: "mr-IN",
+          audio: "",
+          text: "भारत माझा देश आहे. सारे भारतीय माझे बांधव आहेत. माझ्या देशावर माझे प्रेम आहे. माझ्या देशातल्या समृद्ध आणि विविधतेने नटलेल्या परंपरांचा मला अभिमान आहे. त्यांच्या पाई होण्याची पात्रता माझ्या अंगी यावी म्हणून मी सदैव प्रयत्न करीन. मी माझ्या पालकांचा, शिक्षकांचा आणि वडीलधाऱ्यांचा मान राखीन आणि प्रत्येकाशी सौजन्याने वागेन. माझा देश आणि माझे देशबांधव यांना मी निष्ठा वाहीन. त्यांच्या कल्याणात आणि समृद्धीतच माझे सौख्य सामावले आहे."
+        },
+        2: {
+          langLabel: "हिंदी",
+          ttsLang: "hi-IN",
+          audio: "/audio/pledge_hi.mp3",
+          text: "भारत मेरा देश है और हम सभी भारतवासी भाई-बहन हैं। मैं अपने देश से प्रेम करता हूँ और इसकी समृद्ध एवं विविध संस्कृति पर मुझे गर्व है। मैं सदा इसका योग्य नागरिक बनने का प्रयत्न करूँगा। मैं अपने माता-पिता, शिक्षकों और बड़ों का सम्मान करूँगा तथा हर किसी के साथ विनम्रता से व्यवहार करूँगा। मैं अपने देश और देशवासियों के प्रति सत्यनिष्ठा का वचन देता हूँ। उनका कल्याण और समृद्धि ही मेरा सुख है।"
+        },
+        3: {
+          langLabel: "इंग्रजी",
+          ttsLang: "en-US",
+          audio: "/audio/pledge_en.mp3",
+          text: "India is my country and all Indians are my brothers and sisters. I love my country and I am proud of its rich and varied heritage. I shall always strive to be worthy of it. I shall give my parents, teachers and all elders respect and treat everyone with courtesy. To my country and my people, I pledge my devotion. In their well-being and prosperity alone lies my happiness."
+        },
+        4: {
+          langLabel: "मराठी",
+          ttsLang: "mr-IN",
+          audio: "",
+          text: "भारत माझा देश आहे. सारे भारतीय माझे बांधव आहेत. माझ्या देशावर माझे प्रेम आहे. माझ्या देशातल्या समृद्ध आणि विविधतेने नटलेल्या परंपरांचा मला अभिमान आहे. त्यांच्या पाई होण्याची पात्रता माझ्या अंगी यावी म्हणून मी सदैव प्रयत्न करीन. मी माझ्या पालकांचा, शिक्षकांचा आणि वडीलधाऱ्यांचा मान राखीन आणि प्रत्येकाशी सौजन्याने वागेन. माझा देश आणि माझे देशबांधव यांना मी निष्ठा वाहीन. त्यांच्या कल्याणात आणि समृद्धीतच माझे सौख्य सामावले आहे."
+        },
+        5: {
+          langLabel: "हिंदी",
+          ttsLang: "hi-IN",
+          audio: "/audio/pledge_hi.mp3",
+          text: "भारत मेरा देश है और हम सभी भारतवासी भाई-बहन हैं। मैं अपने देश से प्रेम करता हूँ और इसकी समृद्ध एवं विविध संस्कृति पर मुझे गर्व है। मैं सदा इसका योग्य नागरिक बनने का प्रयत्न करूँगा। मैं अपने माता-पिता, शिक्षकों और बड़ों का सम्मान करूँगा तथा हर किसी के साथ विनम्रता से व्यवहार करूँगा। मैं अपने देश और देशवासियों के प्रति सत्यनिष्ठा का वचन देता हूँ। उनका कल्याण और समृद्धि ही मेरा सुख है।"
+        },
+        6: {
+          langLabel: "इंग्रजी",
+          ttsLang: "en-US",
+          audio: "/audio/pledge_en.mp3",
+          text: "India is my country and all Indians are my brothers and sisters. I love my country and I am proud of its rich and varied heritage. I shall always strive to be worthy of it. I shall give my parents, teachers and all elders respect and treat everyone with courtesy. To my country and my people, I pledge my devotion. In their well-being and prosperity alone lies my happiness."
+        }
+      };
+
       var QUIZ_BANK = [
         { q: "भारतातील पहिला कृत्रिम उपग्रह कोणता?", a: "आर्यभट्ट (१९७५)" },
         { q: "पाण्याचा उत्कलनांक (Boiling Point) किती असतो?", a: "१००°C (प्रमाणित दाबावर)" },
@@ -537,7 +577,7 @@
       var ITEMS = [
         { id: "anthem", title: "राष्ट्रगीत (जन गण मन)", sub: "मुख्य परिपाठ", cat: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
         { id: "state", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", sub: "महाराष्ट्र राज्यगीत", cat: "daily", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
-        { id: "pledge", title: "प्रतिज्ञा (भारत माझा देश आहे)", sub: "राष्ट्रीय प्रतिज्ञा (मराठी)", cat: "daily", audio: "", lyrics: "भारत माझा देश आहे. सारे भारतीय माझे बांधव आहेत..." },
+        { id: "pledge", title: "प्रतिज्ञा", sub: "वारानुसार प्रतिज्ञा", cat: "daily", isPledge: true },
         { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", sub: "भारताचे संविधान", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
         { id: "weekly", title: "वारानुसार प्रार्थना", sub: "वारानुसार प्रार्थना", cat: "daily", isWeekly: true },
         { id: "pasaydan", title: "पसायदान", sub: "संत ज्ञानेश्वर महाराज", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
@@ -677,6 +717,10 @@
         else speak(todayData.word || "Perseverance — चिकाटी", "mr-IN");
       }
 
+      function getWeeklyPledge() {
+        return WEEKLY_PLEDGES[selectedDay] || WEEKLY_PLEDGES[1];
+      }
+
       function getItems() {
         var map = new Map();
         for (var i = 0; i < ITEMS.length; i++) map.set(ITEMS[i].id, ITEMS[i]);
@@ -688,7 +732,21 @@
 
         base.sort(function (a, b) { return a.id === "anthem" ? -1 : b.id === "anthem" ? 1 : 0; });
 
+        var wp = getWeeklyPledge();
+
         return base.map(function (item) {
+          if (item.isPledge) {
+            return {
+              id: item.id,
+              title: "प्रतिज्ञा (" + wp.langLabel + ")",
+              sub: DAY_NAMES[selectedDay] + " · " + wp.langLabel + " प्रतिज्ञा",
+              cat: item.cat,
+              audio: wp.audio || "",
+              lyrics: wp.text,
+              ttsLang: wp.ttsLang,
+              badge: wp.langLabel
+            };
+          }
           if (!item.isWeekly) return item;
           var w = WEEKLY_PRAYERS[selectedDay] || WEEKLY_PRAYERS[1];
           var customAudio = (todayData && isSafeAudioUrl(todayData.prayer)) ? todayData.prayer.trim() : w.audio;
@@ -721,7 +779,7 @@
 
       function getPledgeText() {
         if (customPledge && String(customPledge).trim()) return String(customPledge).trim();
-        return PLEDGES[daySeed % PLEDGES.length];
+        return getWeeklyPledge().text;
       }
 
       function getActiveQuizIndex() {
@@ -746,6 +804,8 @@
         }
 
         document.getElementById("heroSpecial").textContent = getSafeSpecialText();
+        var wp = getWeeklyPledge();
+        document.getElementById("pledgeBadge").textContent = "🌱 प्रतिज्ञा (" + wp.langLabel + ")";
         document.getElementById("heroPledge").textContent = getPledgeText();
 
         var doneCount = queue.length ? Math.min(qIdx + (playing ? 1 : 0), queue.length) : 0;
@@ -776,6 +836,7 @@
           var qIdxActive = getActiveQuizIndex();
           var quiz = QUIZ_BANK[qIdxActive] || QUIZ_BANK[0];
           var thoughtText = todayData.thought || "ज्ञान हेच खरे सामर्थ्य आहे.";
+          var wp = getWeeklyPledge();
           var pledgeText = getPledgeText();
           var specialText = getSafeSpecialText();
 
@@ -783,7 +844,7 @@
             '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><div class="quiz-actions"><button type="button" class="speak-chip" id="readAllBtn">🔊 वाचन ऐका</button><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div></div><p>' + esc(getPanchangLabel()) + '</p></div>' +
             '<div class="rcard"><div class="rcard-head"><h3>📖 आजचा शब्द (Dictionary)</h3><button type="button" class="speak-chip" id="readSpeakWord">🔊 ऐका</button></div><p>' + esc(wordBody) + '</p>' + (wordSub ? '<div class="word-ipa">' + esc(wordSub) + '</div>' : '') + '</div>' +
             '<div class="rcard"><h3>💡 आजचा सुविचार</h3><p>' + esc(thoughtText) + '</p></div>' +
-            '<div class="rcard"><h3>🌱 आजचा संकल्प</h3><p>' + esc(pledgeText) + '</p></div>' +
+            '<div class="rcard"><div class="rcard-head"><h3>🌱 आजची प्रतिज्ञा (' + esc(wp.langLabel) + ')</h3><button type="button" class="speak-chip" id="readPledgeBtn">🔊 ऐका</button></div><p>' + esc(pledgeText) + '</p></div>' +
             '<div class="rcard"><h3>📢 शाळेतील सूचना</h3><p>' + esc(todayData.news || "आज कोणतीही विशेष सूचना नाही.") + '</p></div>' +
             newsCard("🌍 आंतरराष्ट्रीय बातम्या", newsData.intl) +
             newsCard("🇮🇳 राष्ट्रीय बातम्या", newsData.national) +
@@ -793,8 +854,11 @@
 
           document.getElementById("readSpeakWord").onclick = speakWord;
           document.getElementById("printSheetBtn").onclick = function () { window.print(); };
+          document.getElementById("readPledgeBtn").onclick = function () {
+            startQueue([{ id: "pledge-read", title: "प्रतिज्ञा (" + wp.langLabel + ")", audio: wp.audio || "", lyrics: pledgeText, ttsLang: wp.ttsLang }]);
+          };
           document.getElementById("readAllBtn").onclick = function () {
-            speak("आजचा सुविचार: " + thoughtText + ". आजचा संकल्प: " + pledgeText + ". दिनविशेष: " + specialText + ". आजचा सामान्यज्ञान प्रश्न: " + quiz.q, "mr-IN");
+            speak("आजचा सुविचार: " + thoughtText + ". दिनविशेष: " + specialText + ". आजचा सामान्यज्ञान प्रश्न: " + quiz.q, "mr-IN");
           };
           document.getElementById("prevQuizBtn").onclick = function () { quizOffset -= 1; render(); };
           document.getElementById("nextQuizBtn").onclick = function () { quizOffset += 1; render(); };
@@ -813,7 +877,8 @@
         if (tab === "weekly") {
           for (var dDay = 1; dDay <= 6; dDay++) {
             var w = WEEKLY_PRAYERS[dDay];
-            rows.push({ id: "w-" + dDay, title: w.title, sub: "वारानुसार प्रार्थना", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[dDay] });
+            var wpDay = WEEKLY_PLEDGES[dDay];
+            rows.push({ id: "w-" + dDay, title: w.title, sub: "वारानुसार प्रार्थना · प्रतिज्ञा (" + wpDay.langLabel + ")", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[dDay] });
           }
         } else {
           var all = getItems();
@@ -880,6 +945,7 @@
       function playStep() {
         if (!playing || qIdx < 0 || qIdx >= queue.length) return stopPlayback("पूर्ण परिपाठ संपला");
         var item = queue[qIdx];
+        var lang = item.ttsLang || "mr-IN";
         activeItemId = item.id;
         document.getElementById("playerTitle").textContent = item.title;
         document.getElementById("playerSub").textContent = "वाजत आहे (" + (qIdx + 1) + "/" + queue.length + ")";
@@ -896,16 +962,16 @@
           audio.onerror = function () {
             seekWrap.classList.add("tts-mode");
             document.getElementById("playerSub").textContent = "ऑडिओ उपलब्ध नाही — वाचन सुरू";
-            speak(item.lyrics, "mr-IN", next);
+            speak(item.lyrics, lang, next);
           };
           audio.play().catch(function () {
             seekWrap.classList.add("tts-mode");
-            speak(item.lyrics, "mr-IN", next);
+            speak(item.lyrics, lang, next);
           });
         } else {
           seekWrap.classList.add("tts-mode");
           document.getElementById("playerSub").textContent = "वाचन सुरू (" + (qIdx + 1) + "/" + queue.length + ")";
-          speak(item.lyrics, "mr-IN", next);
+          speak(item.lyrics, lang, next);
         }
       }
 

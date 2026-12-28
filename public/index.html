@@ -7,6 +7,7 @@
   <title>डिजिटल शालेय परिपाठ — जि.प. शाळा पिंपळोली</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/jpeg" href="/icon.jpeg" />
+  <link rel="apple-touch-icon" href="/icon.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Yatra+One&display=swap" rel="stylesheet" />
@@ -75,7 +76,8 @@
       font-size: 0.82rem; font-weight: 800; backdrop-filter: blur(12px); box-shadow: var(--shadow);
     }
     .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-    .tools { display: flex; gap: 6px; align-items: center; }
+    .pulse.offline { background: var(--gold); box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.22); }
+    .tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .tool-btn {
       height: 38px; padding: 0 12px; border-radius: 12px;
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
@@ -267,7 +269,7 @@
 <body>
   <div class="shell">
     <div class="topbar">
-      <div class="chip"><span class="pulse"></span><span id="dateChip">दिनांक लोड होत आहे...</span></div>
+      <div class="chip"><span class="pulse" id="netPulse"></span><span id="dateChip">दिनांक लोड होत आहे...</span></div>
       <div class="tools">
         <button type="button" class="tool-btn" id="boardBtn" title="प्रोजेक्टर / स्मार्ट बोर्ड मोड">📺 बोर्ड</button>
         <button type="button" class="tool-btn" id="themeBtn" title="डार्क / लाईट">☀</button>
@@ -484,8 +486,17 @@
       var selectedIds = new Set();
       var favs = new Set(readJson("p_favs", []));
       var orderIds = readJson("p_order", null);
-      var queue = [], qIdx = 0, playing = false, todayData = {};
-      var newsData = { intl: FALLBACK_NEWS.intl.slice(), national: FALLBACK_NEWS.national.slice(), sports: FALLBACK_NEWS.sports.slice() };
+      var queue = [], qIdx = 0, playing = false;
+
+      var cachedParipath = readJson("p_cache_paripath_" + todayIso, null) || readJson("p_cache_paripath_latest", {});
+      var todayData = (cachedParipath && typeof cachedParipath === "object") ? cachedParipath : {};
+
+      var cachedNews = readJson("p_cache_news_" + todayIso, null) || readJson("p_cache_news_latest", null);
+      var newsData = {
+        intl: (cachedNews && Array.isArray(cachedNews.intl) && cachedNews.intl.length) ? cachedNews.intl : FALLBACK_NEWS.intl.slice(),
+        national: (cachedNews && Array.isArray(cachedNews.national) && cachedNews.national.length) ? cachedNews.national : FALLBACK_NEWS.national.slice(),
+        sports: (cachedNews && Array.isArray(cachedNews.sports) && cachedNews.sports.length) ? cachedNews.sports : FALLBACK_NEWS.sports.slice()
+      };
 
       var audio = document.getElementById("audioEl");
       var seekBar = document.getElementById("seekBar");
@@ -493,6 +504,15 @@
       var daySelect = document.getElementById("daySelect");
       var lyricsDialog = document.getElementById("lyricsDialog");
       daySelect.value = String(selectedDay);
+
+      function updateNetIndicator() {
+        var pulse = document.getElementById("netPulse");
+        if (!pulse) return;
+        pulse.classList.toggle("offline", navigator.onLine === false);
+      }
+      window.addEventListener("online", updateNetIndicator);
+      window.addEventListener("offline", updateNetIndicator);
+      updateNetIndicator();
 
       function fmtTime(sec) {
         if (!isFinite(sec) || sec < 0) return "0:00";
@@ -552,7 +572,8 @@
 
       function updateStage() {
         var shakaPart = (todayData && todayData.shaka) ? " · " + todayData.shaka : "";
-        document.getElementById("dateChip").textContent = todayDisplay + " · " + DAY_NAMES[selectedDay] + shakaPart;
+        var offPart = (navigator.onLine === false) ? " · ऑफलाइन" : "";
+        document.getElementById("dateChip").textContent = todayDisplay + " · " + DAY_NAMES[selectedDay] + shakaPart + offPart;
 
         var t = (todayData && todayData.thought) ? String(todayData.thought).trim() : "";
         document.getElementById("heroThought").textContent = t ? "“" + t + "”" : "“ज्ञान हेच खरे सामर्थ्य आहे.”";
@@ -700,7 +721,7 @@
         render();
 
         var next = function () { if (!playing) return; qIdx += 1; playStep(); };
-        if (item.audio) {
+        if (item.audio && isSafeAudioUrl(item.audio)) {
           seekWrap.classList.remove("tts-mode");
           audio.src = item.audio;
           audio.onended = next;
@@ -804,11 +825,22 @@
         if (cur.length > 1) { cur.push(cur.shift()); orderIds = cur; writeJson("p_order", orderIds); render(); }
       };
 
+      if ("speechSynthesis" in window && typeof speechSynthesis.onvoiceschanged !== "undefined") {
+        speechSynthesis.onvoiceschanged = function () {};
+      }
+
       render();
 
       fetch("/api/paripath?date=" + encodeURIComponent(todayIso))
-        .then(function (r) { return r.ok ? r.json() : {}; })
-        .then(function (data) { todayData = (data && typeof data === "object") ? data : {}; render(); })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && typeof data === "object") {
+            todayData = data;
+            writeJson("p_cache_paripath_" + todayIso, data);
+            writeJson("p_cache_paripath_latest", data);
+          }
+          render();
+        })
         .catch(function () { render(); });
 
       fetch("/api/news?date=" + encodeURIComponent(todayIso))
@@ -818,10 +850,41 @@
             if (Array.isArray(d.intl) && d.intl.length) newsData.intl = d.intl;
             if (Array.isArray(d.national) && d.national.length) newsData.national = d.national;
             if (Array.isArray(d.sports) && d.sports.length) newsData.sports = d.sports;
+            writeJson("p_cache_news_" + todayIso, newsData);
+            writeJson("p_cache_news_latest", newsData);
           }
           render();
         })
         .catch(function () { render(); });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {});
+        });
+      }
+
+      var deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        var toolsBar = document.querySelector(".tools");
+        if (toolsBar && !document.getElementById("installAppBtn")) {
+          var btn = document.createElement("button");
+          btn.id = "installAppBtn";
+          btn.type = "button";
+          btn.className = "tool-btn active";
+          btn.innerHTML = "📲 इन्स्टॉल";
+          btn.onclick = function () {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(function () {
+              deferredPrompt = null;
+              btn.style.display = "none";
+            });
+          };
+          toolsBar.insertBefore(btn, toolsBar.firstChild);
+        }
+      });
     })();
   </script>
 </body>

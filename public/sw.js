@@ -1,4 +1,4 @@
-const CACHE_NAME = "paripath-v3";
+const CACHE_NAME = "paripath-v4";
 
 const AUDIO_FILES = [
   "/audio/anthem.mp3",
@@ -18,13 +18,19 @@ const ASSETS = [
   "/",
   "/index.html",
   "/manifest.json",
-  "/icon.jpeg"
+  "/icon.jpeg",
+  "/special-days.json"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(ASSETS);
+      for (const url of ASSETS) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) await cache.put(url, res);
+        } catch (e) {}
+      }
       for (const url of AUDIO_FILES) {
         try {
           const res = await fetch(url);
@@ -110,7 +116,23 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // २. API कॉल्ससाठी (आधी नेटवर्क, नसेल तर कॅश)
+  // २. HTML नेव्हिगेशनसाठी Network-First (नवीन बदल लगेच दिसण्यासाठी)
+  if (req.mode === "navigate" || cleanUrl.endsWith("/index.html")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match("/index.html"))
+    );
+    return;
+  }
+
+  // ३. API कॉल्ससाठी (आधी नेटवर्क, नसेल तर कॅश)
   if (req.url.includes("/api/")) {
     event.respondWith(
       fetch(req)
@@ -124,7 +146,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // ३. इतर सर्व फाइल्ससाठी (कॅश प्राधान्य)
+  // ४. इतर सर्व फाइल्ससाठी (कॅश प्राधान्य)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

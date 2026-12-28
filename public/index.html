@@ -126,15 +126,16 @@
     .strip-stack { display: grid; gap: 8px; margin-bottom: 14px; }
     .strip-box {
       background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-      border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: calc(var(--fs-body) - 0.02rem);
+      border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: calc(var(--fs-body) - 0.02rem);
     }
     .strip-box.pledge { border-left-color: var(--accent); }
+    .strip-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .strip-badge { font-size: 0.74rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
     .strip-box.pledge .strip-badge { color: var(--accent); }
 
     .speak-chip {
       background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-ring);
-      border-radius: 9px; padding: 4px 10px; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+      border-radius: 9px; padding: 4px 10px; font-size: 0.75rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
     }
 
     .cta-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -256,6 +257,11 @@
     }
     dialog::backdrop { background: rgba(0, 0, 0, 0.76); }
     pre { white-space: pre-wrap; font-size: 1.04rem; line-height: 1.75; margin: 12px 0 16px; }
+    .modal-input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.95rem; margin: 10px 0 14px; outline: none;
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
     .footer { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 20px; }
     .empty { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 0.92rem; }
 
@@ -325,12 +331,17 @@
 
       <div class="strip-stack">
         <div class="strip-box">
-          <span class="strip-badge">📅 दिनविशेष</span>
-          <span id="heroSpecial">माहिती लोड होत आहे...</span>
+          <div class="strip-left">
+            <span class="strip-badge">📅 दिनविशेष</span>
+            <span id="heroSpecial">माहिती लोड होत आहे...</span>
+          </div>
         </div>
         <div class="strip-box pledge">
-          <span class="strip-badge">🌱 आजचा संकल्प</span>
-          <span id="heroPledge">स्वच्छ परिसर, पाणी बचत आणि नियमित वाचन.</span>
+          <div class="strip-left">
+            <span class="strip-badge">🌱 आजचा संकल्प</span>
+            <span id="heroPledge">स्वच्छ परिसर, पाणी बचत आणि नियमित वाचन.</span>
+          </div>
+          <button type="button" class="speak-chip" id="editPledgeBtn">✏ बदला</button>
         </div>
       </div>
 
@@ -394,6 +405,16 @@
     <h3 id="lyricsTitle">बोल / Lyrics</h3>
     <pre id="lyricsBody"></pre>
     <button type="button" class="d-btn" id="closeLyricsBtn">बंद करा</button>
+  </dialog>
+
+  <dialog id="pledgeDialog">
+    <h3>🌱 आजचा संकल्प बदला</h3>
+    <input type="text" id="pledgeInput" class="modal-input" placeholder="उदा. आज सर्वांशी नम्रपणे बोलेन." />
+    <div class="modal-actions">
+      <button type="button" class="d-btn ghost" id="resetPledgeBtn">डीफॉल्ट</button>
+      <button type="button" class="d-btn ghost" id="cancelPledgeBtn">रद्द करा</button>
+      <button type="button" class="d-btn" id="savePledgeBtn">सेव्ह करा</button>
+    </div>
   </dialog>
 
   <audio id="audioEl" preload="metadata"></audio>
@@ -486,6 +507,7 @@
       var selectedIds = new Set();
       var favs = new Set(readJson("p_favs", []));
       var orderIds = readJson("p_order", null);
+      var customPledge = readJson("p_pledge_" + todayIso, "");
       var queue = [], qIdx = 0, playing = false;
 
       var cachedParipath = readJson("p_cache_paripath_" + todayIso, null) || readJson("p_cache_paripath_latest", {});
@@ -503,6 +525,7 @@
       var seekWrap = document.getElementById("seekWrap");
       var daySelect = document.getElementById("daySelect");
       var lyricsDialog = document.getElementById("lyricsDialog");
+      var pledgeDialog = document.getElementById("pledgeDialog");
       daySelect.value = String(selectedDay);
 
       function updateNetIndicator() {
@@ -576,6 +599,19 @@
         return todayDisplay + " · " + DAY_NAMES[selectedDay] + " · " + shakaText + " · " + pakshaText;
       }
 
+      function getSafeSpecialText() {
+        var s = (todayData && todayData.special) ? String(todayData.special).trim() : "";
+        if (!s || s.indexOf("उत्कलनांक") !== -1 || s.indexOf("गोठणबिंदू") !== -1) {
+          return "२८ डिसेंबर — आजचा दिनविशेष अद्ययावत केला जात आहे.";
+        }
+        return s;
+      }
+
+      function getPledgeText() {
+        if (customPledge && String(customPledge).trim()) return String(customPledge).trim();
+        return PLEDGES[daySeed % PLEDGES.length];
+      }
+
       function updateStage() {
         var offPart = (navigator.onLine === false) ? " · ऑफलाइन" : "";
         document.getElementById("dateChip").textContent = getPanchangLabel() + offPart;
@@ -592,8 +628,8 @@
           document.getElementById("heroWordMeta").textContent = "पर्सिव्हिअरन्स · /ˌpɜː.sɪˈvɪə.rəns/";
         }
 
-        document.getElementById("heroSpecial").textContent = (todayData && todayData.special) ? String(todayData.special).trim() : "माहिती उपलब्ध नाही.";
-        document.getElementById("heroPledge").textContent = PLEDGES[daySeed % PLEDGES.length];
+        document.getElementById("heroSpecial").textContent = getSafeSpecialText();
+        document.getElementById("heroPledge").textContent = getPledgeText();
 
         var doneCount = queue.length ? Math.min(qIdx + (playing ? 1 : 0), queue.length) : 0;
         var totalCount = queue.length || getItems().filter(function (x) { return x.cat === "daily"; }).length;
@@ -626,11 +662,12 @@
             '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div><p>' + esc(getPanchangLabel()) + '</p></div>' +
             '<div class="rcard"><div class="rcard-head"><h3>📖 आजचा शब्द (Dictionary)</h3><button type="button" class="speak-chip" id="readSpeakWord">🔊 ऐका</button></div><p>' + esc(wordBody) + '</p>' + (wordSub ? '<div class="word-ipa">' + esc(wordSub) + '</div>' : '') + '</div>' +
             '<div class="rcard"><h3>💡 आजचा सुविचार</h3><p>' + esc(todayData.thought || "ज्ञान हेच खरे सामर्थ्य आहे.") + '</p></div>' +
+            '<div class="rcard"><h3>🌱 आजचा संकल्प</h3><p>' + esc(getPledgeText()) + '</p></div>' +
             '<div class="rcard"><h3>📢 शाळेतील सूचना</h3><p>' + esc(todayData.news || "आज कोणतीही विशेष सूचना नाही.") + '</p></div>' +
             newsCard("🌍 आंतरराष्ट्रीय बातम्या", newsData.intl) +
             newsCard("🇮🇳 राष्ट्रीय बातम्या", newsData.national) +
             newsCard("🏏 क्रीडा बातम्या", newsData.sports) +
-            '<div class="rcard"><h3>📅 आजचा दिनविशेष</h3><p>' + esc(todayData.special || "माहिती उपलब्ध नाही.") + '</p></div>' +
+            '<div class="rcard"><h3>📅 आजचा दिनविशेष</h3><p>' + esc(getSafeSpecialText()) + '</p></div>' +
             '<div class="rcard"><div class="rcard-head"><h3>❓ आजचा सामान्यज्ञान प्रश्न</h3><button type="button" class="speak-chip" id="toggleAnsBtn">उत्तर पहा</button></div><p>' + esc(quiz.q) + '</p><div class="answer-box" id="quizAns">उत्तर: ' + esc(quiz.a) + '</div></div>';
 
           document.getElementById("readSpeakWord").onclick = speakWord;
@@ -764,6 +801,24 @@
       seekBar.oninput = function () { if (audio.duration) audio.currentTime = (Number(seekBar.value) / 100) * audio.duration; };
 
       document.getElementById("speakWordBtn").onclick = speakWord;
+      document.getElementById("editPledgeBtn").onclick = function () {
+        document.getElementById("pledgeInput").value = getPledgeText();
+        pledgeDialog.showModal();
+      };
+      document.getElementById("cancelPledgeBtn").onclick = function () { pledgeDialog.close(); };
+      document.getElementById("resetPledgeBtn").onclick = function () {
+        customPledge = "";
+        writeJson("p_pledge_" + todayIso, "");
+        pledgeDialog.close();
+        render();
+      };
+      document.getElementById("savePledgeBtn").onclick = function () {
+        customPledge = String(document.getElementById("pledgeInput").value || "").trim();
+        writeJson("p_pledge_" + todayIso, customPledge);
+        pledgeDialog.close();
+        render();
+      };
+
       document.getElementById("toggleBtn").onclick = function () {
         if (!queue.length || !audio.src) return;
         if (audio.paused) { audio.play().catch(function () {}); playing = true; document.getElementById("eqBars").classList.remove("paused"); document.getElementById("playerSub").textContent = "वाजत आहे..."; }

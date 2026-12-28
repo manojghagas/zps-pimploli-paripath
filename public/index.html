@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#07131d" />
-  <title>डिजिटल शालेय परिपाठ — जि.प.शाळा,पिंपळोली</title>
+  <title>डिजिटल शालेय परिपाठ — जि.प. शाळा पिंपळोली</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/jpeg" href="/icon.jpeg" />
   <link rel="apple-touch-icon" href="/icon.jpeg" />
@@ -754,12 +754,21 @@
         var pakshaText = (todayData && todayData.paksha) ? String(todayData.paksha).trim() : "मार्गशीर्ष कृ. पक्ष 5";
         pakshaText = pakshaText
           .replace(/मार्गशीर्ष\s*\/\s*पौष\s*·\s*/g, "")
+          .replace(/मार्गशीर्ष\s+मार्गशीर्ष/g, "मार्गशीर्ष")
           .replace(/कृष्ण\s*पक्ष\s*पंचमी/g, "कृ. पक्ष 5")
           .replace(/कृष्ण\s*पक्ष\s*५/g, "कृ. पक्ष 5")
-          .replace(/शुक्ल\s*पक्ष\s*पंचमी/g, "शु. पक्ष 5");
-        return [todayDisplay, DAY_NAMES[selectedDay], shakaText, pakshaText]
-          .filter(function (part) { return part && String(part).trim() !== ""; })
-          .join(" · ");
+          .replace(/शुक्ल\s*पक्ष\s*पंचमी/g, "शु. पक्ष 5")
+          .trim();
+
+        var parts = [todayDisplay, DAY_NAMES[selectedDay], shakaText];
+        if (pakshaText) {
+          if (pakshaText.indexOf("कृ. पक्ष") === 0 || pakshaText.indexOf("शु. पक्ष") === 0) {
+            parts.push("मार्गशीर्ष " + pakshaText);
+          } else {
+            parts.push(pakshaText);
+          }
+        }
+        return parts.filter(Boolean).join(" · ");
       }
 
       function getSafeSpecialText() {

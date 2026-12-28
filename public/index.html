@@ -230,6 +230,9 @@
       background: var(--surface-strong); border: 1px solid var(--border);
       padding: 3px 9px; border-radius: 999px;
     }
+    .meta-pill.live { color: #34d399; border-color: rgba(52, 211, 153, 0.4); background: rgba(16, 185, 129, 0.12); }
+    .meta-pill.cached { color: var(--gold); border-color: rgba(251, 191, 36, 0.4); background: var(--gold-soft); }
+    .meta-pill.fallback { color: #f87171; border-color: rgba(248, 113, 113, 0.4); background: rgba(239, 68, 68, 0.12); }
     .answer-box {
       margin-top: 11px; padding: 11px 13px; border-radius: 13px;
       background: var(--accent-soft); border: 1px solid var(--accent-ring); font-weight: 700; display: none;
@@ -583,7 +586,7 @@
       function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
       function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-      function cleanNewsItems(list, fallback) {
+      function cleanNewsItems(list) {
         var arr = Array.isArray(list) ? list : [];
         var out = [];
         for (var i = 0; i < arr.length; i++) {
@@ -593,7 +596,18 @@
           if (s.length < 18) continue;
           out.push(s);
         }
-        return out.length ? out : fallback.slice();
+        return out;
+      }
+
+      function hasAnyNews(d) {
+        return !!(d && ((d.intl && d.intl.length) || (d.national && d.national.length) || (d.sports && d.sports.length)));
+      }
+
+      function fetchWithTimeout(url, ms) {
+        if (typeof AbortController === "undefined") return fetch(url);
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, ms || 8000);
+        return fetch(url, { signal: ctrl.signal, cache: "no-store" }).finally(function () { clearTimeout(timer); });
       }
 
       function getIstIsoDate() {
@@ -650,12 +664,31 @@
       var cachedParipath = readJson("p_cache_paripath_" + todayIso, null) || readJson("p_cache_paripath_latest", {});
       var todayData = (cachedParipath && typeof cachedParipath === "object") ? cachedParipath : {};
 
-      var cachedNews = readJson("p_cache_news_" + todayIso, null) || readJson("p_cache_news_latest", null);
+      var cachedTodayNews = readJson("p_cache_news_" + todayIso, null);
+      var cachedLatestNews = readJson("p_cache_news_latest", null);
+      var newsSource = "fallback";
+      var newsLoading = false;
       var newsData = {
-        intl: cleanNewsItems(cachedNews && cachedNews.intl, FALLBACK_NEWS.intl),
-        national: cleanNewsItems(cachedNews && cachedNews.national, FALLBACK_NEWS.national),
-        sports: cleanNewsItems(cachedNews && cachedNews.sports, FALLBACK_NEWS.sports)
+        intl: FALLBACK_NEWS.intl.slice(),
+        national: FALLBACK_NEWS.national.slice(),
+        sports: FALLBACK_NEWS.sports.slice()
       };
+
+      if (cachedTodayNews && hasAnyNews(cachedTodayNews)) {
+        newsData = {
+          intl: cleanNewsItems(cachedTodayNews.intl),
+          national: cleanNewsItems(cachedTodayNews.national),
+          sports: cleanNewsItems(cachedTodayNews.sports)
+        };
+        newsSource = "cached";
+      } else if (cachedLatestNews && hasAnyNews(cachedLatestNews)) {
+        newsData = {
+          intl: cleanNewsItems(cachedLatestNews.intl),
+          national: cleanNewsItems(cachedLatestNews.national),
+          sports: cleanNewsItems(cachedLatestNews.sports)
+        };
+        newsSource = "cached";
+      }
 
       var audio = document.getElementById("audioEl");
       var seekBar = document.getElementById("seekBar");
@@ -670,7 +703,7 @@
         if (!pulse) return;
         pulse.classList.toggle("offline", navigator.onLine === false);
       }
-      window.addEventListener("online", updateNetIndicator);
+      window.addEventListener("online", function () { updateNetIndicator(); loadNews(false); });
       window.addEventListener("offline", updateNetIndicator);
       updateNetIndicator();
 
@@ -815,11 +848,53 @@
         document.getElementById("progressPill").textContent = doneCount + " / " + totalCount + " घटक";
       }
 
+      function getNewsBadgeInfo() {
+        if (newsLoading) return { cls: "cached", label: "अपडेट होत आहे..." };
+        if (newsSource === "live") return { cls: "live", label: "लाइव्ह" };
+        if (newsSource === "cached") return { cls: "cached", label: "कॅश" };
+        return { cls: "fallback", label: "ऑफलाइन / राखीव" };
+      }
+
       function newsCard(title, list) {
         var arr = (list && list.length) ? list : [];
         var li = "";
         for (var i = 0; i < arr.length; i++) li += "<li>" + esc(arr[i]) + "</li>";
-        return '<div class="rcard"><div class="rcard-head"><h3>' + title + '</h3><span class="meta-pill">' + arr.length + ' मुद्दे</span></div><ul>' + li + '</ul></div>';
+        var badge = getNewsBadgeInfo();
+        return '<div class="rcard"><div class="rcard-head"><h3>' + title + '</h3><div class="quiz-actions"><span class="meta-pill ' + badge.cls + '">' + badge.label + '</span><span class="meta-pill">' + arr.length + ' मुद्दे</span></div></div><ul>' + li + '</ul></div>';
+      }
+
+      function loadNews(force) {
+        if (newsLoading) return;
+        newsLoading = true;
+        if (tab === "reading") render();
+        var url = "/api/news?date=" + encodeURIComponent(todayIso) + (force ? "&_t=" + Date.now() : "");
+        fetchWithTimeout(url, 8000)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            newsLoading = false;
+            if (d && typeof d === "object") {
+              var parsed = {
+                intl: cleanNewsItems(d.intl),
+                national: cleanNewsItems(d.national),
+                sports: cleanNewsItems(d.sports)
+              };
+              if (hasAnyNews(parsed)) {
+                newsData = {
+                  intl: parsed.intl.length ? parsed.intl : FALLBACK_NEWS.intl.slice(),
+                  national: parsed.national.length ? parsed.national : FALLBACK_NEWS.national.slice(),
+                  sports: parsed.sports.length ? parsed.sports : FALLBACK_NEWS.sports.slice()
+                };
+                newsSource = "live";
+                writeJson("p_cache_news_" + todayIso, parsed);
+                writeJson("p_cache_news_latest", parsed);
+              }
+            }
+            render();
+          })
+          .catch(function () {
+            newsLoading = false;
+            render();
+          });
       }
 
       function render() {
@@ -841,9 +916,10 @@
           var wp = getWeeklyPledge();
           var pledgeText = getPledgeText();
           var specialText = getSafeSpecialText();
+          var badge = getNewsBadgeInfo();
 
           readEl.innerHTML =
-            '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><div class="quiz-actions"><button type="button" class="speak-chip" id="readAllBtn">🔊 वाचन ऐका</button><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div></div><p>' + esc(getPanchangLabel()) + '</p></div>' +
+            '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><div class="quiz-actions"><button type="button" class="speak-chip" id="refreshNewsBtn">↻ बातम्या</button><button type="button" class="speak-chip" id="readAllBtn">🔊 वाचन ऐका</button><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div></div><p>' + esc(getPanchangLabel()) + ' · <span class="meta-pill ' + badge.cls + '">बातम्या: ' + badge.label + '</span></p></div>' +
             '<div class="rcard"><div class="rcard-head"><h3>📖 आजचा शब्द (Dictionary)</h3><button type="button" class="speak-chip" id="readSpeakWord">🔊 ऐका</button></div><p>' + esc(wordBody) + '</p>' + (wordSub ? '<div class="word-ipa">' + esc(wordSub) + '</div>' : '') + '</div>' +
             '<div class="rcard"><h3>💡 आजचा सुविचार</h3><p>' + esc(thoughtText) + '</p></div>' +
             '<div class="rcard"><h3>🌱 आजचा संकल्प</h3><p>' + esc(pledgeText) + '</p></div>' +
@@ -855,6 +931,7 @@
             '<div class="rcard"><h3>📅 आजचा दिनविशेष</h3><p>' + esc(specialText) + '</p></div>' +
             '<div class="rcard"><div class="rcard-head"><h3>❓ आजचा सामान्यज्ञान प्रश्न</h3><div class="quiz-actions"><span class="meta-pill">#' + (qIdxActive + 1) + ' / ' + QUIZ_BANK.length + '</span><button type="button" class="speak-chip" id="prevQuizBtn">◀</button><button type="button" class="speak-chip" id="nextQuizBtn">▶</button><button type="button" class="speak-chip" id="toggleAnsBtn">उत्तर पहा</button></div></div><p>' + esc(quiz.q) + '</p><div class="answer-box" id="quizAns">उत्तर: ' + esc(quiz.a) + '</div></div>';
 
+          document.getElementById("refreshNewsBtn").onclick = function () { loadNews(true); };
           document.getElementById("readSpeakWord").onclick = speakWord;
           document.getElementById("printSheetBtn").onclick = function () { window.print(); };
           document.getElementById("readPledgeBtn").onclick = function () {
@@ -1104,12 +1181,12 @@
 
       render();
 
-      fetch("/quiz-1000.json")
+      fetchWithTimeout("/quiz-1000.json", 8000)
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) { applyQuizBank(data); })
         .catch(function () {});
 
-      fetch("/special-days.json")
+      fetchWithTimeout("/special-days.json", 8000)
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (map) {
           if (map && typeof map === "object") {
@@ -1122,7 +1199,7 @@
         })
         .catch(function () {});
 
-      fetch("/api/paripath?date=" + encodeURIComponent(todayIso))
+      fetchWithTimeout("/api/paripath?date=" + encodeURIComponent(todayIso), 8000)
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (data && typeof data === "object") {
@@ -1134,19 +1211,7 @@
         })
         .catch(function () { render(); });
 
-      fetch("/api/news?date=" + encodeURIComponent(todayIso))
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          if (d && typeof d === "object") {
-            newsData.intl = cleanNewsItems(d.intl, FALLBACK_NEWS.intl);
-            newsData.national = cleanNewsItems(d.national, FALLBACK_NEWS.national);
-            newsData.sports = cleanNewsItems(d.sports, FALLBACK_NEWS.sports);
-            writeJson("p_cache_news_" + todayIso, newsData);
-            writeJson("p_cache_news_latest", newsData);
-          }
-          render();
-        })
-        .catch(function () { render(); });
+      loadNews(false);
 
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {

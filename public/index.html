@@ -437,6 +437,25 @@
         { q: "राष्ट्रीय विज्ञान दिन केव्हा साजरा केला जातो?", a: "२८ फेब्रुवारी" }
       ];
 
+      var SPECIAL_DAYS = {
+        "01-01": "नववर्ष दिन · सावित्रीबाई फुले जयंती (१८३१).",
+        "01-12": "राष्ट्रीय युवा दिन — स्वामी विवेकानंद जयंती.",
+        "01-26": "प्रजासत्ताक दिन (भारत).",
+        "02-19": "छत्रपती शिवाजी महाराज जयंती.",
+        "02-28": "राष्ट्रीय विज्ञान दिन — सी. व्ही. रमण.",
+        "03-08": "आंतरराष्ट्रीय महिला दिन.",
+        "04-14": "डॉ. बाबासाहेब आंबेडकर जयंती.",
+        "05-01": "महाराष्ट्र दिन व कामगार दिन.",
+        "06-05": "जागतिक पर्यावरण दिन.",
+        "07-23": "लोकमान्य टिळक जयंती.",
+        "08-15": "स्वातंत्र्य दिन (भारत).",
+        "09-05": "शिक्षक दिन — डॉ. सर्वपल्ली राधाकृष्णन.",
+        "10-02": "महात्मा गांधी व लाल बहादूर शास्त्री जयंती.",
+        "11-14": "बालदिन — पंडित नेहरू जयंती.",
+        "12-22": "राष्ट्रीय गणित दिन — श्रीनिवास रामानुजन.",
+        "12-28": "१८८५: भारतीय राष्ट्रीय काँग्रेस स्थापना · १९३२: धीरूभाई अंबानी जयंती · १९३७: रतन टाटा जयंती · १९७२: सी. राजगोपालाचारी पुण्यतिथी."
+      };
+
       var FALLBACK_NEWS = {
         intl: ["आंतरराष्ट्रीय विज्ञान व अंतराळ क्षेत्रातील नवे संशोधन व उपक्रम."],
         national: ["देशभरातील शालेय शिक्षण व नवोपक्रम स्पर्धांना विद्यार्थ्यांचा प्रतिसाद."],
@@ -509,6 +528,13 @@
       var orderIds = readJson("p_order", null);
       var customPledge = readJson("p_pledge_" + todayIso, "");
       var queue = [], qIdx = 0, playing = false;
+
+      var cachedSpecialMap = readJson("p_cache_special_days", null);
+      if (cachedSpecialMap && typeof cachedSpecialMap === "object") {
+        Object.keys(cachedSpecialMap).forEach(function (k) {
+          if (cachedSpecialMap[k]) SPECIAL_DAYS[k] = cachedSpecialMap[k];
+        });
+      }
 
       var cachedParipath = readJson("p_cache_paripath_" + todayIso, null) || readJson("p_cache_paripath_latest", {});
       var todayData = (cachedParipath && typeof cachedParipath === "object") ? cachedParipath : {};
@@ -601,10 +627,12 @@
 
       function getSafeSpecialText() {
         var s = (todayData && todayData.special) ? String(todayData.special).trim() : "";
-        if (!s || s.indexOf("उत्कलनांक") !== -1 || s.indexOf("गोठणबिंदू") !== -1) {
-          return "२८ डिसेंबर — आजचा दिनविशेष अद्ययावत केला जात आहे.";
+        if (s && s.indexOf("उत्कलनांक") === -1 && s.indexOf("गोठणबिंदू") === -1 && s.indexOf("अद्ययावत केला जात आहे") === -1) {
+          return s;
         }
-        return s;
+        var mmdd = String(todayIso || "").slice(5, 10);
+        if (SPECIAL_DAYS[mmdd]) return SPECIAL_DAYS[mmdd];
+        return (todayDisplay || "") + " — आजचा दिनविशेष.";
       }
 
       function getPledgeText() {
@@ -890,6 +918,19 @@
       }
 
       render();
+
+      fetch("/special-days.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (map) {
+          if (map && typeof map === "object") {
+            Object.keys(map).forEach(function (k) {
+              if (map[k]) SPECIAL_DAYS[k] = map[k];
+            });
+            writeJson("p_cache_special_days", SPECIAL_DAYS);
+            render();
+          }
+        })
+        .catch(function () {});
 
       fetch("/api/paripath?date=" + encodeURIComponent(todayIso))
         .then(function (r) { return r.ok ? r.json() : null; })

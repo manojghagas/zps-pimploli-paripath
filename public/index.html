@@ -570,10 +570,15 @@
         });
       }
 
+      function getPanchangLabel() {
+        var shakaText = (todayData && todayData.shaka) ? String(todayData.shaka).trim() : "शके 1948";
+        var pakshaText = (todayData && todayData.paksha) ? String(todayData.paksha).trim() : "मार्गशीर्ष कृष्ण पक्ष पंचमी";
+        return todayDisplay + " · " + DAY_NAMES[selectedDay] + " · " + shakaText + " · " + pakshaText;
+      }
+
       function updateStage() {
-        var shakaPart = (todayData && todayData.shaka) ? " · " + todayData.shaka : "";
         var offPart = (navigator.onLine === false) ? " · ऑफलाइन" : "";
-        document.getElementById("dateChip").textContent = todayDisplay + " · " + DAY_NAMES[selectedDay] + shakaPart + offPart;
+        document.getElementById("dateChip").textContent = getPanchangLabel() + offPart;
 
         var t = (todayData && todayData.thought) ? String(todayData.thought).trim() : "";
         document.getElementById("heroThought").textContent = t ? "“" + t + "”" : "“ज्ञान हेच खरे सामर्थ्य आहे.”";
@@ -618,7 +623,7 @@
           var quiz = QUIZ_BANK[daySeed % QUIZ_BANK.length];
 
           readEl.innerHTML =
-            '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div><p>' + esc(todayDisplay + (todayData.shaka ? " · " + todayData.shaka : "")) + '</p></div>' +
+            '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div><p>' + esc(getPanchangLabel()) + '</p></div>' +
             '<div class="rcard"><div class="rcard-head"><h3>📖 आजचा शब्द (Dictionary)</h3><button type="button" class="speak-chip" id="readSpeakWord">🔊 ऐका</button></div><p>' + esc(wordBody) + '</p>' + (wordSub ? '<div class="word-ipa">' + esc(wordSub) + '</div>' : '') + '</div>' +
             '<div class="rcard"><h3>💡 आजचा सुविचार</h3><p>' + esc(todayData.thought || "ज्ञान हेच खरे सामर्थ्य आहे.") + '</p></div>' +
             '<div class="rcard"><h3>📢 शाळेतील सूचना</h3><p>' + esc(todayData.news || "आज कोणतीही विशेष सूचना नाही.") + '</p></div>' +

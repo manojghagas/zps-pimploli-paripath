@@ -572,10 +572,12 @@
         6: { title: "सुबह सवेरे लेकर तेरा नाम प्रभू", audio: "/audio/sat.mp3", lyrics: "सुबह सवेरे लेकर तेरा नाम प्रभू..." }
       };
 
+      var PREAMBLE_TEXT = "आम्ही भारताचे लोक, भारताचे एक सार्वभौम समाजवादी धर्मनिरपेक्ष लोकशाही गणराज्य घडविण्याचा व त्याच्या सर्व नागरिकांस: सामाजिक, आर्थिक व राजकीय न्याय; विचार, अभिव्यक्ती, विश्वास, श्रद्धा व उपासना यांचे स्वातंत्र्य; दर्जाची व संधीची समानता; निश्चितपणे प्राप्त करून देण्याचा आणि त्या सर्वांमध्ये व्यक्तीची प्रतिष्ठा व राष्ट्राची एकता आणि एकात्मता यांचे आश्वासन देणारी बंधुता प्रवर्धित करण्याचा संकल्पपूर्वक निर्धार करीत आहोत.";
+
       /* परिपाठ क्रम तक्त्यानुसार (१ ते १५) */
       var ITEMS = [
         { id: "anthem", stepNo: "१", timeLbl: "१॥ मि.", title: "राष्ट्रगीत (जन-गण-मन)", sub: "१. राष्ट्रगीत · १॥ मिनिटे", cat: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
-        { id: "preamble", stepNo: "२", timeLbl: "१ मि.", title: "संविधान प्रास्ताविका", sub: "२. संविधान · १ मिनिटे", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक, भारताचे एक सार्वभौम समाजवादी धर्मनिरपेक्ष लोकशाही गणराज्य घडविण्याचा..." },
+        { id: "preamble", stepNo: "२", timeLbl: "१ मि.", title: "संविधान प्रास्ताविका", sub: "२. संविधान · १ मिनिटे (मुलांचा आवाज)", cat: "daily", audio: "", ttsLang: "mr-IN", voiceStyle: "kids", lyrics: PREAMBLE_TEXT },
         { id: "pledge", stepNo: "३", timeLbl: "२ मि.", title: "प्रतिज्ञा", sub: "३. प्रतिज्ञा · २ मिनिटे", cat: "daily", isPledge: true, showModalOnClick: true },
         { id: "weekly", stepNo: "४", timeLbl: "२॥ मि.", title: "वारानुसार प्रार्थना", sub: "४. प्रार्थना · २॥ मिनिटे", cat: "daily", isWeekly: true },
         { id: "pasaydan", stepNo: "५", timeLbl: "२ मि.", title: "पसायदान / मनाचे श्लोक", sub: "५. पसायदान · २ मिनिटे", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
@@ -588,7 +590,7 @@
         { id: "guidance", stepNo: "१२", timeLbl: "२ मि.", title: "शिक्षक / मुख्याध्यापक मार्गदर्शन", sub: "१२. मार्गदर्शन · २ मिनिटे", cat: "daily", audio: "", lyrics: "शिक्षक किंवा मुख्याध्यापक यांचे मार्गदर्शन." },
         { id: "patriotic", stepNo: "१३", timeLbl: "२ मि.", title: "समूहगीत / देशभक्तीपर गीत", sub: "१३. देशभक्तीपर गीत · २ मिनिटे", cat: "daily", audio: "/audio/vatan.mp3", lyrics: "ऐ मेरे वतन के लोगों..." },
         { id: "omkar", stepNo: "१४", timeLbl: "२ मि.", title: "ॐकार व गायत्री मंत्र", sub: "१४. ॐकार व गायत्री मंत्र · २ मिनिटे", cat: "daily", audio: "", lyrics: "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्।" },
-        { id: "silence", stepNo: "१५", timeLbl: "२ मि.", title: "मौन", sub: "१५. मौन · २ मिनिटे", cat: "daily", audio: "", lyrics: "दोन मिनिटे शांत व एकाग्र मौन पाळा." },
+        { id: "silence", stepNo: "१५", timeLbl: "२ मि.", title: "मौन", sub: "१५. मौन · २ मिनिटे (त्यानंतर ऑडिओ बंद)", cat: "daily", audio: "", noAudio: true, stopAfterSilence: true, lyrics: "दोन मिनिटे शांत व एकाग्र मौन पाळा." },
         { id: "state", stepNo: "गीत", timeLbl: "राज्य", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", sub: "महाराष्ट्र राज्यगीत", cat: "all", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
         { id: "welcome", stepNo: "गीत", timeLbl: "स्वागत", title: "स्वागत गीत", sub: "स्वागतगीत व शुभेच्छा", cat: "all", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." }
       ];
@@ -664,6 +666,8 @@
       var orderIds = readJson("p_order", null);
       var customPledge = readJson("p_pledge_" + todayIso, "");
       var queue = [], qIdx = 0, playing = false;
+      var silenceTimer = null;
+      var audioMutedAfterSilence = false;
 
       var cachedSpecialMap = readJson("p_cache_special_days", null);
       if (cachedSpecialMap && typeof cachedSpecialMap === "object") {
@@ -724,24 +728,36 @@
         return m + ":" + (s < 10 ? "0" + s : s);
       }
 
-      function pickVoice(langPrefix) {
+      function pickVoice(langPrefix, preferKids) {
         if (!("speechSynthesis" in window) || typeof speechSynthesis.getVoices !== "function") return null;
         var voices = speechSynthesis.getVoices() || [];
+        var matching = [];
         for (var i = 0; i < voices.length; i++) {
-          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(langPrefix) === 0) return voices[i];
+          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(langPrefix) === 0) matching.push(voices[i]);
         }
-        return null;
+        if (!matching.length) return null;
+        if (preferKids) {
+          for (var j = 0; j < matching.length; j++) {
+            var n = (matching[j].name || "").toLowerCase();
+            if (n.indexOf("female") !== -1 || n.indexOf("child") !== -1 || n.indexOf("kid") !== -1 || n.indexOf("google") !== -1) {
+              return matching[j];
+            }
+          }
+        }
+        return matching[0];
       }
 
-      function speak(text, lang, done) {
-        if (!text || !("speechSynthesis" in window)) return done && done();
+      function speak(text, lang, done, opts) {
+        if (audioMutedAfterSilence || !text || !("speechSynthesis" in window)) return done && done();
         try {
           speechSynthesis.cancel();
           var u = new SpeechSynthesisUtterance(text);
           var targetLang = lang || "mr-IN";
+          var isKids = !!(opts && opts.voiceStyle === "kids");
           u.lang = targetLang;
-          u.rate = targetLang.indexOf("en") === 0 ? 0.92 : 0.95;
-          var v = pickVoice(targetLang.slice(0, 2).toLowerCase()) || (targetLang.indexOf("mr") === 0 ? pickVoice("hi") : null);
+          u.rate = isKids ? 1.04 : (targetLang.indexOf("en") === 0 ? 0.92 : 0.95);
+          u.pitch = isKids ? 1.18 : 1.0;
+          var v = pickVoice(targetLang.slice(0, 2).toLowerCase(), isKids) || (targetLang.indexOf("mr") === 0 ? pickVoice("hi", isKids) : null);
           if (v) u.voice = v;
           u.onend = function () { if (done) done(); };
           u.onerror = function () { if (done) done(); };
@@ -976,9 +992,11 @@
           pledgeDialog.showModal();
         };
         document.getElementById("readPledgeBtn").onclick = function () {
+          audioMutedAfterSilence = false;
           startQueue([{ id: "pledge-read", title: "प्रतिज्ञा (" + wp.langLabel + ")", audio: wp.audio || "", lyrics: wp.text, ttsLang: wp.ttsLang, showModalOnClick: true }]);
         };
         document.getElementById("readAllBtn").onclick = function () {
+          audioMutedAfterSilence = false;
           speak("दिनविशेष: " + specialText + ". सुविचार: " + thoughtText + ". सामान्य ज्ञान प्रश्न: " + quiz.q, "mr-IN");
         };
         document.getElementById("prevQuizBtn").onclick = function () { quizOffset -= 1; renderReadingPanel(); };
@@ -1026,6 +1044,7 @@
               var active = activeItemId === r.id && playing;
               var el = document.createElement("div");
               el.className = "track" + (active ? " playing" : "");
+              el.setAttribute("data-id", r.id);
               var badgeText = selectMode ? (selectedIds.has(r.id) ? "✓" : "○") : (active ? "▶" : (r.stepNo || (i + 1)));
               el.innerHTML =
                 '<div class="track-badge-num">' + esc(badgeText) + '</div>' +
@@ -1042,7 +1061,10 @@
                 if (selectMode) {
                   if (selectedIds.has(r.id)) selectedIds.delete(r.id); else selectedIds.add(r.id);
                   render();
-                } else startQueue([r]);
+                } else {
+                  audioMutedAfterSilence = false;
+                  startQueue([r]);
+                }
               };
               listEl.appendChild(el);
             })(rows[i]);
@@ -1052,10 +1074,21 @@
         renderReadingPanel();
       }
 
-      function stopPlayback(status, doRender) {
+      function showSilenceLockUi() {
+        document.getElementById("playerTitle").textContent = "१५. मौन पूर्ण";
+        document.getElementById("playerSub").textContent = "ऑडिओ बंद · पुन्हा सुरू करण्यासाठी 'संपूर्ण परिपाठ' दाबा";
+      }
+
+      function stopPlayback(status, doRender, lockAfterSilence) {
         if (typeof doRender === "undefined") doRender = true;
         playing = false; activeItemId = null;
-        if (audio) { audio.pause(); audio.removeAttribute("src"); }
+        if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
+        if (audio) {
+          audio.onended = null;
+          audio.onerror = null;
+          audio.pause();
+          audio.removeAttribute("src");
+        }
         if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (e) {} }
         seekBar.value = 0;
         seekWrap.classList.remove("tts-mode");
@@ -1066,9 +1099,11 @@
         var btn = document.getElementById("autoPlayBtn");
         btn.classList.remove("running"); btn.textContent = "▶ संपूर्ण परिपाठ सुरू करा";
         if (doRender) render();
+        if (lockAfterSilence) showSilenceLockUi();
       }
 
       function playStep() {
+        if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
         if (!playing || qIdx < 0 || qIdx >= queue.length) return stopPlayback("पूर्ण परिपाठ संपला");
         var item = queue[qIdx];
         var lang = item.ttsLang || "mr-IN";
@@ -1083,24 +1118,46 @@
         }
         render();
 
+        var activeEl = document.querySelector('.track[data-id="' + CSS.escape(activeItemId) + '"]');
+        if (activeEl && typeof activeEl.scrollIntoView === "function") {
+          activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
         var next = function () { if (!playing) return; qIdx += 1; playStep(); };
-        if (item.audio && isSafeAudioUrl(item.audio)) {
+        if (item.noAudio) {
+          seekWrap.classList.add("tts-mode");
+          document.getElementById("eqBars").classList.add("paused");
+          if (audio) { audio.pause(); audio.removeAttribute("src"); }
+          if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (e) {} }
+          if (item.stopAfterSilence) {
+            audioMutedAfterSilence = true;
+            document.getElementById("playerSub").textContent = "मौन सुरू — त्यानंतर ऑडिओ बंद";
+            silenceTimer = setTimeout(function () {
+              stopPlayback("मौन पूर्ण · ऑडिओ बंद", true, true);
+            }, 2500);
+          } else {
+            document.getElementById("playerSub").textContent = "मौन सुरू (ऑडिओ नाही) · " + (qIdx + 1) + "/" + queue.length;
+            silenceTimer = setTimeout(next, 2500);
+          }
+        } else if (audioMutedAfterSilence) {
+          stopPlayback("मौननंतर ऑडिओ बंद आहे", true, true);
+        } else if (item.audio && isSafeAudioUrl(item.audio)) {
           seekWrap.classList.remove("tts-mode");
           audio.src = item.audio;
           audio.onended = next;
           audio.onerror = function () {
             seekWrap.classList.add("tts-mode");
             document.getElementById("playerSub").textContent = "ऑडिओ उपलब्ध नाही — वाचन सुरू";
-            speak(item.lyrics, lang, next);
+            speak(item.lyrics, lang, next, { voiceStyle: item.voiceStyle });
           };
           audio.play().catch(function () {
             seekWrap.classList.add("tts-mode");
-            speak(item.lyrics, lang, next);
+            speak(item.lyrics, lang, next, { voiceStyle: item.voiceStyle });
           });
         } else {
           seekWrap.classList.add("tts-mode");
-          document.getElementById("playerSub").textContent = "वाचन सुरू (" + (qIdx + 1) + "/" + queue.length + ")";
-          speak(item.lyrics, lang, next);
+          document.getElementById("playerSub").textContent = (item.voiceStyle === "kids" ? "मुलांचा आवाज सुरू " : "वाचन सुरू ") + "(" + (qIdx + 1) + "/" + queue.length + ")";
+          speak(item.lyrics, lang, next, { voiceStyle: item.voiceStyle });
         }
       }
 
@@ -1136,14 +1193,34 @@
       };
 
       document.getElementById("toggleBtn").onclick = function () {
+        if (audioMutedAfterSilence) return showSilenceLockUi();
         if (!queue.length || !audio.src) return;
         if (audio.paused) { audio.play().catch(function () {}); playing = true; document.getElementById("eqBars").classList.remove("paused"); document.getElementById("playerSub").textContent = "वाजत आहे..."; }
         else { audio.pause(); playing = false; document.getElementById("eqBars").classList.add("paused"); document.getElementById("playerSub").textContent = "थांबवले (Pause)"; }
         render();
       };
-      document.getElementById("prevBtn").onclick = function () { if (queue.length) { qIdx = Math.max(0, qIdx - 1); playing = true; playStep(); } };
-      document.getElementById("nextBtn").onclick = function () { if (queue.length) { qIdx = Math.min(queue.length, qIdx + 1); playing = true; playStep(); } };
-      document.getElementById("autoPlayBtn").onclick = function () { if (playing) return stopPlayback("थांबवले"); startQueue(getItems().filter(function (x) { return x.cat === "daily"; })); };
+      document.getElementById("prevBtn").onclick = function () {
+        if (!queue.length) return;
+        qIdx = Math.max(0, qIdx - 1);
+        if (queue[qIdx] && queue[qIdx].stopAfterSilence) { playing = true; playStep(); return; }
+        audioMutedAfterSilence = false;
+        playing = true;
+        playStep();
+      };
+      document.getElementById("nextBtn").onclick = function () {
+        if (!queue.length) return;
+        qIdx = Math.min(queue.length, qIdx + 1);
+        if (qIdx >= queue.length) return stopPlayback("पूर्ण परिपाठ संपला");
+        if (queue[qIdx] && queue[qIdx].stopAfterSilence) { playing = true; playStep(); return; }
+        if (audioMutedAfterSilence) return stopPlayback("मौननंतर ऑडिओ बंद आहे", true, true);
+        playing = true;
+        playStep();
+      };
+      document.getElementById("autoPlayBtn").onclick = function () {
+        if (playing) return stopPlayback("थांबवले");
+        audioMutedAfterSilence = false;
+        startQueue(getItems().filter(function (x) { return x.cat === "daily"; }));
+      };
       document.getElementById("stopBtn").onclick = function () { stopPlayback("थांबवले"); };
       document.getElementById("lyricsBtn").onclick = function () {
         if (!document.getElementById("lyricsBody").textContent) {
@@ -1158,6 +1235,18 @@
       document.getElementById("closeLyricsBtn").onclick = function () { lyricsDialog.close(); };
       document.getElementById("searchInput").oninput = function (e) { query = String(e.target.value || "").trim(); render(); };
       daySelect.onchange = function (e) { selectedDay = WEEKLY_PRAYERS[Number(e.target.value)] ? Number(e.target.value) : 1; render(); };
+
+      document.addEventListener("keydown", function (e) {
+        var tag = (e.target && e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (e.code === "Space") {
+          e.preventDefault();
+          document.getElementById("toggleBtn").click();
+        } else if (e.key === "Escape") {
+          if (lyricsDialog.open) lyricsDialog.close();
+          if (pledgeDialog.open) pledgeDialog.close();
+        }
+      });
 
       var tabBtns = document.querySelectorAll(".nav-tab");
       for (var t = 0; t < tabBtns.length; t++) {
@@ -1189,6 +1278,7 @@
         if (selectMode && selectedIds.size > 0) {
           var chosen = getItems().filter(function (x) { return selectedIds.has(x.id); });
           selectMode = false; selectedIds.clear(); this.classList.remove("active"); this.textContent = "+ घटक निवडा";
+          audioMutedAfterSilence = false;
           startQueue(chosen); return;
         }
         selectMode = !selectMode; selectedIds.clear();

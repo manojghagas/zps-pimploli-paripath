@@ -110,19 +110,13 @@
       background: var(--hero-bg); border: 1px solid var(--accent-ring);
       border-radius: 28px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
     }
-    .stage-head { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 13px; }
+    .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .stage-note { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
     .day-select {
       background: var(--surface-strong); color: var(--text); border: 1px solid var(--border);
       border-radius: 12px; padding: 7px 12px; font-size: 0.85rem; font-weight: 800; outline: none; cursor: pointer;
     }
     .word-ipa { font-size: 0.83rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
-    .strip-stack { display: grid; gap: 9px; margin-bottom: 14px; }
-    .strip-box {
-      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-      border-radius: 16px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: calc(var(--fs-body) - 0.02rem);
-    }
-    .strip-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .strip-badge { font-size: 0.75rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
 
     .speak-chip {
       background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-ring);
@@ -180,7 +174,7 @@
     .mini-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .track {
-      display: flex; align-items: center; gap: 13px; padding: 13px 15px; margin-bottom: 9px;
+      display: flex; align-items: center; gap: 13px; padding: 12px 15px; margin-bottom: 8px;
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       cursor: pointer; box-shadow: var(--shadow); transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
@@ -188,13 +182,13 @@
     .track:active { transform: scale(0.99); }
     .track.playing { border-color: var(--accent); background: var(--accent-soft); }
     .track-badge-num {
-      width: 42px; height: 42px; border-radius: 14px; flex-shrink: 0;
+      min-width: 44px; height: 42px; padding: 0 8px; border-radius: 14px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.96rem;
+      background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.9rem;
     }
     .track.playing .track-badge-num { background: var(--accent); color: #fff; }
     .track-body { flex: 1; min-width: 0; }
-    .track-title { font-size: calc(var(--fs-body) + 0.06rem); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-title { font-size: calc(var(--fs-body) + 0.05rem); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .track-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
     .day-tag {
       display: inline-block; margin-left: 7px; padding: 1px 8px; border-radius: 999px;
@@ -321,6 +315,7 @@
 
     <section class="stage">
       <div class="stage-head">
+        <span class="stage-note">परिपाठ क्रम : ३० मिनिटे (१ ते १५ टप्पे · दररोज अद्ययावत)</span>
         <select id="daySelect" class="day-select" aria-label="वार निवडा">
           <option value="1">सोमवार</option>
           <option value="2">मंगळवार</option>
@@ -331,35 +326,26 @@
         </select>
       </div>
 
-      <div class="strip-stack">
-        <div class="strip-box">
-          <div class="strip-left">
-            <span class="strip-badge">📅 दिनविशेष</span>
-            <span id="heroSpecial">माहिती लोड होत आहे...</span>
-          </div>
-        </div>
-      </div>
-
       <div class="cta-row">
         <button type="button" id="autoPlayBtn" class="cta-main">▶ संपूर्ण परिपाठ सुरू करा</button>
-        <div class="progress-pill" id="progressPill">० / ६ घटक</div>
+        <div class="progress-pill" id="progressPill">० / १५ घटक</div>
       </div>
     </section>
 
     <nav class="nav-tabs" aria-label="विभाग">
-      <button type="button" class="nav-tab active" data-tab="list">परिपाठ यादी</button>
+      <button type="button" class="nav-tab active" data-tab="list">परिपाठ क्रम (१–१५)</button>
       <button type="button" class="nav-tab" data-tab="weekly">वारानुसार प्रार्थना</button>
     </nav>
 
     <div id="listFilters" class="filter-bar">
-      <input type="search" id="searchInput" class="search-box" placeholder="🔍 प्रार्थना, प्रतिज्ञा किंवा गीत शोधा..." />
+      <input type="search" id="searchInput" class="search-box" placeholder="🔍 परिपाठ टप्पा, प्रार्थना, प्रतिज्ञा किंवा गीत शोधा..." />
       <div class="pills">
-        <button type="button" class="pill active" data-cat="daily">दैनिक परिपाठ</button>
+        <button type="button" class="pill active" data-cat="daily">परिपाठ क्रम (१–१५)</button>
         <button type="button" class="pill" data-cat="fav">♥ आवडते</button>
         <button type="button" class="pill" data-cat="all">सर्व गाणी</button>
       </div>
       <div class="sub-toolbar">
-        <span class="count-lbl" id="listHint">६ घटक · क्लिक करून प्ले करा</span>
+        <span class="count-lbl" id="listHint">१५ टप्पे · क्लिक करून प्ले करा</span>
         <div class="action-group">
           <button type="button" class="mini-btn" id="selectModeBtn">+ घटक निवडा</button>
           <button type="button" class="mini-btn" id="reorderBtn">↕ क्रम बदला</button>
@@ -371,7 +357,7 @@
 
     <section id="readingSection" aria-label="आजचे परिपाठ वाचन">
       <div class="section-divider">
-        <h2>📖 आजचे परिपाठ वाचन</h2>
+        <h2>📖 आजचे परिपाठ वाचन (क्रमानुसार)</h2>
         <a class="jump-link" href="#autoPlayBtn">↑ वर जा</a>
       </div>
       <div id="readingPanel"></div>
@@ -423,12 +409,44 @@
   <script>
     (function () {
       var DAY_NAMES = { 1: "सोमवार", 2: "मंगळवार", 3: "बुधवार", 4: "गुरुवार", 5: "शुक्रवार", 6: "शनिवार" };
+
       var PLEDGES = [
         "आज शाळेचा परिसर स्वच्छ ठेवण्याचा संकल्प करूया.",
         "पाण्याचा प्रत्येक थेंब वाया न घालवण्याचा निर्धार करूया.",
         "दररोज किमान एक पान वाचन करण्याचा नियम पाळूया.",
         "वर्गात व मैदानात सर्वांशी नम्र व शिस्तबद्ध वागूया.",
         "प्लास्टिकचा वापर टाळून झाडांचे जतन करूया."
+      ];
+
+      var THOUGHT_BANK = [
+        "ज्ञान हेच खरे सामर्थ्य आहे; जिज्ञासेने शिकत राहा.",
+        "चिकाटी आणि प्रामाणिकपणा कोणत्याही ध्येयापर्यंत पोहोचवतात.",
+        "लहान पावलेच मोठे बदल घडवतात; आजपासून सुरुवात करा.",
+        "शिक्षकांचा आदर आणि पुस्तकांची मैत्री आयुष्य घडवते.",
+        "स्वच्छता हीच खरी सेवा आहे; परिसर सुंदर ठेवा.",
+        "प्रश्नांना घाबरू नका, उत्तरांचा शोध घ्या."
+      ];
+
+      var WORD_BANK = [
+        { word: "Perseverance", mr: "चिकाटी", pron: "पर्सिव्हिअरन्स", ipa: "/ˌpɜː.sɪˈvɪə.rəns/" },
+        { word: "Curiosity", mr: "जिज्ञासा", pron: "क्युरिऑसिटी", ipa: "/ˌkjʊə.riˈɒs.ə.ti/" },
+        { word: "Gratitude", mr: "कृतज्ञता", pron: "ग्रॅटिट्यूड", ipa: "/ˈɡræt.ɪ.tjuːd/" },
+        { word: "Discipline", mr: "शिस्त", pron: "डिसिप्लिन", ipa: "/ˈdɪs.ɪ.plɪn/" },
+        { word: "Harmony", mr: "एकोपा", pron: "हार्मनी", ipa: "/ˈhɑː.mə.ni/" },
+        { word: "Integrity", mr: "प्रामाणिकपणा", pron: "इंटिग्रिटी", ipa: "/ɪnˈtɪɡ.rə.ti/" }
+      ];
+
+      var STORY_BANK = [
+        "एकदा एका गावातील विहिरीत पाणी कमी झाले. सर्वांनी मिळून श्रमदान करून पावसाचे पाणी साठवण्याची सोय केली आणि पुन्हा गाव हिरवेगार झाले. बोध: एकजुटीने कोणतीही अडचण दूर करता येते.",
+        "अभ्यासाची वेळ ठरवून रोज थोडे थोडे वाचन करणाऱ्या विद्यार्थ्याने परीक्षेत उत्तम यश मिळवले. बोध: सातत्य हेच यशाचे गमक आहे.",
+        "झाडांची काळजी घेणाऱ्या मुलांनी शाळेचा परिसर सावलीने भरून टाकला. बोध: निसर्गाचे रक्षण करणे हे आपले कर्तव्य आहे."
+      ];
+
+      var BIO_BANK = [
+        "सावित्रीबाई फुले — भारतातील पहिल्या महिला शिक्षिका; त्यांनी मुलींच्या शिक्षणासाठी मोठा लढा दिला.",
+        "डॉ. ए. पी. जे. अब्दुल कलाम — भारताचे 'मिसाइल मॅन' आणि माजी राष्ट्रपती; स्वप्ने पाहण्याची प्रेरणा देणारे व्यक्तिमत्त्व.",
+        "संत ज्ञानेश्वर महाराज — 'पसायदान'च्या माध्यमातून विश्वकल्याणाची प्रार्थना करणारे थोर संत.",
+        "श्रीनिवास रामानुजन — गणितातील अद्वितीय प्रतिभेचे संशोधक; २२ डिसेंबर हा राष्ट्रीय गणित दिन."
       ];
 
       var WEEKLY_PLEDGES = {
@@ -554,15 +572,25 @@
         6: { title: "सुबह सवेरे लेकर तेरा नाम प्रभू", audio: "/audio/sat.mp3", lyrics: "सुबह सवेरे लेकर तेरा नाम प्रभू..." }
       };
 
+      /* परिपाठ क्रम तक्त्यानुसार (१ ते १५) */
       var ITEMS = [
-        { id: "anthem", title: "राष्ट्रगीत (जन गण मन)", sub: "मुख्य परिपाठ", cat: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
-        { id: "state", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", sub: "महाराष्ट्र राज्यगीत", cat: "daily", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
-        { id: "pledge", title: "प्रतिज्ञा", sub: "वारानुसार प्रतिज्ञा", cat: "daily", isPledge: true, showModalOnClick: true },
-        { id: "preamble", title: "संविधान प्रास्ताविका (मराठी)", sub: "भारताचे संविधान", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक..." },
-        { id: "weekly", title: "वारानुसार प्रार्थना", sub: "वारानुसार प्रार्थना", cat: "daily", isWeekly: true },
-        { id: "pasaydan", title: "पसायदान", sub: "संत ज्ञानेश्वर महाराज", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
-        { id: "welcome", title: "स्वागत गीत", sub: "स्वागतगीत व शुभेच्छा", cat: "all", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." },
-        { id: "patriotic", title: "ऐ मेरे वतन के लोगों", sub: "देशभक्तीपर गीते", cat: "all", audio: "/audio/vatan.mp3", lyrics: "ऐ मेरे वतन के लोगों..." }
+        { id: "anthem", stepNo: "१", timeLbl: "१॥ मि.", title: "राष्ट्रगीत (जन-गण-मन)", sub: "१. राष्ट्रगीत · १॥ मिनिटे", cat: "daily", audio: "/audio/anthem.mp3", lyrics: "जन गण मन अधिनायक जय हे..." },
+        { id: "preamble", stepNo: "२", timeLbl: "१ मि.", title: "संविधान प्रास्ताविका", sub: "२. संविधान · १ मिनिटे", cat: "daily", audio: "", lyrics: "आम्ही भारताचे लोक, भारताचे एक सार्वभौम समाजवादी धर्मनिरपेक्ष लोकशाही गणराज्य घडविण्याचा..." },
+        { id: "pledge", stepNo: "३", timeLbl: "२ मि.", title: "प्रतिज्ञा", sub: "३. प्रतिज्ञा · २ मिनिटे", cat: "daily", isPledge: true, showModalOnClick: true },
+        { id: "weekly", stepNo: "४", timeLbl: "२॥ मि.", title: "वारानुसार प्रार्थना", sub: "४. प्रार्थना · २॥ मिनिटे", cat: "daily", isWeekly: true },
+        { id: "pasaydan", stepNo: "५", timeLbl: "२ मि.", title: "पसायदान / मनाचे श्लोक", sub: "५. पसायदान · २ मिनिटे", cat: "daily", audio: "/audio/pasaydan.mp3", lyrics: "आता विश्वात्मके देवे..." },
+        { id: "panchang", stepNo: "६", timeLbl: "१ मि.", title: "दिनविशेष (पंचांग)", sub: "६. दिनविशेष (पंचांग) · १ मिनिटे", cat: "daily", isPanchang: true },
+        { id: "thought", stepNo: "७", timeLbl: "१ मि.", title: "सुविचार", sub: "७. सुविचार · १ मिनिटे", cat: "daily", isThought: true },
+        { id: "special-news", stepNo: "८", timeLbl: "१ मि.", title: "आजची विशेष बातमी", sub: "८. आजची विशेष बातमी · १ मिनिटे", cat: "daily", isNewsStep: true },
+        { id: "story", stepNo: "९", timeLbl: "३ मि.", title: "बोधकथा / चिंतन / उतारा पाठांतर", sub: "९. बोधकथा/चिंतन · ३ मिनिटे", cat: "daily", isStoryStep: true },
+        { id: "bio", stepNo: "१०", timeLbl: "३ मि.", title: "व्यक्ती परिचय / पुस्तक परिचय / अभंग", sub: "१०. परिचय/अभंग · ३ मिनिटे", cat: "daily", isBioStep: true },
+        { id: "quiz", stepNo: "११", timeLbl: "१ मि.", title: "उल्लेखनीय घटना / सामान्य ज्ञान", sub: "११. सामान्य ज्ञान · १ मिनिटे", cat: "daily", isQuizStep: true },
+        { id: "guidance", stepNo: "१२", timeLbl: "२ मि.", title: "शिक्षक / मुख्याध्यापक मार्गदर्शन", sub: "१२. मार्गदर्शन · २ मिनिटे", cat: "daily", audio: "", lyrics: "शिक्षक किंवा मुख्याध्यापक यांचे मार्गदर्शन." },
+        { id: "patriotic", stepNo: "१३", timeLbl: "२ मि.", title: "समूहगीत / देशभक्तीपर गीत", sub: "१३. देशभक्तीपर गीत · २ मिनिटे", cat: "daily", audio: "/audio/vatan.mp3", lyrics: "ऐ मेरे वतन के लोगों..." },
+        { id: "omkar", stepNo: "१४", timeLbl: "२ मि.", title: "ॐकार व गायत्री मंत्र", sub: "१४. ॐकार व गायत्री मंत्र · २ मिनिटे", cat: "daily", audio: "", lyrics: "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात्।" },
+        { id: "silence", stepNo: "१५", timeLbl: "२ मि.", title: "मौन", sub: "१५. मौन · २ मिनिटे", cat: "daily", audio: "", lyrics: "दोन मिनिटे शांत व एकाग्र मौन पाळा." },
+        { id: "state", stepNo: "गीत", timeLbl: "राज्य", title: "राज्यगीत (जय जय महाराष्ट्र माझा)", sub: "महाराष्ट्र राज्यगीत", cat: "all", audio: "/audio/state.mp3", lyrics: "जय जय महाराष्ट्र माझा..." },
+        { id: "welcome", stepNo: "गीत", timeLbl: "स्वागत", title: "स्वागत गीत", sub: "स्वागतगीत व शुभेच्छा", cat: "all", audio: "/audio/welcome.mp3", lyrics: "स्वागतम सुस्वागतम..." }
       ];
 
       function readJson(k, fb) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } }
@@ -721,48 +749,34 @@
         } catch (e) { if (done) done(); }
       }
 
+      function getDailyThought() {
+        if (todayData && todayData.thought && String(todayData.thought).trim()) return String(todayData.thought).trim();
+        return THOUGHT_BANK[daySeed % THOUGHT_BANK.length];
+      }
+
+      function getDailyWordDetail() {
+        if (todayData && todayData.wordDetail && todayData.wordDetail.word) return todayData.wordDetail;
+        return WORD_BANK[daySeed % WORD_BANK.length];
+      }
+
+      function getDailyStory() {
+        if (todayData && todayData.story && String(todayData.story).trim()) return String(todayData.story).trim();
+        return STORY_BANK[daySeed % STORY_BANK.length];
+      }
+
+      function getDailyBio() {
+        if (todayData && todayData.bio && String(todayData.bio).trim()) return String(todayData.bio).trim();
+        return BIO_BANK[daySeed % BIO_BANK.length];
+      }
+
       function speakWord() {
-        var d = todayData && todayData.wordDetail;
+        var d = getDailyWordDetail();
         if (d && d.word) speak(d.word, "en-US", function () { if (d.mr) speak(d.mr, "mr-IN"); });
-        else speak(todayData.word || "Perseverance — चिकाटी", "mr-IN");
+        else speak("Perseverance — चिकाटी", "mr-IN");
       }
 
       function getWeeklyPledge() {
         return WEEKLY_PLEDGES[selectedDay] || WEEKLY_PLEDGES[1];
-      }
-
-      function getItems() {
-        var map = new Map();
-        for (var i = 0; i < ITEMS.length; i++) map.set(ITEMS[i].id, ITEMS[i]);
-        var base = [];
-        if (Array.isArray(orderIds)) {
-          for (var j = 0; j < orderIds.length; j++) if (map.has(orderIds[j])) base.push(map.get(orderIds[j]));
-          for (var k = 0; k < ITEMS.length; k++) if (orderIds.indexOf(ITEMS[k].id) === -1) base.push(ITEMS[k]);
-        } else base = ITEMS.slice();
-
-        base.sort(function (a, b) { return a.id === "anthem" ? -1 : b.id === "anthem" ? 1 : 0; });
-
-        var wp = getWeeklyPledge();
-
-        return base.map(function (item) {
-          if (item.isPledge) {
-            return {
-              id: item.id,
-              title: "प्रतिज्ञा (" + wp.langLabel + ")",
-              sub: DAY_NAMES[selectedDay] + " · " + wp.langLabel + " प्रतिज्ञा",
-              cat: item.cat,
-              audio: wp.audio || "",
-              lyrics: wp.text,
-              ttsLang: wp.ttsLang,
-              badge: wp.langLabel,
-              showModalOnClick: true
-            };
-          }
-          if (!item.isWeekly) return item;
-          var w = WEEKLY_PRAYERS[selectedDay] || WEEKLY_PRAYERS[1];
-          var customAudio = (todayData && isSafeAudioUrl(todayData.prayer)) ? todayData.prayer.trim() : w.audio;
-          return { id: item.id, title: w.title, sub: item.sub, cat: item.cat, audio: customAudio, lyrics: w.lyrics, badge: DAY_NAMES[selectedDay] };
-        });
       }
 
       function getPanchangLabel() {
@@ -807,10 +821,67 @@
         return ((daySeed + quizOffset) % len + len) % len;
       }
 
+      function getItems() {
+        var map = new Map();
+        for (var i = 0; i < ITEMS.length; i++) map.set(ITEMS[i].id, ITEMS[i]);
+        var base = [];
+        if (Array.isArray(orderIds)) {
+          for (var j = 0; j < orderIds.length; j++) if (map.has(orderIds[j])) base.push(map.get(orderIds[j]));
+          for (var k = 0; k < ITEMS.length; k++) if (orderIds.indexOf(ITEMS[k].id) === -1) base.push(ITEMS[k]);
+        } else base = ITEMS.slice();
+
+        var wp = getWeeklyPledge();
+        var thoughtText = getDailyThought();
+        var specialText = getSafeSpecialText();
+        var storyText = getDailyStory();
+        var bioText = getDailyBio();
+        var quiz = QUIZ_BANK[getActiveQuizIndex()] || QUIZ_BANK[0];
+        var newsSummary = (newsData.national && newsData.national[0]) || (todayData && todayData.news) || "आजची विशेष बातमी.";
+
+        return base.map(function (item) {
+          if (item.isPledge) {
+            return {
+              id: item.id, stepNo: item.stepNo, timeLbl: item.timeLbl,
+              title: "प्रतिज्ञा (" + wp.langLabel + ")",
+              sub: item.sub + " · " + wp.langLabel,
+              cat: item.cat, audio: wp.audio || "", lyrics: wp.text, ttsLang: wp.ttsLang,
+              badge: wp.langLabel, showModalOnClick: true
+            };
+          }
+          if (item.isWeekly) {
+            var w = WEEKLY_PRAYERS[selectedDay] || WEEKLY_PRAYERS[1];
+            var customAudio = (todayData && isSafeAudioUrl(todayData.prayer)) ? todayData.prayer.trim() : w.audio;
+            return {
+              id: item.id, stepNo: item.stepNo, timeLbl: item.timeLbl,
+              title: w.title, sub: item.sub, cat: item.cat,
+              audio: customAudio, lyrics: w.lyrics, badge: DAY_NAMES[selectedDay]
+            };
+          }
+          if (item.isPanchang) {
+            return { id: item.id, stepNo: item.stepNo, timeLbl: item.timeLbl, title: item.title, sub: item.sub, cat: item.cat, audio: "", lyrics: getPanchangLabel() + "। " + specialText };
+          }
+          if (item.isThought) {
+            return { id: item.id, stepNo: item.stepNo, timeLbl: item.timeLbl, title: item.title, sub: item.sub, cat: item.cat, audio: "", lyrics: thoughtText };
+          }
+          if (item.isNewsStep) {
+            return { id: item.id, stepNo: item.stepNo, timeLbl: item.timeLbl, title: item.title, sub: item.sub, cat: item.cat, audio: "", lyrics: newsSummary };
+          }
+          if (item.isStoryStep) {
+            return { id: item.id, stepNo: item.stepNo, timeLbl: item.timeLbl, title: item.title, sub: item.sub, cat: item.cat, audio: "", lyrics: storyText };
+          }
+          if (item.isBioStep) {
+            return { id: item.id, stepNo: item.stepNo, timeLbl: item.timeLbl, title: item.title, sub: item.sub, cat: item.cat, audio: "", lyrics: bioText };
+          }
+          if (item.isQuizStep) {
+            return { id: item.id, stepNo: item.stepNo, timeLbl: item.timeLbl, title: item.title, sub: item.sub, cat: item.cat, audio: "", lyrics: "प्रश्न: " + quiz.q + " उत्तर: " + quiz.a };
+          }
+          return item;
+        });
+      }
+
       function updateStage() {
         var offPart = (navigator.onLine === false) ? " · ऑफलाइन" : "";
         document.getElementById("dateChip").textContent = getPanchangLabel() + offPart;
-        document.getElementById("heroSpecial").textContent = getSafeSpecialText();
 
         var doneCount = queue.length ? Math.min(qIdx + (playing ? 1 : 0), queue.length) : 0;
         var totalCount = queue.length || getItems().filter(function (x) { return x.cat === "daily"; }).length;
@@ -869,29 +940,33 @@
       function renderReadingPanel() {
         var readEl = document.getElementById("readingPanel");
         if (!readEl) return;
-        var d = (todayData && todayData.wordDetail) || {};
-        var wordBody = d.word ? (d.word + (d.mr ? " — " + d.mr : "")) : (todayData.word || "Perseverance — चिकाटी");
+        var d = getDailyWordDetail();
+        var wordBody = d.word ? (d.word + (d.mr ? " — " + d.mr : "")) : "Perseverance — चिकाटी";
         var wordSub = [d.pron, d.ipa].filter(Boolean).join(" · ");
         var qIdxActive = getActiveQuizIndex();
         var quiz = QUIZ_BANK[qIdxActive] || QUIZ_BANK[0];
-        var thoughtText = todayData.thought || "ज्ञान हेच खरे सामर्थ्य आहे.";
+        var thoughtText = getDailyThought();
+        var storyText = getDailyStory();
+        var bioText = getDailyBio();
         var wp = getWeeklyPledge();
         var pledgeText = getPledgeText();
         var specialText = getSafeSpecialText();
         var badge = getNewsBadgeInfo();
 
         readEl.innerHTML =
-          '<div class="rcard"><div class="rcard-head"><h3>📋 आजचे परिपाठ पत्रक</h3><div class="quiz-actions"><button type="button" class="speak-chip" id="refreshNewsBtn">↻ बातम्या</button><button type="button" class="speak-chip" id="readAllBtn">🔊 वाचन ऐका</button><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div></div><p>' + esc(getPanchangLabel()) + ' · <span class="meta-pill ' + badge.cls + '">बातम्या: ' + badge.label + '</span></p></div>' +
-          '<div class="rcard"><div class="rcard-head"><h3>📖 आजचा शब्द (Dictionary)</h3><button type="button" class="speak-chip" id="readSpeakWord">🔊 ऐका</button></div><p>' + esc(wordBody) + '</p>' + (wordSub ? '<div class="word-ipa">' + esc(wordSub) + '</div>' : '') + '</div>' +
-          '<div class="rcard"><h3>💡 आजचा सुविचार</h3><p>' + esc(thoughtText) + '</p></div>' +
+          '<div class="rcard"><div class="rcard-head"><h3>📋 परिपाठ पत्रक (३० मिनिटे)</h3><div class="quiz-actions"><button type="button" class="speak-chip" id="refreshNewsBtn">↻ बातम्या</button><button type="button" class="speak-chip" id="readAllBtn">🔊 वाचन ऐका</button><button type="button" class="speak-chip print-btn" id="printSheetBtn">🖨 प्रिंट करा</button></div></div><p>' + esc(getPanchangLabel()) + ' · <span class="meta-pill ' + badge.cls + '">बातम्या: ' + badge.label + '</span></p></div>' +
+          '<div class="rcard"><h3>६. दिनविशेष (पंचांग)</h3><p>' + esc(specialText) + '</p></div>' +
+          '<div class="rcard"><h3>७. सुविचार</h3><p>' + esc(thoughtText) + '</p></div>' +
           '<div class="rcard"><div class="rcard-head"><h3>🌱 आजचा संकल्प</h3><button type="button" class="speak-chip" id="editPledgeBtn">✏ बदला</button></div><p>' + esc(pledgeText) + '</p></div>' +
-          '<div class="rcard"><div class="rcard-head"><h3>🇮🇳 प्रतिज्ञा (' + esc(wp.langLabel) + ')</h3><button type="button" class="speak-chip" id="readPledgeBtn">🔊 ऐका</button></div><p>' + esc(wp.text) + '</p></div>' +
+          '<div class="rcard"><div class="rcard-head"><h3>३. प्रतिज्ञा (' + esc(wp.langLabel) + ')</h3><button type="button" class="speak-chip" id="readPledgeBtn">🔊 ऐका</button></div><p>' + esc(wp.text) + '</p></div>' +
+          '<div class="rcard"><h3>९. बोधकथा / चिंतन</h3><p>' + esc(storyText) + '</p></div>' +
+          '<div class="rcard"><h3>१०. व्यक्ती परिचय / पुस्तक परिचय / अभंग</h3><p>' + esc(bioText) + '</p></div>' +
           '<div class="rcard"><h3>📢 शाळेतील सूचना</h3><p>' + esc(todayData.news || "आज कोणतीही विशेष सूचना नाही.") + '</p></div>' +
-          newsCard("🌍 आंतरराष्ट्रीय बातम्या", newsData.intl) +
-          newsCard("🇮🇳 राष्ट्रीय बातम्या", newsData.national) +
-          newsCard("🏏 क्रीडा बातम्या", newsData.sports) +
-          '<div class="rcard"><h3>📅 आजचा दिनविशेष</h3><p>' + esc(specialText) + '</p></div>' +
-          '<div class="rcard"><div class="rcard-head"><h3>❓ आजचा सामान्यज्ञान प्रश्न</h3><div class="quiz-actions"><span class="meta-pill">#' + (qIdxActive + 1) + ' / ' + QUIZ_BANK.length + '</span><button type="button" class="speak-chip" id="prevQuizBtn">◀</button><button type="button" class="speak-chip" id="nextQuizBtn">▶</button><button type="button" class="speak-chip" id="toggleAnsBtn">उत्तर पहा</button></div></div><p>' + esc(quiz.q) + '</p><div class="answer-box" id="quizAns">उत्तर: ' + esc(quiz.a) + '</div></div>';
+          newsCard("८. आंतरराष्ट्रीय बातम्या", newsData.intl) +
+          newsCard("८. राष्ट्रीय बातम्या", newsData.national) +
+          newsCard("८. क्रीडा बातम्या", newsData.sports) +
+          '<div class="rcard"><div class="rcard-head"><h3>📖 आजचा शब्द (Dictionary)</h3><button type="button" class="speak-chip" id="readSpeakWord">🔊 ऐका</button></div><p>' + esc(wordBody) + '</p>' + (wordSub ? '<div class="word-ipa">' + esc(wordSub) + '</div>' : '') + '</div>' +
+          '<div class="rcard"><div class="rcard-head"><h3>११. सामान्य ज्ञान प्रश्न</h3><div class="quiz-actions"><span class="meta-pill">#' + (qIdxActive + 1) + ' / ' + QUIZ_BANK.length + '</span><button type="button" class="speak-chip" id="prevQuizBtn">◀</button><button type="button" class="speak-chip" id="nextQuizBtn">▶</button><button type="button" class="speak-chip" id="toggleAnsBtn">उत्तर पहा</button></div></div><p>' + esc(quiz.q) + '</p><div class="answer-box" id="quizAns">उत्तर: ' + esc(quiz.a) + '</div></div>';
 
         document.getElementById("refreshNewsBtn").onclick = function () { loadNews(true); };
         document.getElementById("readSpeakWord").onclick = speakWord;
@@ -904,7 +979,7 @@
           startQueue([{ id: "pledge-read", title: "प्रतिज्ञा (" + wp.langLabel + ")", audio: wp.audio || "", lyrics: wp.text, ttsLang: wp.ttsLang, showModalOnClick: true }]);
         };
         document.getElementById("readAllBtn").onclick = function () {
-          speak("आजचा सुविचार: " + thoughtText + ". दिनविशेष: " + specialText + ". आजचा सामान्यज्ञान प्रश्न: " + quiz.q, "mr-IN");
+          speak("दिनविशेष: " + specialText + ". सुविचार: " + thoughtText + ". सामान्य ज्ञान प्रश्न: " + quiz.q, "mr-IN");
         };
         document.getElementById("prevQuizBtn").onclick = function () { quizOffset -= 1; renderReadingPanel(); };
         document.getElementById("nextQuizBtn").onclick = function () { quizOffset += 1; renderReadingPanel(); };
@@ -927,7 +1002,7 @@
           for (var dDay = 1; dDay <= 6; dDay++) {
             var w = WEEKLY_PRAYERS[dDay];
             var wpDay = WEEKLY_PLEDGES[dDay];
-            rows.push({ id: "w-" + dDay, title: w.title, sub: "वारानुसार प्रार्थना · प्रतिज्ञा (" + wpDay.langLabel + ")", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[dDay] });
+            rows.push({ id: "w-" + dDay, stepNo: "वार", title: w.title, sub: "वारानुसार प्रार्थना · प्रतिज्ञा (" + wpDay.langLabel + ")", audio: w.audio, lyrics: w.lyrics, badge: DAY_NAMES[dDay] });
           }
         } else {
           var all = getItems();
@@ -947,12 +1022,13 @@
           listEl.innerHTML = '<div class="empty">या श्रेणीत कोणतेही घटक सापडले नाहीत.</div>';
         } else {
           for (var i = 0; i < rows.length; i++) {
-            (function (r, idx) {
+            (function (r) {
               var active = activeItemId === r.id && playing;
               var el = document.createElement("div");
               el.className = "track" + (active ? " playing" : "");
+              var badgeText = selectMode ? (selectedIds.has(r.id) ? "✓" : "○") : (active ? "▶" : (r.stepNo || (i + 1)));
               el.innerHTML =
-                '<div class="track-badge-num">' + (selectMode ? (selectedIds.has(r.id) ? "✓" : "○") : (active ? "▶" : (idx + 1))) + '</div>' +
+                '<div class="track-badge-num">' + esc(badgeText) + '</div>' +
                 '<div class="track-body"><div class="track-title">' + esc(r.title) + (r.badge ? '<span class="day-tag">' + esc(r.badge) + '</span>' : '') + '</div><div class="track-sub">' + esc(r.sub) + (active ? ' · सुरू आहे' : '') + '</div></div>' +
                 '<button type="button" class="fav-btn ' + (favs.has(r.id) ? "is-fav" : "") + '" title="आवडते" aria-label="आवडते">♥</button>';
 
@@ -969,7 +1045,7 @@
                 } else startQueue([r]);
               };
               listEl.appendChild(el);
-            })(rows[i], i);
+            })(rows[i]);
           }
         }
 
